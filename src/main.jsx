@@ -8601,8 +8601,8 @@ function App() {
             ? [
                 ["members", "Members", Users],
                 ["expenses", "Utilities", Receipt],
-                ["payments", "Payments & Cash", ArrowDownRight],
-                ["payment-options", "Payments & Contacts", Wallet],
+                ["payments", "Rent & Cash", ArrowDownRight],
+                ["payment-options", "Contacts & Payment Info", Wallet],
                 ["notices", "Notices", Bell],
               ]
             : []),
