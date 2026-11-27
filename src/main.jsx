@@ -2369,8 +2369,9 @@ function App() {
       window.setTimeout(() => syncScroll("smooth"), 260),
     ];
   }, []);
+  const bazarModalViewportActive = Boolean(showAddBazar || bazarEditEntry || showBazarNeeded);
   useEffect(() => {
-    if (typeof window === "undefined") return undefined;
+    if (typeof window === "undefined" || !bazarModalViewportActive) return undefined;
     const root = document.documentElement;
     const vv = window.visualViewport;
     const syncVisualViewport = () => {
@@ -2407,7 +2408,7 @@ function App() {
       root.style.removeProperty("--vv-offset-top");
       delete root.dataset.vvKeyboard;
     };
-  }, []);
+  }, [bazarModalViewportActive]);
   // Financial records are never persisted to browser storage. Supabase is the source of truth.
   useEffect(() => {
     if (session) sessionStorage.setItem("bh-user", JSON.stringify(session));
