@@ -2321,6 +2321,93 @@ function App() {
   const [paymentOptionsError, setPaymentOptionsError] = useState("");
   const [paymentEditorMode, setPaymentEditorMode] = useState("");
   const [paymentEditorForm, setPaymentEditorForm] = useState(null);
+  const bazarFieldScrollTimersRef = useRef([]);
+  const scrollBazarFieldIntoModalView = useCallback((targetEl) => {
+    if (typeof window === "undefined" || window.innerWidth > 700 || !targetEl) return;
+    if (
+      targetEl instanceof HTMLInputElement &&
+      (targetEl.type === "date" || targetEl.type === "checkbox" || targetEl.type === "radio")
+    ) {
+      return;
+    }
+    const modalEl = targetEl.closest(".add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal");
+    if (!modalEl) return;
+    const anchorEl =
+      targetEl.closest(".bazar-item-autocomplete") ||
+      targetEl.closest(".bazar-simple-field") ||
+      targetEl.closest("label") ||
+      targetEl;
+    const findScrollContainer = () => {
+      let node = anchorEl.parentElement;
+      while (node && node !== modalEl.parentElement) {
+        const style = window.getComputedStyle(node);
+        if (/(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 2) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+      return modalEl;
+    };
+    bazarFieldScrollTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
+    const syncScroll = (behavior) => {
+      if (!modalEl.isConnected || !anchorEl.isConnected) return;
+      if (document.activeElement !== targetEl) return;
+      const scrollEl = findScrollContainer();
+      const scrollRect = scrollEl.getBoundingClientRect();
+      const anchorRect = anchorEl.getBoundingClientRect();
+      const desiredTopPadding = 6;
+      const delta = anchorRect.top - scrollRect.top - desiredTopPadding;
+      if (Math.abs(delta) > 4) {
+        scrollEl.scrollTo({
+          top: Math.max(0, scrollEl.scrollTop + delta),
+          behavior,
+        });
+      }
+    };
+    bazarFieldScrollTimersRef.current = [
+      window.setTimeout(() => syncScroll("smooth"), 70),
+      window.setTimeout(() => syncScroll("smooth"), 260),
+    ];
+  }, []);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const root = document.documentElement;
+    const vv = window.visualViewport;
+    const syncVisualViewport = () => {
+      if (window.innerWidth > 900 || !vv) {
+        root.style.removeProperty("--vv-height");
+        root.style.removeProperty("--vv-offset-top");
+        delete root.dataset.vvKeyboard;
+        return;
+      }
+      const height = Math.round(vv.height);
+      const offsetTop = Math.max(0, Math.round(vv.offsetTop));
+      root.style.setProperty("--vv-height", `${height}px`);
+      root.style.setProperty("--vv-offset-top", `${offsetTop}px`);
+      if (window.innerHeight - vv.height > 110) {
+        root.dataset.vvKeyboard = "open";
+      } else {
+        delete root.dataset.vvKeyboard;
+      }
+    };
+    syncVisualViewport();
+    if (vv) {
+      vv.addEventListener("resize", syncVisualViewport, { passive: true });
+      vv.addEventListener("scroll", syncVisualViewport, { passive: true });
+    }
+    window.addEventListener("resize", syncVisualViewport, { passive: true });
+    return () => {
+      bazarFieldScrollTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
+      if (vv) {
+        vv.removeEventListener("resize", syncVisualViewport);
+        vv.removeEventListener("scroll", syncVisualViewport);
+      }
+      window.removeEventListener("resize", syncVisualViewport);
+      root.style.removeProperty("--vv-height");
+      root.style.removeProperty("--vv-offset-top");
+      delete root.dataset.vvKeyboard;
+    };
+  }, []);
   // Financial records are never persisted to browser storage. Supabase is the source of truth.
   useEffect(() => {
     if (session) sessionStorage.setItem("bh-user", JSON.stringify(session));
@@ -12051,6 +12138,11 @@ function App() {
                 aria-modal="true"
                 aria-labelledby="add-bazar-title"
                 onClick={(event) => event.stopPropagation()}
+                onFocusCapture={(event) => {
+                  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+                    scrollBazarFieldIntoModalView(event.target);
+                  }
+                }}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") setShowAddBazar(false);
                 }}
@@ -12167,6 +12259,7 @@ function App() {
                                 aria-selected={chosenBazarPreset?.id === preset.id}
                                 className="bazar-item-suggestion"
                                 key={preset.suggestionKey || preset.id}
+                                onPointerDown={(event) => event.preventDefault()}
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={() => {
                                   setBazarItemSearch(preset.name);
@@ -12176,6 +12269,9 @@ function App() {
                                   }));
                                   setBazarPickerError("");
                                   setBazarSuggestionOpen(false);
+                                  window.requestAnimationFrame(() => {
+                                    document.getElementById("bazar-simple-quantity")?.focus();
+                                  });
                                 }}
                               >
                                 <span className="bazar-item-suggestion-icon" aria-hidden="true">
@@ -12194,6 +12290,7 @@ function App() {
                                 role="option"
                                 aria-selected={chosenBazarPreset?.isCustom || false}
                                 className="bazar-item-suggestion is-custom"
+                                onPointerDown={(event) => event.preventDefault()}
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={() => {
                                   const customPreset = commonBazarItems.find((item) => item.isCustom) || BAZAR_COMMON_ITEMS.find((item) => item.isCustom);
@@ -12207,6 +12304,9 @@ function App() {
                                   }));
                                   setBazarPickerError("");
                                   setBazarSuggestionOpen(false);
+                                  window.requestAnimationFrame(() => {
+                                    document.getElementById("bazar-simple-quantity")?.focus();
+                                  });
                                 }}
                               >
                                 <span className="bazar-item-suggestion-icon" aria-hidden="true">
@@ -12232,6 +12332,8 @@ function App() {
                           <input
                             id="bazar-simple-quantity"
                             type="number"
+                            inputMode="decimal"
+                            enterKeyHint="next"
                             min="0"
                             step="any"
                             placeholder="1"
@@ -12239,6 +12341,12 @@ function App() {
                             onChange={(event) => {
                               setBazarPickerError("");
                               setBazarItemPicker((prev) => ({ ...prev, qty: event.target.value }));
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter") {
+                                event.preventDefault();
+                                document.getElementById("bazar-simple-price")?.focus();
+                              }
                             }}
                           />
                           <PremiumDropdown
@@ -12261,6 +12369,8 @@ function App() {
                         <input
                           id="bazar-simple-price"
                           type="number"
+                          inputMode="numeric"
+                          enterKeyHint="done"
                           min="0"
                           step="1"
                           placeholder="0"
@@ -12919,7 +13029,18 @@ function App() {
             </div>}
             {bazarEditEntry && (
               <div className="modal-backdrop" role="presentation">
-                <section className="modal panel form-panel add-bazar-modal bazar-edit-modal bazar-entry-edit-modal" role="dialog" aria-modal="true" aria-labelledby="bazar-edit-title" onClick={(e) => e.stopPropagation()}>
+                <section
+                  className="modal panel form-panel add-bazar-modal bazar-edit-modal bazar-entry-edit-modal"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="bazar-edit-title"
+                  onClick={(e) => e.stopPropagation()}
+                  onFocusCapture={(event) => {
+                    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+                      scrollBazarFieldIntoModalView(event.target);
+                    }
+                  }}
+                >
                   {bazarEditCheckPop && (
                     <div className="bazar-add-check-overlay" aria-hidden="true">
                       <div className="bazar-add-check-pop">
@@ -13029,6 +13150,7 @@ function App() {
                                   aria-selected={chosenBazarEditPreset?.id === preset.id}
                                   className="bazar-item-suggestion"
                                   key={preset.suggestionKey || preset.id}
+                                  onPointerDown={(event) => event.preventDefault()}
                                   onMouseDown={(event) => event.preventDefault()}
                                   onClick={() => {
                                     setBazarEditItemSearch(preset.name);
@@ -13038,6 +13160,9 @@ function App() {
                                     }));
                                     setBazarEditPickerError("");
                                     setBazarEditSuggestionOpen(false);
+                                    window.requestAnimationFrame(() => {
+                                      document.getElementById("bazar-edit-simple-quantity")?.focus();
+                                    });
                                   }}
                                 >
                                   <span className="bazar-item-suggestion-icon" aria-hidden="true">
@@ -13056,6 +13181,7 @@ function App() {
                                   role="option"
                                   aria-selected={chosenBazarEditPreset?.isCustom || false}
                                   className="bazar-item-suggestion is-custom"
+                                  onPointerDown={(event) => event.preventDefault()}
                                   onMouseDown={(event) => event.preventDefault()}
                                   onClick={() => {
                                     const customPreset = commonBazarItems.find((item) => item.isCustom) || BAZAR_COMMON_ITEMS.find((item) => item.isCustom);
@@ -13069,6 +13195,9 @@ function App() {
                                     }));
                                     setBazarEditPickerError("");
                                     setBazarEditSuggestionOpen(false);
+                                    window.requestAnimationFrame(() => {
+                                      document.getElementById("bazar-edit-simple-quantity")?.focus();
+                                    });
                                   }}
                                 >
                                   <span className="bazar-item-suggestion-icon" aria-hidden="true">
@@ -13094,6 +13223,8 @@ function App() {
                             <input
                               id="bazar-edit-simple-quantity"
                               type="number"
+                              inputMode="decimal"
+                              enterKeyHint="next"
                               min="0"
                               step="any"
                               placeholder="1"
@@ -13101,6 +13232,12 @@ function App() {
                               onChange={(event) => {
                                 setBazarEditPickerError("");
                                 setBazarEditPicker((prev) => ({ ...prev, qty: event.target.value }));
+                              }}
+                              onKeyDown={(event) => {
+                                if (event.key === "Enter") {
+                                  event.preventDefault();
+                                  document.getElementById("bazar-edit-simple-price")?.focus();
+                                }
                               }}
                             />
                             <PremiumDropdown
@@ -13123,6 +13260,8 @@ function App() {
                           <input
                             id="bazar-edit-simple-price"
                             type="number"
+                            inputMode="numeric"
+                            enterKeyHint="done"
                             min="0"
                             step="1"
                             placeholder="0"

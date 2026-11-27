@@ -7001,3 +7001,128 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .main.bazar-
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* ==========================================================================
+ * Phone View Keyboard UX for Add Bazar, Edit Bazar & Need to Buy Modals
+ * ========================================================================== */
+:root body #app-shell#app-shell.app.premium-theme .add-bazar-modal .bazar-simple-builder:focus-within,
+:root body #app-shell#app-shell.app.premium-theme .add-bazar-modal .bazar-simple-builder:has(.bazar-item-suggestions) {
+  z-index: 60 !important;
+}
+
+@media (max-width: 700px) {
+  :root body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) {
+    top: var(--vv-offset-top, 0px) !important;
+    height: var(--vv-height, 100dvh) !important;
+    max-height: var(--vv-height, 100dvh) !important;
+  }
+
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal),
+  :root body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.add-bazar-modal:not(.bazar-inline-builder-skin) :is(input:focus, textarea:focus)),
+  :root body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.bazar-edit-modal :is(input:focus, textarea:focus)) {
+    align-items: flex-start !important;
+    padding: max(6px, env(safe-area-inset-top)) 8px 6px !important;
+  }
+
+  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) {
+    max-height: calc(var(--vv-height, 100dvh) - 14px) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    scroll-padding-top: 10px !important;
+    scroll-padding-bottom: 18px !important;
+  }
+
+  /* Unstick bottom action buttons on phone so they never float over inputs or item suggestions */
+  :root body #app-shell#app-shell.app.premium-theme .add-bazar-modal:not(.bazar-inline-builder-skin) > form > button.primary.full:last-child,
+  :root body #app-shell#app-shell.app.premium-theme .bazar-edit-modal .bazar-edit-actions,
+  :root body #app-shell#app-shell.app.premium-theme .modal:has(input:focus, textarea:focus) :is(
+    .settlement-modal-actions,
+    .member-modal-actions,
+    .bazar-edit-actions,
+    .payment-option-editor-actions,
+    .contact-editor-actions,
+    .notice-composer-actions,
+    form > button.primary.full:last-child
+  ) {
+    position: static !important;
+    bottom: auto !important;
+    z-index: auto !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Prevent iOS Safari < 16px auto-zoom & viewport jumps when focusing fields */
+  :root body #app-shell#app-shell.app.premium-theme .add-bazar-modal :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea
+  ) {
+    font-size: 16px !important;
+  }
+
+  :root body #app-shell#app-shell.app.premium-theme .add-bazar-modal:not(.bazar-inline-builder-skin) :is(
+    .bazar-item-search-control,
+    .bazar-simple-field > input,
+    .bazar-simple-quantity > input,
+    .bazar-simple-quantity > select,
+    .bazar-combine-inputs input
+  ) {
+    min-height: 42px !important;
+    height: 42px !important;
+  }
+
+  /* Render item suggestions in-flow on phone so they expand cleanly above the keyboard without clipping or overlapping */
+  :root body #app-shell#app-shell.app.premium-theme .add-bazar-modal .bazar-item-suggestions {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    margin-top: 6px !important;
+    max-height: 176px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+
+  :root body #app-shell#app-shell.app.premium-theme .add-bazar-modal .bazar-item-suggestion {
+    min-height: 44px !important;
+    padding: 5px 8px !important;
+    grid-template-columns: 34px minmax(0, 1fr) 16px !important;
+    gap: 8px !important;
+  }
+
+  :root body #app-shell#app-shell.app.premium-theme .add-bazar-modal .bazar-item-suggestion-icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 9px !important;
+    font-size: 19px !important;
+  }
+
+  /* Compact modal heading while typing on phone to maximize visible form height */
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading,
+  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-heading {
+    grid-template-columns: 32px minmax(0, 1fr) 32px !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 0 8px !important;
+  }
+
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading p,
+  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-heading p {
+    display: none !important;
+  }
+
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-mark,
+  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-mark {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+  }
+
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading h3,
+  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-heading h3 {
+    font-size: 16px !important;
+  }
+}
