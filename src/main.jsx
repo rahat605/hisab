@@ -2322,6 +2322,53 @@ function App() {
   const [paymentEditorMode, setPaymentEditorMode] = useState("");
   const [paymentEditorForm, setPaymentEditorForm] = useState(null);
   const bazarFieldScrollTimersRef = useRef([]);
+  const bazarAddTapStateRef = useRef({ x: 0, y: 0, moved: false, handledAt: 0 });
+  const getBazarAddButtonProps = (action, isSubmit = false) => ({
+    onPointerDown: (event) => {
+      if (event.pointerType === "mouse") event.preventDefault();
+    },
+    onMouseDown: (event) => {
+      event.preventDefault();
+    },
+    onTouchStart: (event) => {
+      const touch = event.touches?.[0];
+      bazarAddTapStateRef.current = {
+        x: touch ? touch.clientX : 0,
+        y: touch ? touch.clientY : 0,
+        moved: false,
+        handledAt: bazarAddTapStateRef.current.handledAt,
+      };
+    },
+    onTouchMove: (event) => {
+      const touch = event.touches?.[0];
+      if (!touch) return;
+      const dx = touch.clientX - bazarAddTapStateRef.current.x;
+      const dy = touch.clientY - bazarAddTapStateRef.current.y;
+      if (Math.hypot(dx, dy) > 10) {
+        bazarAddTapStateRef.current.moved = true;
+      }
+    },
+    onTouchEnd: (event) => {
+      if (bazarAddTapStateRef.current.moved) return;
+      if (event.currentTarget.disabled) return;
+      event.preventDefault();
+      bazarAddTapStateRef.current.handledAt = Date.now();
+      if (isSubmit) {
+        event.currentTarget.form?.requestSubmit?.();
+      } else if (action) {
+        action();
+      }
+    },
+    onClick: (event) => {
+      if (Date.now() - bazarAddTapStateRef.current.handledAt < 450) {
+        event.preventDefault();
+        return;
+      }
+      if (!isSubmit && action) {
+        action();
+      }
+    },
+  });
   const scrollBazarFieldIntoModalView = useCallback((targetEl) => {
     if (typeof window === "undefined" || window.innerWidth > 700 || !targetEl) return;
     if (
@@ -2374,6 +2421,8 @@ function App() {
     if (typeof window === "undefined" || !bazarModalViewportActive) return undefined;
     const root = document.documentElement;
     const vv = window.visualViewport;
+    let maxHeight = Math.max(window.innerHeight || 0, vv ? vv.height : 0);
+    let lastWidth = window.innerWidth || 0;
     const syncVisualViewport = () => {
       if (window.innerWidth > 900 || !vv) {
         root.style.removeProperty("--vv-height");
@@ -2381,11 +2430,17 @@ function App() {
         delete root.dataset.vvKeyboard;
         return;
       }
+      if (Math.abs((window.innerWidth || 0) - lastWidth) > 60) {
+        lastWidth = window.innerWidth || 0;
+        maxHeight = Math.max(window.innerHeight || 0, vv.height);
+      } else {
+        maxHeight = Math.max(maxHeight, window.innerHeight || 0, vv.height);
+      }
       const height = Math.round(vv.height);
       const offsetTop = Math.max(0, Math.round(vv.offsetTop));
       root.style.setProperty("--vv-height", `${height}px`);
       root.style.setProperty("--vv-offset-top", `${offsetTop}px`);
-      if (window.innerHeight - vv.height > 110) {
+      if (maxHeight - vv.height > 110) {
         root.dataset.vvKeyboard = "open";
       } else {
         delete root.dataset.vvKeyboard;
@@ -11615,7 +11670,12 @@ function App() {
                         </div>
                       </div>
 
-                      <button type="submit" className="bazar-simple-add" disabled={bazarNeededBusy}>
+                      <button
+                        type="submit"
+                        className="bazar-simple-add"
+                        disabled={bazarNeededBusy}
+                        {...getBazarAddButtonProps(null, true)}
+                      >
                         <Plus size={17} /> Add item
                       </button>
                     </div>
@@ -12389,7 +12449,11 @@ function App() {
                         />
                       </div>
 
-                      <button type="button" className="bazar-simple-add" onClick={addPickerItemToBazarRows}>
+                      <button
+                        type="button"
+                        className="bazar-simple-add"
+                        {...getBazarAddButtonProps(addPickerItemToBazarRows)}
+                      >
                         <Plus size={17} /> Add item
                       </button>
                     </div>
@@ -13280,7 +13344,11 @@ function App() {
                           />
                         </div>
 
-                        <button type="button" className="bazar-simple-add" onClick={addPickerItemToEditBazar}>
+                        <button
+                          type="button"
+                          className="bazar-simple-add"
+                          {...getBazarAddButtonProps(addPickerItemToEditBazar)}
+                        >
                           <Plus size={17} /> Add item
                         </button>
                       </div>

@@ -7017,9 +7017,7 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .main.bazar-
     max-height: var(--vv-height, 100dvh) !important;
   }
 
-  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal),
-  :root body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.add-bazar-modal:not(.bazar-inline-builder-skin) :is(input:focus, textarea:focus)),
-  :root body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.bazar-edit-modal :is(input:focus, textarea:focus)) {
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme .modal-backdrop:has(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) {
     align-items: flex-start !important;
     padding: max(6px, env(safe-area-inset-top)) 8px 6px !important;
   }
@@ -7100,29 +7098,29 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .main.bazar-
     font-size: 19px !important;
   }
 
-  /* Compact modal heading while typing on phone to maximize visible form height */
-  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading,
-  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-heading {
+  :root body #app-shell#app-shell.app.premium-theme .add-bazar-modal :is(.bazar-simple-add, .bazar-item-suggestion) {
+    touch-action: manipulation !important;
+  }
+
+  /* Compact modal heading while virtual keyboard is open on phone to maximize visible form height without focus/blur layout shifts */
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading {
     grid-template-columns: 32px minmax(0, 1fr) 32px !important;
     align-items: center !important;
     gap: 8px !important;
     margin: 0 0 8px !important;
   }
 
-  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading p,
-  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-heading p {
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading p {
     display: none !important;
   }
 
-  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-mark,
-  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-mark {
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-mark {
     width: 32px !important;
     height: 32px !important;
     border-radius: 10px !important;
   }
 
-  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading h3,
-  :root body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal):has(input:focus, textarea:focus) .add-bazar-modal-heading h3 {
+  html[data-vv-keyboard="open"] body #app-shell#app-shell.app.premium-theme :is(.add-bazar-modal:not(.bazar-inline-builder-skin), .bazar-edit-modal) .add-bazar-modal-heading h3 {
     font-size: 16px !important;
   }
 }
