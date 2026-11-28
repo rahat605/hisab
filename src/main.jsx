@@ -81,6 +81,7 @@ import { supabase, supabaseConfigured } from "./supabase";
 import { openOverviewReport } from "./overviewReport";
 import { installUiLanguage } from "./uiLanguage";
 import {
+  BAZAR_FOOD_CATALOG,
   findBazarFoodCatalogItem,
   getBazarFoodSearchScore,
   matchesBazarHistorySearch,
@@ -192,11 +193,18 @@ function stripWhiteBackdropFromImage(img) {
 }
 
 function TransparentFoodIcon({ src, className = "bazar-common-uploaded-icon", style }) {
-  const [resolvedSrc, setResolvedSrc] = useState(() => cleanedFoodIconCache.get(src) || src);
+  const isBuiltInPng = typeof src === "string" && src.startsWith("/bazar-icons/");
+  const [resolvedSrc, setResolvedSrc] = useState(() =>
+    isBuiltInPng ? src : cleanedFoodIconCache.get(src) || src,
+  );
 
   useEffect(() => {
     if (!src) {
       setResolvedSrc("");
+      return undefined;
+    }
+    if (src.startsWith("/bazar-icons/")) {
+      setResolvedSrc(src);
       return undefined;
     }
     const cached = cleanedFoodIconCache.get(src);
@@ -234,7 +242,7 @@ function TransparentFoodIcon({ src, className = "bazar-common-uploaded-icon", st
     <img
       src={resolvedSrc}
       alt=""
-      className={className}
+      className={isBuiltInPng ? `bazar-builtin-png-icon ${className}`.trim() : className}
       style={style}
     />
   );
@@ -528,18 +536,24 @@ const SpiceBazarIcon = ({ variant, size = 24 }) => {
 };
 
 const BAZAR_COMMON_ITEMS = [
-  { id: "chal", name: "চাল", emoji: "🍚", defaultUnit: "kg", hint: "চালের দাম ও পরিমান লিখুন" },
-  { id: "dal", name: "ডাল", emoji: "🥣", defaultUnit: "kg", hint: "ডালের দাম ও পরিমান লিখুন" },
-  { id: "tel", name: "তেল", emoji: "oil", iconType: "oil", defaultUnit: "liter", hint: "তেলের দাম ও পরিমান লিখুন" },
-  { id: "sobji", name: "সবজি", emoji: "🥬", defaultUnit: "kg", hint: "সবজির দাম ও পরিমান লিখুন" },
-  { id: "mangsho", name: "মাংস", emoji: "🥩", defaultUnit: "kg", hint: "মাংসের দাম ও পরিমান লিখুন" },
-  { id: "mach", name: "মাছ", emoji: "🐟", defaultUnit: "kg", hint: "মাছের দাম ও পরিমান লিখুন" },
-  { id: "dim", name: "ডিম", emoji: "🥚", defaultUnit: "pcs", hint: "ডিমের দাম ও পরিমান লিখুন" },
-  { id: "mosla", name: "মসলা", emoji: "🫙", defaultUnit: "pack", hint: "মসলার দাম ও পরিমান লিখুন" },
-  { id: "peyaj", name: "পেঁয়াজ", emoji: "🧅", defaultUnit: "kg", hint: "পেঁয়াজের দাম ও পরিমান লিখুন" },
-  { id: "morich", name: "মরিচ", emoji: "🌶️", defaultUnit: "gram", hint: "মরিচের দাম ও পরিমান লিখুন" },
-  { id: "rosun", name: "রসুন", emoji: "🧄", defaultUnit: "gram", hint: "রসুনের দাম ও পরিমান লিখুন" },
-  { id: "others", name: "অন্যান্য", emoji: "•••", defaultUnit: "pcs", hint: "আইটেমের নাম, দাম ও পরিমান লিখুন", isCustom: true },
+  { id: "chal", name: "চাল", emoji: "🍚", iconUrl: "/bazar-icons/rice.png", defaultUnit: "kg", hint: "চালের দাম ও পরিমান লিখুন" },
+  { id: "dal", name: "ডাল", emoji: "🥣", iconUrl: "/bazar-icons/lentils.png", defaultUnit: "kg", hint: "ডালের দাম ও পরিমান লিখুন" },
+  { id: "tel", name: "তেল", emoji: "oil", iconType: "oil", iconUrl: "/bazar-icons/oil-bottle.png", defaultUnit: "liter", hint: "তেলের দাম ও পরিমান লিখুন" },
+  { id: "sobji", name: "সবজি", emoji: "🥬", iconUrl: "/bazar-icons/leafy-greens.png", defaultUnit: "kg", hint: "সবজির দাম ও পরিমান লিখুন" },
+  { id: "mangsho", name: "মাংস", emoji: "🥩", iconUrl: "/bazar-icons/meat.png", defaultUnit: "kg", hint: "মাংসের দাম ও পরিমান লিখুন" },
+  { id: "mach", name: "মাছ", emoji: "🐟", iconUrl: "/bazar-icons/fish.png", defaultUnit: "kg", hint: "মাছের দাম ও পরিমান লিখুন" },
+  { id: "dim", name: "ডিম", emoji: "🥚", iconUrl: "/bazar-icons/egg.png", defaultUnit: "pcs", hint: "ডিমের দাম ও পরিমান লিখুন" },
+  { id: "mosla", name: "মসলা", emoji: "🫙", iconUrl: "/bazar-icons/spice-jar.png", defaultUnit: "pack", hint: "মসলার দাম ও পরিমান লিখুন" },
+  { id: "peyaj", name: "পেঁয়াজ", emoji: "🧅", iconUrl: "/bazar-icons/onion.png", defaultUnit: "kg", hint: "পেঁয়াজের দাম ও পরিমান লিখুন" },
+  { id: "morich", name: "মরিচ", emoji: "🌶️", iconUrl: "/bazar-icons/green-chili.png", defaultUnit: "gram", hint: "মরিচের দাম ও পরিমান লিখুন" },
+  { id: "rosun", name: "রসুন", emoji: "🧄", iconUrl: "/bazar-icons/garlic.png", defaultUnit: "gram", hint: "রসুনের দাম ও পরিমান লিখুন" },
+  { id: "ada", name: "আদা", emoji: "🫚", iconUrl: "/bazar-icons/ginger.png", defaultUnit: "gram", hint: "আদার দাম ও পরিমান লিখুন" },
+  { id: "lobon", name: "লবণ", emoji: "🧂", iconUrl: "/bazar-icons/salt.png", defaultUnit: "kg", hint: "লবণের দাম ও পরিমান লিখুন" },
+  { id: "chini", name: "চিনি", emoji: "🍬", iconUrl: "/bazar-icons/sugar.png", defaultUnit: "kg", hint: "চিনির দাম ও পরিমান লিখুন" },
+  { id: "ata", name: "আটা", emoji: "🌾", iconUrl: "/bazar-icons/flour-sack.png", defaultUnit: "kg", hint: "আটার দাম ও পরিমান লিখুন" },
+  { id: "dudh", name: "দুধ", emoji: "🥛", iconUrl: "/bazar-icons/milk.png", defaultUnit: "liter", hint: "দুধের দাম ও পরিমান লিখুন" },
+  { id: "accessories", name: "কিচেন সরঞ্জাম", emoji: "🧽", iconUrl: "/bazar-icons/dishwash-liquid.png", defaultUnit: "pcs", hint: "রান্নার ও কিচেন সরঞ্জামের দাম ও পরিমান লিখুন" },
+  { id: "others", name: "অন্যান্য", emoji: "•••", iconUrl: "/bazar-icons/basket.png", defaultUnit: "pcs", hint: "আইটেমের নাম, দাম ও পরিমান লিখুন", isCustom: true },
 ];
 
 let latestCommonBazarItems = BAZAR_COMMON_ITEMS;
@@ -774,21 +788,40 @@ function PremiumDropdown({
   );
 }
 
+function renderPngBazarIcon(src, size = 24) {
+  return (
+    <TransparentFoodIcon
+      src={src || "/bazar-icons/basket.png"}
+      className="bazar-common-uploaded-icon"
+      style={{ width: size, height: size }}
+    />
+  );
+}
+
+const SPICE_VARIANT_PNG = {
+  chicken: "/bazar-icons/masala-pack.png",
+  fish: "/bazar-icons/masala-pack.png",
+  biryani: "/bazar-icons/masala-pack.png",
+  garam: "/bazar-icons/garam-masala.png",
+  cumin: "/bazar-icons/cumin-powder.png",
+  turmeric: "/bazar-icons/turmeric-powder.png",
+  chili: "/bazar-icons/chili-powder.png",
+  coriander: "/bazar-icons/coriander-powder.png",
+  panchPhoron: "/bazar-icons/panch-phoron.png",
+  cardamom: "/bazar-icons/cardamom.png",
+  clove: "/bazar-icons/clove.png",
+  mustard: "/bazar-icons/panch-phoron.png",
+};
+
 function renderCommonBazarIcon(preset, size = 24) {
-  if (!preset) return "🛒";
+  if (!preset) return renderPngBazarIcon("/bazar-icons/basket.png", size);
   if (preset.iconUrl) {
-    return (
-      <TransparentFoodIcon
-        src={preset.iconUrl}
-        className="bazar-common-uploaded-icon"
-        style={{ width: size, height: size }}
-      />
-    );
+    return renderPngBazarIcon(preset.iconUrl, size);
   }
   if (preset.iconType === "oil" || preset.id === "tel") {
-    return <OilBottleIcon size={size} />;
+    return renderPngBazarIcon("/bazar-icons/oil-bottle.png", size);
   }
-  return preset.emoji || "🛒";
+  return renderPngBazarIcon("/bazar-icons/basket.png", size);
 }
 
 const BAZAR_MOSHLA_OPTIONS = [
@@ -965,6 +998,15 @@ function classifyBazarDashboardGroup(baseName) {
     return { groupName: "মাছ", emoji: "🐟", subName };
   }
 
+  const matchedCatalog = findBazarFoodCatalogItem(clean);
+  if (matchedCatalog?.parentId === "accessories" || clean.startsWith("কিচেন সরঞ্জাম")) {
+    const subName =
+      clean === "কিচেন সরঞ্জাম"
+        ? "সাধারণ সরঞ্জাম"
+        : clean.replace(/^কিচেন সরঞ্জাম\s*[-–:]\s*/, "").trim() || matchedCatalog?.name || clean;
+    return { groupName: "কিচেন সরঞ্জাম", emoji: "🧽", subName };
+  }
+
   return null;
 }
 
@@ -1025,6 +1067,14 @@ const BAZAR_ITEM_ALIAS_IDS = [
   ["chili", "morich"],
   ["chilli", "morich"],
   ["garlic", "rosun"],
+  ["ginger", "ada"],
+  ["salt", "lobon"],
+  ["sugar", "chini"],
+  ["flour", "ata"],
+  ["milk", "dudh"],
+  ["kitchen", "accessories"],
+  ["dishwash", "accessories"],
+  ["tissue", "accessories"],
 ];
 
 function isOilFoodName(clean) {
@@ -1044,15 +1094,20 @@ function isOilFoodName(clean) {
 
 function renderBazarItemIcon(itemName, size = 18) {
   const clean = normalizeBazarFoodSearch(String(itemName || "").replace(/\([^)]*\)/g, ""));
+  if (clean.includes("সরিষার তেল") || clean.includes("mustard oil")) {
+    return renderPngBazarIcon("/bazar-icons/mustard-oil.png", size);
+  }
   if (isOilFoodName(clean)) {
     const telPreset = latestCommonBazarItems.find((preset) => preset.id === "tel");
     if (telPreset?.iconUrl) return renderCommonBazarIcon(telPreset, size);
-    return <OilBottleIcon size={size} />;
+    return renderPngBazarIcon("/bazar-icons/oil-bottle.png", size);
   }
   const spiceVariant = getSpiceIconVariant(clean);
-  if (spiceVariant) return <SpiceBazarIcon variant={spiceVariant} size={size} />;
+  if (spiceVariant && SPICE_VARIANT_PNG[spiceVariant]) {
+    return renderPngBazarIcon(SPICE_VARIANT_PNG[spiceVariant], size);
+  }
   const catalogItem = findBazarFoodCatalogItem(clean);
-  if (catalogItem?.emoji) return catalogItem.emoji;
+  if (catalogItem?.iconUrl) return renderPngBazarIcon(catalogItem.iconUrl, size);
   const presets = [...latestCommonBazarItems]
     .filter((preset) => !preset.isCustom && String(preset.name || "").trim())
     .sort((a, b) => String(b.name).length - String(a.name).length);
@@ -1075,35 +1130,28 @@ function renderBazarItemIcon(itemName, size = 18) {
     clean.includes("গুড়া") ||
     BAZAR_MOSHLA_OPTIONS.some((opt) => clean.includes(opt.toLowerCase()))
   ) {
-    return "🫙";
+    return renderPngBazarIcon("/bazar-icons/spice-jar.png", size);
   }
-  if (clean.includes("মুরগি") || clean.includes("গরু")) {
-    return "🥩";
+  if (clean.includes("মুরগি")) {
+    return renderPngBazarIcon("/bazar-icons/chicken.png", size);
+  }
+  if (clean.includes("গরু") || clean.includes("খাসি")) {
+    return renderPngBazarIcon("/bazar-icons/meat.png", size);
   }
   if (isSobjiBaseName(clean).isSobji) {
-    return "🥬";
+    return renderPngBazarIcon("/bazar-icons/leafy-greens.png", size);
   }
   if (
     BAZAR_MACH_SUGGESTIONS.some(
       (m) => clean === m.name.toLowerCase() || m.aliases.some((a) => a === clean),
     )
   ) {
-    return "🐟";
+    return renderPngBazarIcon("/bazar-icons/fish.png", size);
   }
-  return "🛒";
+  return renderPngBazarIcon("/bazar-icons/basket.png", size);
 }
 
 function renderBazarReportIcon(itemName, size = 18) {
-  const clean = normalizeBazarFoodSearch(
-    String(itemName || "").replace(/\([^)]*\)/g, ""),
-  );
-  if (isOilFoodName(clean)) {
-    const telPreset = latestCommonBazarItems.find((preset) => preset.id === "tel");
-    if (telPreset?.iconUrl) return renderCommonBazarIcon(telPreset, size);
-    return <OilBottleIcon size={size} />;
-  }
-  const spiceVariant = getSpiceIconVariant(clean);
-  if (spiceVariant) return <SpiceBazarIcon variant={spiceVariant} size={size} />;
   return renderBazarItemIcon(itemName, size);
 }
 
@@ -1884,13 +1932,19 @@ function App() {
   const isDeleteSuccessToast = /\b(?:deleted|removed)\b/i.test(bazarSuccessToast);
   const [pendingBazarDelete, setPendingBazarDelete] = useState(null);
   const [confirmDialog, setConfirmDialog] = useState(null);
-  const [commonBazarItems, setCommonBazarItems] = useState(BAZAR_COMMON_ITEMS);
+  const [customBazarItems, setCustomBazarItems] = useState([]);
+  const [legacyMigratedItems, setLegacyMigratedItems] = useState([]);
+  const commonBazarItems = useMemo(() => {
+    const core = BAZAR_COMMON_ITEMS.filter((item) => !item.isCustom);
+    const others = BAZAR_COMMON_ITEMS.find((item) => item.isCustom);
+    return [...core, ...legacyMigratedItems, ...customBazarItems, ...(others ? [others] : [])];
+  }, [legacyMigratedItems, customBazarItems]);
   const [commonItemsModalOpen, setCommonItemsModalOpen] = useState(false);
   const [commonItemsBusy, setCommonItemsBusy] = useState(false);
   const [commonItemForm, setCommonItemForm] = useState({
     editingId: "",
     name: "",
-    emoji: "🛒",
+    emoji: "",
     iconUrl: "",
     defaultUnit: "kg",
   });
@@ -1903,14 +1957,55 @@ function App() {
   const getCommonBazarSuggestions = (query) => {
     const normalized = normalizeBazarFoodSearch(query);
     const visibleParents = commonBazarItems.filter((item) => !item.isCustom);
+    const customParent = commonBazarItems.find((item) => item.isCustom) || null;
+    const toCatalogSuggestion = (catalogItem, sortIndex, searchScore = sortIndex) => {
+      const parent =
+        commonBazarItems.find((item) => item.id === catalogItem.parentId) ||
+        (catalogItem.parentId === "others" ? customParent : visibleParents[0] || null);
+      if (!parent) return null;
+      const resolvedName =
+        catalogItem.parentId === "sobji"
+          ? `সবজি - ${catalogItem.name}`
+          : catalogItem.parentId === "mach"
+            ? `মাছ - ${catalogItem.name}`
+            : catalogItem.name;
+      return {
+        ...parent,
+        name: catalogItem.name,
+        emoji: catalogItem.emoji || "",
+        iconUrl: catalogItem.iconUrl || parent.iconUrl || "/bazar-icons/basket.png",
+        iconType: undefined,
+        defaultUnit: catalogItem.defaultUnit || parent.defaultUnit,
+        aliases: catalogItem.aliases || [],
+        suggestionKey: `food-${catalogItem.id}`,
+        parentName: parent.name,
+        subItem: catalogItem.name,
+        resolvedName,
+        isCatalogItem: true,
+        searchScore,
+        sortIndex,
+      };
+    };
+
     if (!normalized) {
-      return visibleParents.map((item, index) => ({
+      const baseList = visibleParents.map((item, index) => ({
         ...item,
         suggestionKey: `preset-${item.id}`,
         parentName: item.name,
         subItem: "",
         searchScore: index,
       }));
+      const seenEmpty = new Set(baseList.map((item) => normalizeBazarFoodSearch(item.name)));
+      const catalogBrowse = BAZAR_FOOD_CATALOG
+        .map((catalogItem, index) => toCatalogSuggestion(catalogItem, baseList.length + index))
+        .filter((item) => {
+          if (!item) return false;
+          const key = normalizeBazarFoodSearch(item.name);
+          if (seenEmpty.has(key)) return false;
+          seenEmpty.add(key);
+          return true;
+        });
+      return [...baseList, ...catalogBrowse];
     }
 
     const parentSuggestions = visibleParents
@@ -1933,34 +2028,10 @@ function App() {
       })
       .filter((item) => Number.isFinite(item.searchScore));
 
-    const customParent = commonBazarItems.find((item) => item.isCustom) || null;
-    const catalogSuggestions = searchBazarFoodCatalog(normalized, 24)
-      .map((catalogItem, index) => {
-        const parent = commonBazarItems.find((item) => item.id === catalogItem.parentId)
-          || (catalogItem.parentId === "others" ? customParent : null);
-        if (!parent) return null;
-        const resolvedName = catalogItem.parentId === "sobji"
-          ? `সবজি - ${catalogItem.name}`
-          : catalogItem.parentId === "mach"
-            ? `মাছ - ${catalogItem.name}`
-            : catalogItem.name;
-        return {
-          ...parent,
-          name: catalogItem.name,
-          emoji: catalogItem.emoji,
-          iconUrl: "",
-          iconType: undefined,
-          defaultUnit: catalogItem.defaultUnit || parent.defaultUnit,
-          aliases: catalogItem.aliases || [],
-          suggestionKey: `food-${catalogItem.id}`,
-          parentName: parent.name,
-          subItem: catalogItem.name,
-          resolvedName,
-          isCatalogItem: true,
-          searchScore: catalogItem.searchScore,
-          sortIndex: visibleParents.length + index,
-        };
-      })
+    const catalogSuggestions = searchBazarFoodCatalog(normalized, 30)
+      .map((catalogItem, index) =>
+        toCatalogSuggestion(catalogItem, visibleParents.length + index, catalogItem.searchScore),
+      )
       .filter(Boolean);
 
     const seen = new Set();
@@ -1972,13 +2043,14 @@ function App() {
         seen.add(key);
         return true;
       })
-      .slice(0, 15);
+      .slice(0, 20);
   };
   const getBazarPickerSuggestionPatch = (suggestion) => ({
     itemId: suggestion.id,
     customName: suggestion.isCustom && suggestion.isCatalogItem ? suggestion.name : "",
     catalogName: suggestion.resolvedName || "",
-    catalogEmoji: suggestion.isCatalogItem ? suggestion.emoji : "",
+    catalogEmoji: "",
+    catalogIconUrl: suggestion.isCatalogItem ? suggestion.iconUrl || "" : "",
     unit: suggestion.defaultUnit,
     ...(suggestion.id === "sobji" && suggestion.subItem ? { sobjiName: suggestion.subItem } : {}),
     ...(suggestion.id === "mach" && suggestion.subItem ? { machName: suggestion.subItem } : {}),
@@ -4862,6 +4934,7 @@ function App() {
         { data: monthUtilitySetting, error: monthUtilityError },
         { data: bazarNeededSetting, error: bazarNeededError },
         { data: commonBazarSetting, error: commonBazarError },
+        { data: customBazarSetting, error: customBazarError },
       ] = await Promise.all([
         supabase
           .from("profiles")
@@ -4898,6 +4971,11 @@ function App() {
           .select("value")
           .eq("key", "bazar_common_items")
           .maybeSingle(),
+        supabase
+          .from("app_settings")
+          .select("value")
+          .eq("key", "bazar_custom_items")
+          .maybeSingle(),
       ]);
       if (pe) throw pe;
       if (mealSettingError) throw mealSettingError;
@@ -4905,28 +4983,59 @@ function App() {
       if (sharedUtilityError) throw sharedUtilityError;
       if (monthUtilityError) throw monthUtilityError;
       if (bazarNeededError) throw bazarNeededError;
+      if (!customBazarError && customBazarSetting?.value) {
+        try {
+          const parsedCustom = JSON.parse(customBazarSetting.value);
+          if (Array.isArray(parsedCustom)) {
+            const normalizedCustom = parsedCustom
+              .filter((item) => item && typeof item === "object" && String(item.name || "").trim() && !item.isCustom)
+              .map((item, idx) => ({
+                id: String(item.id || `custom_${idx}`),
+                name: String(item.name).trim(),
+                emoji: "",
+                iconUrl: item.iconUrl ? String(item.iconUrl).trim() : "/bazar-icons/basket.png",
+                defaultUnit: String(item.defaultUnit || "kg"),
+                hint: item.hint ? String(item.hint) : `${String(item.name).trim()} এর দাম ও পরিমান লিখুন`,
+              }));
+            setCustomBazarItems(normalizedCustom);
+          }
+        } catch (err) {
+          console.warn("Could not parse bazar_custom_items:", err?.message);
+        }
+      } else {
+        setCustomBazarItems([]);
+      }
       if (!commonBazarError && commonBazarSetting?.value) {
         try {
           const parsedCommon = JSON.parse(commonBazarSetting.value);
           if (Array.isArray(parsedCommon) && parsedCommon.length > 0) {
-            const normalizedCommon = parsedCommon
-              .filter((item) => item && typeof item === "object" && String(item.name || "").trim())
+            const builtInIds = new Set(BAZAR_COMMON_ITEMS.map((i) => i.id));
+            const builtInNames = new Set(
+              BAZAR_COMMON_ITEMS.map((i) => normalizeBazarFoodSearch(i.name)),
+            );
+            const migrated = parsedCommon
+              .filter((item) => {
+                if (!item || typeof item !== "object" || item.isCustom) return false;
+                const rawName = String(item.name || "").trim();
+                if (!rawName) return false;
+                if (builtInIds.has(String(item.id || ""))) return false;
+                const normName = normalizeBazarFoodSearch(rawName);
+                if (builtInNames.has(normName)) return false;
+                if (findBazarFoodCatalogItem(rawName)) return false;
+                return true;
+              })
               .map((item, idx) => ({
-                id: String(item.id || `custom_${idx}`),
+                id: String(item.id || `migrated_${idx}`),
                 name: String(item.name).trim(),
-                emoji: String(item.emoji || "🛒").trim() || "🛒",
-                iconUrl: item.iconUrl ? String(item.iconUrl).trim() : "",
-                iconType: item.iconType ? String(item.iconType) : undefined,
+                emoji: "",
+                iconUrl: item.iconUrl ? String(item.iconUrl).trim() : "/bazar-icons/basket.png",
                 defaultUnit: String(item.defaultUnit || "kg"),
                 hint: item.hint ? String(item.hint) : `${String(item.name).trim()} এর দাম ও পরিমান লিখুন`,
-                isCustom: Boolean(item.isCustom),
               }));
-            if (normalizedCommon.length > 0) {
-              setCommonBazarItems(normalizedCommon);
-            }
+            setLegacyMigratedItems(migrated);
           }
         } catch (err) {
-          console.warn("Could not parse bazar_common_items:", err?.message);
+          console.warn("Could not parse legacy bazar_common_items:", err?.message);
         }
       }
       const activeProfile = (profiles || []).find(
@@ -5623,8 +5732,8 @@ function App() {
   }
   async function saveCommonBazarItems(nextItems, successMessage = "") {
     if (!admin || commonItemsBusy) return false;
-    const previousItems = commonBazarItems;
-    setCommonBazarItems(nextItems);
+    const previousItems = customBazarItems;
+    setCustomBazarItems(nextItems);
     if (!supabaseConfigured) {
       if (successMessage) {
         setBazarSuccessToast(successMessage);
@@ -5636,7 +5745,7 @@ function App() {
     try {
       const { error } = await supabase.from("app_settings").upsert(
         {
-          key: "bazar_common_items",
+          key: "bazar_custom_items",
           value: JSON.stringify(nextItems),
           updated_at: new Date().toISOString(),
         },
@@ -5649,8 +5758,8 @@ function App() {
       }
       return true;
     } catch (error) {
-      setCommonBazarItems(previousItems);
-      alert(`Could not update common items: ${error.message}`);
+      setCustomBazarItems(previousItems);
+      alert(`Could not update custom items: ${error.message}`);
       return false;
     } finally {
       setCommonItemsBusy(false);
@@ -5660,18 +5769,16 @@ function App() {
     if (event) event.preventDefault();
     if (!admin || commonItemsBusy) return;
     const trimmedName = commonItemForm.name.trim();
-    const trimmedEmoji = commonItemForm.emoji.trim() || "🛒";
-    const trimmedIconUrl = String(commonItemForm.iconUrl || "").trim();
+    const trimmedIconUrl = String(commonItemForm.iconUrl || "").trim() || "/bazar-icons/basket.png";
     if (!trimmedName) return;
     if (commonItemForm.editingId) {
-      const nextItems = commonBazarItems.map((item) =>
+      const nextItems = customBazarItems.map((item) =>
         item.id === commonItemForm.editingId
           ? {
               ...item,
               name: trimmedName,
-              emoji: trimmedEmoji,
+              emoji: "",
               iconUrl: trimmedIconUrl,
-              iconType: trimmedIconUrl ? undefined : item.iconType,
               defaultUnit: commonItemForm.defaultUnit || item.defaultUnit || "kg",
               hint: `${trimmedName} এর দাম ও পরিমান লিখুন`,
             }
@@ -5679,7 +5786,7 @@ function App() {
       );
       const ok = await saveCommonBazarItems(nextItems, `Updated "${trimmedName}"`);
       if (ok) {
-        setCommonItemForm({ editingId: "", name: "", emoji: "🛒", iconUrl: "", defaultUnit: "kg" });
+        setCommonItemForm({ editingId: "", name: "", emoji: "", iconUrl: "", defaultUnit: "kg" });
       }
       return;
     }
@@ -5687,27 +5794,19 @@ function App() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_+|_+$/g, "");
-    const newId = `${slug || "item"}_${Date.now().toString(36)}`;
+    const newId = `custom_${slug || "item"}_${Date.now().toString(36)}`;
     const newItem = {
       id: newId,
       name: trimmedName,
-      emoji: trimmedEmoji,
+      emoji: "",
       iconUrl: trimmedIconUrl,
       defaultUnit: commonItemForm.defaultUnit || "kg",
       hint: `${trimmedName} এর দাম ও পরিমান লিখুন`,
     };
-    const othersIdx = commonBazarItems.findIndex((item) => item.isCustom);
-    const nextItems =
-      othersIdx >= 0
-        ? [
-            ...commonBazarItems.slice(0, othersIdx),
-            newItem,
-            ...commonBazarItems.slice(othersIdx),
-          ]
-        : [...commonBazarItems, newItem];
+    const nextItems = [...customBazarItems, newItem];
     const ok = await saveCommonBazarItems(nextItems, `Added "${trimmedName}"`);
     if (ok) {
-      setCommonItemForm({ editingId: "", name: "", emoji: "🛒", iconUrl: "", defaultUnit: "kg" });
+      setCommonItemForm({ editingId: "", name: "", emoji: "", iconUrl: "", defaultUnit: "kg" });
     }
   }
   function editCommonItemRow(item) {
@@ -5715,53 +5814,49 @@ function App() {
     setCommonItemForm({
       editingId: item.id,
       name: item.name,
-      emoji: item.iconType === "oil" ? "🫗" : item.emoji || "🛒",
+      emoji: "",
       iconUrl: item.iconUrl || "",
       defaultUnit: item.defaultUnit || "kg",
     });
   }
   async function deleteCommonItemRow(item) {
     if (!admin || commonItemsBusy) return;
-    if (commonBazarItems.length <= 1) {
-      alert("At least one common item must remain.");
-      return;
-    }
     const confirmed = await askConfirm(
-      `Remove "${item.name}" from Common Items?`,
-      "Delete common item?",
+      `Remove "${item.name}" from Manage Items?`,
+      "Delete custom item?",
       "danger",
     );
     if (!confirmed) return;
-    const nextItems = commonBazarItems.filter((entry) => entry.id !== item.id);
-    if (bazarItemPicker.itemId === item.id && nextItems[0]) {
+    const nextItems = customBazarItems.filter((entry) => entry.id !== item.id);
+    if (bazarItemPicker.itemId === item.id) {
       setBazarItemPicker((prev) => ({
         ...prev,
-        itemId: nextItems[0].id,
-        unit: nextItems[0].defaultUnit,
+        itemId: "",
+        unit: "kg",
       }));
     }
-    if (bazarEditPicker.itemId === item.id && nextItems[0]) {
+    if (bazarEditPicker.itemId === item.id) {
       setBazarEditPicker((prev) => ({
         ...prev,
-        itemId: nextItems[0].id,
-        unit: nextItems[0].defaultUnit,
+        itemId: "",
+        unit: "kg",
       }));
     }
     if (commonItemForm.editingId === item.id) {
-      setCommonItemForm({ editingId: "", name: "", emoji: "🛒", defaultUnit: "kg" });
+      setCommonItemForm({ editingId: "", name: "", emoji: "", iconUrl: "", defaultUnit: "kg" });
     }
     await saveCommonBazarItems(nextItems, `Deleted "${item.name}"`);
   }
   async function resetCommonBazarItems() {
-    if (!admin || commonItemsBusy) return;
+    if (!admin || commonItemsBusy || !customBazarItems.length) return;
     const confirmed = await askConfirm(
-      "Restore the default Common Items list (names and icons)?",
-      "Reset common items?",
-      "",
+      "Remove all custom items from Manage Items?",
+      "Clear custom items?",
+      "danger",
     );
     if (!confirmed) return;
-    await saveCommonBazarItems(BAZAR_COMMON_ITEMS, "Restored default common items");
-    setCommonItemForm({ editingId: "", name: "", emoji: "🛒", defaultUnit: "kg" });
+    await saveCommonBazarItems([], "Cleared custom items");
+    setCommonItemForm({ editingId: "", name: "", emoji: "", iconUrl: "", defaultUnit: "kg" });
   }
   async function saveBazarNeededItems(nextItems, successMessage = "") {
     if (!supabaseConfigured || bazarNeededBusy) return false;
@@ -11543,7 +11638,12 @@ function App() {
                         <div className={`bazar-item-search-control${chosenBazarNeededPreset ? " has-selection" : ""}`}>
                           <span className="bazar-item-search-icon" aria-hidden="true">
                             {chosenBazarNeededPreset
-                              ? (bazarNeededPicker.catalogEmoji || renderCommonBazarIcon(chosenBazarNeededPreset, 22))
+                              ? renderCommonBazarIcon(
+                                  bazarNeededPicker.catalogIconUrl
+                                    ? { iconUrl: bazarNeededPicker.catalogIconUrl }
+                                    : chosenBazarNeededPreset,
+                                  22,
+                                )
                               : <Search size={18} />}
                           </span>
                           <input
@@ -11567,6 +11667,7 @@ function App() {
                                 customName: "",
                                 catalogName: "",
                                 catalogEmoji: "",
+                                catalogIconUrl: "",
                               }));
                             }}
                             disabled={bazarNeededBusy}
@@ -12281,7 +12382,12 @@ function App() {
                         <div className={`bazar-item-search-control${chosenBazarPreset ? " has-selection" : ""}`}>
                           <span className="bazar-item-search-icon" aria-hidden="true">
                             {chosenBazarPreset
-                              ? (bazarItemPicker.catalogEmoji || renderCommonBazarIcon(chosenBazarPreset, 22))
+                              ? renderCommonBazarIcon(
+                                  bazarItemPicker.catalogIconUrl
+                                    ? { iconUrl: bazarItemPicker.catalogIconUrl }
+                                    : chosenBazarPreset,
+                                  22,
+                                )
                               : <Search size={18} />}
                           </span>
                           <input
@@ -12306,6 +12412,7 @@ function App() {
                                 customName: "",
                                 catalogName: "",
                                 catalogEmoji: "",
+                                catalogIconUrl: "",
                               }));
                             }}
                           />
@@ -13177,7 +13284,12 @@ function App() {
                           <div className={`bazar-item-search-control${chosenBazarEditPreset ? " has-selection" : ""}`}>
                             <span className="bazar-item-search-icon" aria-hidden="true">
                               {chosenBazarEditPreset
-                                ? (bazarEditPicker.catalogEmoji || renderCommonBazarIcon(chosenBazarEditPreset, 22))
+                                ? renderCommonBazarIcon(
+                                    bazarEditPicker.catalogIconUrl
+                                      ? { iconUrl: bazarEditPicker.catalogIconUrl }
+                                      : chosenBazarEditPreset,
+                                    22,
+                                  )
                                 : <Search size={18} />}
                             </span>
                             <input
@@ -13201,6 +13313,7 @@ function App() {
                                   customName: "",
                                   catalogName: "",
                                   catalogEmoji: "",
+                                  catalogIconUrl: "",
                                 }));
                               }}
                             />
@@ -13796,9 +13909,9 @@ function App() {
             >
               <div className="bazar-common-manage-head">
                 <div>
-                  <span className="bazar-common-manage-eyebrow">ADMIN CATALOG</span>
-                  <h3>Manage Common Items</h3>
-                  <p>Add, edit, or delete quick-pick items and icons.</p>
+                  <span className="bazar-common-manage-eyebrow">CUSTOM ITEMS</span>
+                  <h3>Manage Custom Items</h3>
+                  <p>Add a unique item only if it is not already in the main bazar list.</p>
                 </div>
                 <button
                   type="button"
@@ -13817,15 +13930,11 @@ function App() {
                     <span>Icon</span>
                     <div className="bazar-common-upload-box">
                       <span className="bazar-common-upload-preview" aria-hidden="true">
-                        {commonItemForm.iconUrl ? (
-                          <TransparentFoodIcon
-                            src={commonItemForm.iconUrl}
-                            className="bazar-common-uploaded-icon"
-                            style={{ width: 22, height: 22 }}
-                          />
-                        ) : (
-                          commonItemForm.emoji || "🛒"
-                        )}
+                        <TransparentFoodIcon
+                          src={commonItemForm.iconUrl || "/bazar-icons/basket.png"}
+                          className="bazar-common-uploaded-icon"
+                          style={{ width: 22, height: 22 }}
+                        />
                       </span>
                       <label className="bazar-common-upload-btn" title="Upload icon image">
                         <ImagePlus size={14} />
@@ -13920,54 +14029,64 @@ function App() {
               </form>
 
               <div className="bazar-common-manage-list" role="list">
-                {commonBazarItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className={`bazar-common-manage-row${commonItemForm.editingId === item.id ? " is-editing" : ""}`}
-                    role="listitem"
-                  >
-                    <span className="bazar-common-manage-row-icon" aria-hidden="true">
-                      {renderCommonBazarIcon(item, 22)}
-                    </span>
-                    <div className="bazar-common-manage-row-copy">
-                      <strong>{item.name}</strong>
-                      <small>Default unit: {item.defaultUnit || "kg"}</small>
+                {customBazarItems.length > 0 ? (
+                  customBazarItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className={`bazar-common-manage-row${commonItemForm.editingId === item.id ? " is-editing" : ""}`}
+                      role="listitem"
+                    >
+                      <span className="bazar-common-manage-row-icon" aria-hidden="true">
+                        {renderCommonBazarIcon(item, 22)}
+                      </span>
+                      <div className="bazar-common-manage-row-copy">
+                        <strong>{item.name}</strong>
+                        <small>Default unit: {item.defaultUnit || "kg"}</small>
+                      </div>
+                      <div className="bazar-common-manage-row-actions">
+                        <button
+                          type="button"
+                          className="icon-btn bazar-action"
+                          title={`Edit ${item.name}`}
+                          aria-label={`Edit ${item.name}`}
+                          onClick={() => editCommonItemRow(item)}
+                          disabled={commonItemsBusy}
+                        >
+                          <Pencil size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          className="icon-btn danger bazar-action"
+                          title={`Delete ${item.name}`}
+                          aria-label={`Delete ${item.name}`}
+                          onClick={() => deleteCommonItemRow(item)}
+                          disabled={commonItemsBusy}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
                     </div>
-                    <div className="bazar-common-manage-row-actions">
-                      <button
-                        type="button"
-                        className="icon-btn bazar-action"
-                        title={`Edit ${item.name}`}
-                        aria-label={`Edit ${item.name}`}
-                        onClick={() => editCommonItemRow(item)}
-                        disabled={commonItemsBusy}
-                      >
-                        <Pencil size={14} />
-                      </button>
-                      <button
-                        type="button"
-                        className="icon-btn danger bazar-action"
-                        title={`Delete ${item.name}`}
-                        aria-label={`Delete ${item.name}`}
-                        onClick={() => deleteCommonItemRow(item)}
-                        disabled={commonItemsBusy || commonBazarItems.length <= 1}
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  ))
+                ) : (
+                  <p className="bazar-common-manage-empty">
+                    No custom items in Manage Items. All regular groceries, cooking items, and accessories are built into the main item list.
+                  </p>
+                )}
               </div>
 
               <div className="bazar-common-manage-footer">
-                <button
-                  type="button"
-                  className="secondary bazar-action"
-                  onClick={resetCommonBazarItems}
-                  disabled={commonItemsBusy}
-                >
-                  <RotateCcw size={14} /> Reset defaults
-                </button>
+                {customBazarItems.length > 0 ? (
+                  <button
+                    type="button"
+                    className="secondary bazar-action"
+                    onClick={resetCommonBazarItems}
+                    disabled={commonItemsBusy}
+                  >
+                    <RotateCcw size={14} /> Clear custom items
+                  </button>
+                ) : (
+                  <span />
+                )}
                 <button
                   type="button"
                   className="primary bazar-action"

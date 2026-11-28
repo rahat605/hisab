@@ -7176,3 +7176,51 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .main.bazar-
     z-index: 2147483100 !important;
   }
 }
+
+/* ==========================================================================
+ * Built-in Transparent PNG Bazar Icons & Clean Manage Custom Items Modal
+ * ========================================================================== */
+:root body #app-shell#app-shell.app.premium-theme img.bazar-builtin-png-icon,
+html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme img.bazar-builtin-png-icon {
+  display: block !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+:root body #app-shell#app-shell.app.premium-theme :is(
+  .add-bazar-modal .bazar-item-suggestion-icon,
+  .add-bazar-modal .bazar-tracked-item > span:first-child,
+  .bazar-common-manage-row-icon,
+  .bazar-common-upload-preview
+),
+html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme :is(
+  .add-bazar-modal .bazar-item-suggestion-icon,
+  .add-bazar-modal .bazar-tracked-item > span:first-child,
+  .bazar-common-manage-row-icon,
+  .bazar-common-upload-preview
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+:root body #app-shell#app-shell.app.premium-theme .bazar-common-manage-empty {
+  margin: 0 !important;
+  padding: 18px 14px !important;
+  border: 1px dashed rgba(82, 146, 124, 0.34) !important;
+  border-radius: 12px !important;
+  background: rgba(240, 249, 244, 0.55) !important;
+  color: #526b60 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  text-align: center !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .bazar-common-manage-empty {
+  border-color: rgba(82, 146, 124, 0.32) !important;
+  background: rgba(16, 38, 31, 0.65) !important;
+  color: #9dc0b1 !important;
+}
