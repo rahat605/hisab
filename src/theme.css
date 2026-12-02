@@ -4476,7 +4476,7 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme :is(.app-foo
     width: 100% !important;
     table-layout: fixed !important;
     border-collapse: separate !important;
-    border-spacing: 0 5px !important;
+    border-spacing: 0 !important;
   }
 
   :root body #app-shell#app-shell.app.premium-theme .main.bazar-page .bazar-history-panel table thead th {
@@ -7486,6 +7486,10 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .main.bazar-
 }
 
 /* Price-free Need to Buy entry uses two balanced fields. */
+:root body #app-shell#app-shell.app.premium-theme .bazar-needed-form {
+  container: need-buy-form / inline-size;
+}
+
 :root body #app-shell#app-shell.app.premium-theme .bazar-needed-form .bazar-simple-fields {
   grid-template-columns: minmax(0, 1.45fr) minmax(190px, .8fr) !important;
 }
@@ -7505,6 +7509,12 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .add-bazar-m
 }
 
 @media (max-width: 620px) {
+  :root body #app-shell#app-shell.app.premium-theme .bazar-needed-form .bazar-simple-fields {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@container need-buy-form (max-width: 400px) {
   :root body #app-shell#app-shell.app.premium-theme .bazar-needed-form .bazar-simple-fields {
     grid-template-columns: minmax(0, 1fr) !important;
   }
@@ -11302,6 +11312,15 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .sidebar .br
 
 html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .sidebar .nav-label {
   color: #82a798 !important;
+}
+
+/* Keep the full navigation menu slightly lower beneath the residence identity. */
+:root body #app-shell#app-shell.app.premium-theme .sidebar .nav-item.nav-overview {
+  margin-top: 10px !important;
+}
+
+:root body #app-shell#app-shell.app.premium-theme .sidebar .brand.sidebar-property-card {
+  margin-top: 8px !important;
 }
 
 html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .sidebar-account-card .sidebar-logout-btn {

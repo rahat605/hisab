@@ -7548,7 +7548,7 @@ body .app.premium-theme .main.pay-rent-app-page > footer strong { color: #126949
   .bazar-history-panel .history-filter { display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:space-between !important; gap:10px !important; margin:18px 0 20px !important; padding:0 !important; }
   .bazar-history-panel .history-filter select { width:auto !important; min-width:130px !important; max-width:55% !important; border-radius:18px !important; min-height:48px !important; }
   .bazar-history-panel .table-wrap { overflow:visible !important; }
-  .bazar-history-panel table { min-width:0 !important; border-spacing:0 8px !important; border-radius:0 !important; }
+  .bazar-history-panel table { min-width:0 !important; border-spacing: 0 !important; border-radius:0 !important; }
   .bazar-history-panel table thead { display:none !important; }
   .bazar-history-panel table tbody { display:flex !important; flex-direction:column !important; gap:8px !important; }
   .bazar-history-panel table tbody tr:not(.bazar-history-empty-row) { display:grid !important; grid-template-columns:68px minmax(0,1fr) auto 42px !important; align-items:center !important; gap:10px !important; padding:14px 12px !important; border:1px solid var(--border,#e9ecf0) !important; border-radius:24px !important; background:var(--panel,#ffffff) !important; box-shadow:0 8px 24px rgba(16, 24, 41, 0.055) !important; }
@@ -7803,7 +7803,7 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table {
   width: 100% !important;
   min-width: 0 !important;
   border-collapse: separate !important;
-  border-spacing: 0 9px !important;
+  border-spacing: 0 !important;
   white-space: normal !important;
 }
 body .app.premium-theme .main.bazar-page .bazar-history-panel thead th {
@@ -7953,7 +7953,7 @@ body .app.premium-theme .main.bazar-page > footer strong { color: #126949 !impor
     height: 60px !important;
   }
   body .app.premium-theme .main.bazar-page .bazar-history-panel .table-wrap { margin: 0 12px !important; }
-  body .app.premium-theme .main.bazar-page .bazar-history-panel table { border-spacing: 0 7px !important; }
+  body .app.premium-theme .main.bazar-page .bazar-history-panel table { border-spacing: 0 !important; }
   body .app.premium-theme .main.bazar-page .bazar-history-panel table thead { display: none !important; }
   body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody {
     display: flex !important;
@@ -9425,7 +9425,7 @@ body .app.premium-theme .main.bazar-page > footer strong { color: #126949 !impor
   body .app.premium-theme .main.bazar-page .bazar-history-panel table {
     width: 100% !important;
     min-width: 0 !important;
-    border-spacing: 0 6px !important;
+    border-spacing: 0 !important;
     border-collapse: separate !important;
   }
   body .app.premium-theme .main.bazar-page .bazar-history-panel table thead {
@@ -13112,7 +13112,7 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
 }
 .settlement-page .settlement-suggestion-value {
   min-width: 76px;
-  text-align: right;
+  text-align: start;
 }
 .settlement-page .settlement-suggestion-value > small,
 .settlement-page .settlement-suggestion-value > strong {
@@ -14692,7 +14692,8 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
   padding: 4px 7px;
   font-size: 15.5px;
   line-height: 1.2;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .settlement-page .settlement-balance-row .settlement-status-col {
   display: flex;
@@ -14744,12 +14745,12 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
     linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%);
 }
 .settlement-page .settlement-balance-row .settlement-plan-panel .settlement-section-heading {
-  padding: 15px 16px 14px;
+  padding: 16px 16px 15px;
   border-bottom: 1px solid #e4eee8;
   background: linear-gradient(135deg, rgba(249, 253, 251, 0.98), rgba(241, 249, 245, 0.92));
 }
 .settlement-page .settlement-balance-row .settlement-plan-panel .settlement-heading-main {
-  gap: 11px;
+  gap: 10px;
 }
 .settlement-page .settlement-balance-row .settlement-panel-icon.plan {
   width: 40px;
@@ -14768,7 +14769,7 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
   letter-spacing: -0.025em;
 }
 .settlement-page .settlement-balance-row .settlement-plan-panel .settlement-section-heading p {
-  margin-top: 2px;
+  margin-top: 3px;
   color: #65776f;
   font-size: 14px;
   font-weight: 550;
@@ -14777,13 +14778,14 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
   display: inline-flex;
   min-height: 34px;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: 8px;
+  padding: 7px 12px;
   border-color: #cfe7dc;
   background: rgba(239, 249, 244, 0.95);
   color: #126446;
   font-size: 13px;
   font-weight: 800;
+  border-radius: 999px;
   box-shadow: 0 4px 12px rgba(28, 96, 70, 0.06);
 }
 .settlement-page .settlement-plan-overview {
@@ -14890,6 +14892,13 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
 .settlement-page .settlement-balance-row .settlement-suggestion-person {
   gap: 7px;
 }
+.settlement-page .settlement-balance-row .settlement-suggestion-person-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.05;
+}
 .settlement-page .settlement-balance-row .settlement-mini-avatar {
   width: 32px;
   height: 32px;
@@ -14921,7 +14930,11 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
   color: #0b855c;
 }
 .settlement-page .settlement-balance-row .settlement-suggestion-value {
-  min-width: 108px;
+  display: flex;
+  min-width: 150px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
   text-align: right;
 }
 .settlement-page .settlement-balance-row .settlement-suggestion-value > small {
@@ -14944,7 +14957,7 @@ body .app.premium-theme .main.bazar-page .bazar-history-panel table tbody tr:not
   color: #6e5691;
 }
 .settlement-page .settlement-balance-row .settlement-suggestion-value > strong {
-  margin-top: 4px;
+  margin-top: 0;
   color: #087651;
   font-size: 19px;
   font-weight: 900;
