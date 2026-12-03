@@ -280,58 +280,58 @@ function canonSpiceName(value) {
   return String(value || "")
     .normalize("NFKC")
     .replace(/\u0981/g, "")
-    .replace(/\u09A1\u09BC/g, "à§œ")
-    .replace(/\u09A2\u09BC/g, "à§")
-    .replace(/\u09AF\u09BC/g, "à§Ÿ")
+    .replace(/\u09A1\u09BC/g, "ড়")
+    .replace(/\u09A2\u09BC/g, "ঢ়")
+    .replace(/\u09AF\u09BC/g, "য়")
     .toLowerCase();
 }
 
 function getSpiceIconVariant(clean) {
   const text = canonSpiceName(clean);
   if (!text) return null;
-  if (text.includes("à¦®à§à¦°à¦—à¦¿à¦° à¦®à¦¸à¦²à¦¾") || text.includes("à¦®à§à¦°à¦—à¦¿ à¦®à¦¸à¦²à¦¾") || text.includes("chicken masala") || text.includes("chicken spice")) {
+  if (text.includes("মুরগির মসলা") || text.includes("মুরগি মসলা") || text.includes("chicken masala") || text.includes("chicken spice")) {
     return "chicken";
   }
-  if (text.includes("à¦®à¦¾à¦›à§‡à¦° à¦®à¦¸à¦²à¦¾") || text.includes("à¦®à¦¾à¦› à¦®à¦¸à¦²à¦¾") || text.includes("fish masala") || text.includes("fish spice")) {
+  if (text.includes("মাছের মসলা") || text.includes("মাছ মসলা") || text.includes("fish masala") || text.includes("fish spice")) {
     return "fish";
   }
-  if (text.includes("à¦¬à¦¿à¦°à¦¿à§Ÿà¦¾à¦¨à¦¿") || text.includes("biriyani") || text.includes("biryani") || text.includes("tehari") || text.includes("à¦¤à§‡à¦¹à¦¾à¦°à¦¿") || text.includes("à¦•à¦¾à¦¬à¦¾à¦¬ à¦®à¦¸à¦²à¦¾")) {
+  if (text.includes("বিরিয়ানি") || text.includes("biriyani") || text.includes("biryani") || text.includes("tehari") || text.includes("তেহারি") || text.includes("কাবাব মসলা")) {
     return "biryani";
   }
-  if (text.includes("à¦—à¦°à¦® à¦®à¦¸à¦²à¦¾") || text.includes("gorom mosla") || text.includes("garam masala") || text.includes("garam mosla")) {
+  if (text.includes("গরম মসলা") || text.includes("gorom mosla") || text.includes("garam masala") || text.includes("garam mosla")) {
     return "garam";
   }
-  if (text.includes("à¦œà¦¿à¦°à¦¾") || text.includes("jira") || text.includes("jire") || text.includes("jeera") || text.includes("cumin")) {
+  if (text.includes("জিরা") || text.includes("jira") || text.includes("jire") || text.includes("jeera") || text.includes("cumin")) {
     return "cumin";
   }
-  if (text.includes("à¦¹à¦²à§à¦¦") || text.includes("holud") || text.includes("halud") || text.includes("turmeric")) {
+  if (text.includes("হলুদ") || text.includes("holud") || text.includes("halud") || text.includes("turmeric")) {
     return "turmeric";
   }
   if (
-    text.includes("à¦®à¦°à¦¿à¦š à¦—à§à§œà¦¾") ||
-    text.includes("à¦®à¦°à¦¿à¦š à¦—à§à¦°à¦¾") ||
-    text.includes("à¦®à¦°à¦¿à¦šà§‡à¦° à¦—à§à§œà¦¾") ||
-    text.includes("à¦¶à§à¦•à¦¨à¦¾ à¦®à¦°à¦¿à¦š") ||
+    text.includes("মরিচ গুড়া") ||
+    text.includes("মরিচ গুরা") ||
+    text.includes("মরিচের গুড়া") ||
+    text.includes("শুকনা মরিচ") ||
     text.includes("chili powder") ||
     text.includes("chilli powder") ||
     text.includes("morich gura") ||
-    ((text.startsWith("à¦®à¦¸à¦²à¦¾") || text.startsWith("à¦®à¦¶à¦²à¦¾")) && (text.includes("à¦®à¦°à¦¿à¦š") || text.includes("morich")) && !text.includes("à¦—à§‹à¦²à¦®à¦°à¦¿à¦š"))
+    ((text.startsWith("মসলা") || text.startsWith("মশলা")) && (text.includes("মরিচ") || text.includes("morich")) && !text.includes("গোলমরিচ"))
   ) {
     return "chili";
   }
-  if (text.includes("à¦§à¦¨à¦¿à§Ÿà¦¾") || text.includes("dhonia") || text.includes("dhania") || text.includes("coriander")) {
+  if (text.includes("ধনিয়া") || text.includes("dhonia") || text.includes("dhania") || text.includes("coriander")) {
     return "coriander";
   }
-  if (text.includes("à¦ªà¦¾à¦š à¦«à§‹à§œà¦¨") || text.includes("à¦ªà¦¾à¦šà¦«à§‹à§œà¦¨") || text.includes("panch phoron") || text.includes("pach foron") || text.includes("five spice")) {
+  if (text.includes("পাচ ফোড়ন") || text.includes("পাচফোড়ন") || text.includes("panch phoron") || text.includes("pach foron") || text.includes("five spice")) {
     return "panchPhoron";
   }
-  if (text.includes("à¦à¦²à¦¾à¦š") || text.includes("elach") || text.includes("elaichi") || text.includes("cardamom")) {
+  if (text.includes("এলাচ") || text.includes("elach") || text.includes("elaichi") || text.includes("cardamom")) {
     return "cardamom";
   }
-  if (text.includes("à¦²à¦¬à¦™à§à¦—") || text.includes("lobongo") || text.includes("labanga") || text.includes("clove")) {
+  if (text.includes("লবঙ্গ") || text.includes("lobongo") || text.includes("labanga") || text.includes("clove")) {
     return "clove";
   }
-  if (text.includes("à¦¸à¦°à¦¿à¦·à¦¾") || text.includes("sorisha") || text.includes("mustard seed")) {
+  if (text.includes("সরিষা") || text.includes("sorisha") || text.includes("mustard seed")) {
     return "mustard";
   }
   return null;
@@ -536,24 +536,24 @@ const SpiceBazarIcon = ({ variant, size = 24 }) => {
 };
 
 const BAZAR_COMMON_ITEMS = [
-  { id: "chal", name: "à¦šà¦¾à¦²", emoji: "ðŸš", iconUrl: "/bazar-icons/rice.png", defaultUnit: "kg", hint: "à¦šà¦¾à¦²à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "dal", name: "à¦¡à¦¾à¦²", emoji: "ðŸ¥£", iconUrl: "/bazar-icons/lentils.png", defaultUnit: "kg", hint: "à¦¡à¦¾à¦²à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "tel", name: "à¦¤à§‡à¦²", emoji: "oil", iconType: "oil", iconUrl: "/bazar-icons/oil-bottle.png", defaultUnit: "liter", hint: "à¦¤à§‡à¦²à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "sobji", name: "à¦¸à¦¬à¦œà¦¿", emoji: "ðŸ¥¬", iconUrl: "/bazar-icons/leafy-greens.png", defaultUnit: "kg", hint: "à¦¸à¦¬à¦œà¦¿à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "mangsho", name: "à¦®à¦¾à¦‚à¦¸", emoji: "ðŸ¥©", iconUrl: "/bazar-icons/meat.png", defaultUnit: "kg", hint: "à¦®à¦¾à¦‚à¦¸à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "mach", name: "à¦®à¦¾à¦›", emoji: "ðŸŸ", iconUrl: "/bazar-icons/fish.png", defaultUnit: "kg", hint: "à¦®à¦¾à¦›à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "dim", name: "à¦¡à¦¿à¦®", emoji: "ðŸ¥š", iconUrl: "/bazar-icons/egg.png", defaultUnit: "pcs", hint: "à¦¡à¦¿à¦®à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "mosla", name: "à¦®à¦¸à¦²à¦¾", emoji: "ðŸ«™", iconUrl: "/bazar-icons/spice-jar.png", defaultUnit: "pack", hint: "à¦®à¦¸à¦²à¦¾à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "peyaj", name: "à¦ªà§‡à¦à§Ÿà¦¾à¦œ", emoji: "ðŸ§…", iconUrl: "/bazar-icons/onion.png", defaultUnit: "kg", hint: "à¦ªà§‡à¦à§Ÿà¦¾à¦œà§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "morich", name: "à¦®à¦°à¦¿à¦š", emoji: "ðŸŒ¶ï¸", iconUrl: "/bazar-icons/green-chili.png", defaultUnit: "gram", hint: "à¦®à¦°à¦¿à¦šà§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "rosun", name: "à¦°à¦¸à§à¦¨", emoji: "ðŸ§„", iconUrl: "/bazar-icons/garlic.png", defaultUnit: "gram", hint: "à¦°à¦¸à§à¦¨à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "ada", name: "à¦†à¦¦à¦¾", emoji: "ðŸ«š", iconUrl: "/bazar-icons/ginger.png", defaultUnit: "gram", hint: "à¦†à¦¦à¦¾à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "lobon", name: "à¦²à¦¬à¦£", emoji: "ðŸ§‚", iconUrl: "/bazar-icons/salt.png", defaultUnit: "kg", hint: "à¦²à¦¬à¦£à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "chini", name: "à¦šà¦¿à¦¨à¦¿", emoji: "ðŸ¬", iconUrl: "/bazar-icons/sugar.png", defaultUnit: "kg", hint: "à¦šà¦¿à¦¨à¦¿à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "ata", name: "à¦†à¦Ÿà¦¾", emoji: "ðŸŒ¾", iconUrl: "/bazar-icons/flour-sack.png", defaultUnit: "kg", hint: "à¦†à¦Ÿà¦¾à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "dudh", name: "à¦¦à§à¦§", emoji: "ðŸ¥›", iconUrl: "/bazar-icons/milk.png", defaultUnit: "liter", hint: "à¦¦à§à¦§à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "accessories", name: "à¦•à¦¿à¦šà§‡à¦¨ à¦¸à¦°à¦žà§à¦œà¦¾à¦®", emoji: "ðŸ§½", iconUrl: "/bazar-icons/dishwash-liquid.png", defaultUnit: "pcs", hint: "à¦°à¦¾à¦¨à§à¦¨à¦¾à¦° à¦“ à¦•à¦¿à¦šà§‡à¦¨ à¦¸à¦°à¦žà§à¦œà¦¾à¦®à§‡à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨" },
-  { id: "others", name: "à¦…à¦¨à§à¦¯à¦¾à¦¨à§à¦¯", emoji: "â€¢â€¢â€¢", iconUrl: "/bazar-icons/basket.png", defaultUnit: "pcs", hint: "à¦†à¦‡à¦Ÿà§‡à¦®à§‡à¦° à¦¨à¦¾à¦®, à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨", isCustom: true },
+  { id: "chal", name: "চাল", emoji: "🍚", iconUrl: "/bazar-icons/rice.png", defaultUnit: "kg", hint: "চালের দাম ও পরিমান লিখুন" },
+  { id: "dal", name: "ডাল", emoji: "🥣", iconUrl: "/bazar-icons/lentils.png", defaultUnit: "kg", hint: "ডালের দাম ও পরিমান লিখুন" },
+  { id: "tel", name: "তেল", emoji: "oil", iconType: "oil", iconUrl: "/bazar-icons/oil-bottle.png", defaultUnit: "liter", hint: "তেলের দাম ও পরিমান লিখুন" },
+  { id: "sobji", name: "সবজি", emoji: "🥬", iconUrl: "/bazar-icons/leafy-greens.png", defaultUnit: "kg", hint: "সবজির দাম ও পরিমান লিখুন" },
+  { id: "mangsho", name: "মাংস", emoji: "🥩", iconUrl: "/bazar-icons/meat.png", defaultUnit: "kg", hint: "মাংসের দাম ও পরিমান লিখুন" },
+  { id: "mach", name: "মাছ", emoji: "🐟", iconUrl: "/bazar-icons/fish.png", defaultUnit: "kg", hint: "মাছের দাম ও পরিমান লিখুন" },
+  { id: "dim", name: "ডিম", emoji: "🥚", iconUrl: "/bazar-icons/egg.png", defaultUnit: "pcs", hint: "ডিমের দাম ও পরিমান লিখুন" },
+  { id: "mosla", name: "মসলা", emoji: "🫙", iconUrl: "/bazar-icons/spice-jar.png", defaultUnit: "pack", hint: "মসলার দাম ও পরিমান লিখুন" },
+  { id: "peyaj", name: "পেঁয়াজ", emoji: "🧅", iconUrl: "/bazar-icons/onion.png", defaultUnit: "kg", hint: "পেঁয়াজের দাম ও পরিমান লিখুন" },
+  { id: "morich", name: "মরিচ", emoji: "🌶️", iconUrl: "/bazar-icons/green-chili.png", defaultUnit: "gram", hint: "মরিচের দাম ও পরিমান লিখুন" },
+  { id: "rosun", name: "রসুন", emoji: "🧄", iconUrl: "/bazar-icons/garlic.png", defaultUnit: "gram", hint: "রসুনের দাম ও পরিমান লিখুন" },
+  { id: "ada", name: "আদা", emoji: "🫚", iconUrl: "/bazar-icons/ginger.png", defaultUnit: "gram", hint: "আদার দাম ও পরিমান লিখুন" },
+  { id: "lobon", name: "লবণ", emoji: "🧂", iconUrl: "/bazar-icons/salt.png", defaultUnit: "kg", hint: "লবণের দাম ও পরিমান লিখুন" },
+  { id: "chini", name: "চিনি", emoji: "🍬", iconUrl: "/bazar-icons/sugar.png", defaultUnit: "kg", hint: "চিনির দাম ও পরিমান লিখুন" },
+  { id: "ata", name: "আটা", emoji: "🌾", iconUrl: "/bazar-icons/flour-sack.png", defaultUnit: "kg", hint: "আটার দাম ও পরিমান লিখুন" },
+  { id: "dudh", name: "দুধ", emoji: "🥛", iconUrl: "/bazar-icons/milk.png", defaultUnit: "liter", hint: "দুধের দাম ও পরিমান লিখুন" },
+  { id: "accessories", name: "কিচেন সরঞ্জাম", emoji: "🧽", iconUrl: "/bazar-icons/dishwash-liquid.png", defaultUnit: "pcs", hint: "রান্নার ও কিচেন সরঞ্জামের দাম ও পরিমান লিখুন" },
+  { id: "others", name: "অন্যান্য", emoji: "•••", iconUrl: "/bazar-icons/basket.png", defaultUnit: "pcs", hint: "আইটেমের নাম, দাম ও পরিমান লিখুন", isCustom: true },
 ];
 
 let latestCommonBazarItems = BAZAR_COMMON_ITEMS;
@@ -825,71 +825,71 @@ function renderCommonBazarIcon(preset, size = 24) {
 }
 
 const BAZAR_MOSHLA_OPTIONS = [
-  "à¦œà¦¿à¦°à¦¾ à¦—à§à§œà¦¾",
-  "à¦¹à¦²à§à¦¦ à¦—à§à§œà¦¾",
-  "à¦®à¦°à¦¿à¦š à¦—à§à§œà¦¾",
-  "à¦§à¦¨à¦¿à§Ÿà¦¾ à¦—à§à§œà¦¾",
-  "à¦—à¦°à¦® à¦®à¦¸à¦²à¦¾",
-  "à¦®à§à¦°à¦—à¦¿à¦° à¦®à¦¸à¦²à¦¾",
-  "à¦®à¦¾à¦›à§‡à¦° à¦®à¦¸à¦²à¦¾",
+  "জিরা গুড়া",
+  "হলুদ গুড়া",
+  "মরিচ গুড়া",
+  "ধনিয়া গুড়া",
+  "গরম মসলা",
+  "মুরগির মসলা",
+  "মাছের মসলা",
 ];
 
-const BAZAR_MANGSHO_OPTIONS = ["à¦®à§à¦°à¦—à¦¿", "à¦—à¦°à§"];
+const BAZAR_MANGSHO_OPTIONS = ["মুরগি", "গরু"];
 
 const BAZAR_SHOBJI_SUGGESTIONS = [
-  { name: "à¦†à¦²à§", aliases: ["alu", "alo", "aloo", "aalu", "potato", "potatoes"] },
-  { name: "à¦¬à§‡à¦—à§à¦¨", aliases: ["begun", "brinjal", "eggplant"] },
-  { name: "à¦ªà¦Ÿà¦²", aliases: ["potol", "patol", "pointed gourd"] },
-  { name: "à¦•à¦°à¦²à¦¾", aliases: ["korola", "karela", "bitter gourd"] },
-  { name: "à¦Ÿà¦®à§‡à¦Ÿà§‹", aliases: ["tomato", "tometo"] },
-  { name: "à¦²à¦¾à¦‰", aliases: ["lau", "bottle gourd"] },
-  { name: "à¦®à¦¿à¦·à§à¦Ÿà¦¿ à¦•à§à¦®à§œà¦¾", aliases: ["misti kumra", "mishti kumra", "kumra", "pumpkin"] },
-  { name: "à¦šà¦¾à¦² à¦•à§à¦®à§œà¦¾", aliases: ["chal kumra", "ash gourd"] },
-  { name: "à¦à¦¿à¦™à§à¦—à¦¾", aliases: ["jhinga", "jhinge", "ridge gourd"] },
-  { name: "à¦šà¦¿à¦šà¦¿à¦™à§à¦—à¦¾", aliases: ["chichinga", "snake gourd"] },
-  { name: "à¦¢à§‡à¦à§œà¦¸", aliases: ["derosh", "dherosh", "bhindi", "okra"] },
-  { name: "à¦¬à¦°à¦¬à¦Ÿà¦¿", aliases: ["borboti", "long bean"] },
-  { name: "à¦¶à¦¿à¦®", aliases: ["shim", "sim", "bean"] },
-  { name: "à¦«à§à¦²à¦•à¦ªà¦¿", aliases: ["fulkopi", "phulkopi", "cauliflower"] },
-  { name: "à¦¬à¦¾à¦à¦§à¦¾à¦•à¦ªà¦¿", aliases: ["badhakopi", "bandhakopi", "cabbage"] },
-  { name: "à¦—à¦¾à¦œà¦°", aliases: ["gajor", "carrot"] },
-  { name: "à¦®à§à¦²à¦¾", aliases: ["mula", "radish"] },
-  { name: "à¦¶à¦¸à¦¾", aliases: ["shosha", "sosa", "cucumber"] },
-  { name: "à¦ªà§‡à¦à¦ªà§‡", aliases: ["pepe", "papaya"] },
-  { name: "à¦•à¦¾à¦à¦šà¦¾ à¦•à¦²à¦¾", aliases: ["kacha kola", "kola"] },
-  { name: "à¦•à¦¾à¦à¦•à¦°à§‹à¦²", aliases: ["kakrol", "teasel gourd"] },
-  { name: "à¦•à¦šà§à¦° à¦®à§à¦–à§€", aliases: ["kochur mukhi", "mukhi", "kochu"] },
-  { name: "à¦•à¦šà§à¦° à¦²à¦¤à¦¿", aliases: ["kochur loti", "loti"] },
-  { name: "à¦²à¦¾à¦² à¦¶à¦¾à¦•", aliases: ["lal shak", "lal sak", "shak", "sak"] },
-  { name: "à¦ªà¦¾à¦²à¦‚ à¦¶à¦¾à¦•", aliases: ["palong shak", "palong", "spinach", "shak"] },
-  { name: "à¦ªà§à¦à¦‡ à¦¶à¦¾à¦•", aliases: ["pui shak", "pui", "shak"] },
-  { name: "à¦•à¦²à¦®à¦¿ à¦¶à¦¾à¦•", aliases: ["kolmi shak", "kolmi", "shak"] },
-  { name: "à¦²à¦¾à¦‰ à¦¶à¦¾à¦•", aliases: ["lau shak", "shak"] },
-  { name: "à¦¡à¦¾à¦Ÿà¦¾", aliases: ["data", "stem"] },
-  { name: "à¦§à¦¨à§‡à¦ªà¦¾à¦¤à¦¾", aliases: ["dhonepata", "dhoniapata", "coriander"] },
+  { name: "আলু", aliases: ["alu", "alo", "aloo", "aalu", "potato", "potatoes"] },
+  { name: "বেগুন", aliases: ["begun", "brinjal", "eggplant"] },
+  { name: "পটল", aliases: ["potol", "patol", "pointed gourd"] },
+  { name: "করলা", aliases: ["korola", "karela", "bitter gourd"] },
+  { name: "টমেটো", aliases: ["tomato", "tometo"] },
+  { name: "লাউ", aliases: ["lau", "bottle gourd"] },
+  { name: "মিষ্টি কুমড়া", aliases: ["misti kumra", "mishti kumra", "kumra", "pumpkin"] },
+  { name: "চাল কুমড়া", aliases: ["chal kumra", "ash gourd"] },
+  { name: "ঝিঙ্গা", aliases: ["jhinga", "jhinge", "ridge gourd"] },
+  { name: "চিচিঙ্গা", aliases: ["chichinga", "snake gourd"] },
+  { name: "ঢেঁড়স", aliases: ["derosh", "dherosh", "bhindi", "okra"] },
+  { name: "বরবটি", aliases: ["borboti", "long bean"] },
+  { name: "শিম", aliases: ["shim", "sim", "bean"] },
+  { name: "ফুলকপি", aliases: ["fulkopi", "phulkopi", "cauliflower"] },
+  { name: "বাঁধাকপি", aliases: ["badhakopi", "bandhakopi", "cabbage"] },
+  { name: "গাজর", aliases: ["gajor", "carrot"] },
+  { name: "মুলা", aliases: ["mula", "radish"] },
+  { name: "শসা", aliases: ["shosha", "sosa", "cucumber"] },
+  { name: "পেঁপে", aliases: ["pepe", "papaya"] },
+  { name: "কাঁচা কলা", aliases: ["kacha kola", "kola"] },
+  { name: "কাঁকরোল", aliases: ["kakrol", "teasel gourd"] },
+  { name: "কচুর মুখী", aliases: ["kochur mukhi", "mukhi", "kochu"] },
+  { name: "কচুর লতি", aliases: ["kochur loti", "loti"] },
+  { name: "লাল শাক", aliases: ["lal shak", "lal sak", "shak", "sak"] },
+  { name: "পালং শাক", aliases: ["palong shak", "palong", "spinach", "shak"] },
+  { name: "পুঁই শাক", aliases: ["pui shak", "pui", "shak"] },
+  { name: "কলমি শাক", aliases: ["kolmi shak", "kolmi", "shak"] },
+  { name: "লাউ শাক", aliases: ["lau shak", "shak"] },
+  { name: "ডাটা", aliases: ["data", "stem"] },
+  { name: "ধনেপাতা", aliases: ["dhonepata", "dhoniapata", "coriander"] },
 ];
 
 const BAZAR_MACH_SUGGESTIONS = [
-  { name: "à¦°à§à¦‡", aliases: ["rui", "rohu"] },
-  { name: "à¦•à¦¾à¦¤à¦²à¦¾", aliases: ["katla", "catla"] },
-  { name: "à¦¤à§‡à¦²à¦¾à¦ªà¦¿à§Ÿà¦¾", aliases: ["tilapia", "telapiya", "telapia"] },
-  { name: "à¦‡à¦²à¦¿à¦¶", aliases: ["ilish", "hilsa", "elish"] },
-  { name: "à¦ªà¦¾à¦™à§à¦—à¦¾à¦¸", aliases: ["pangash", "pangas"] },
-  { name: "à¦šà¦¿à¦‚à§œà¦¿", aliases: ["chingri", "shrimp", "prawn"] },
-  { name: "à¦•à¦‡", aliases: ["koi"] },
-  { name: "à¦¶à¦¿à¦‚", aliases: ["shing", "sing"] },
-  { name: "à¦®à¦¾à¦—à§à¦°", aliases: ["magur"] },
-  { name: "à¦ªà¦¾à¦¬à¦¦à¦¾", aliases: ["pabda"] },
-  { name: "à¦¬à§‹à§Ÿà¦¾à¦²", aliases: ["boal"] },
-  { name: "à¦®à§ƒà¦—à§‡à¦²", aliases: ["mrigel", "mrigal"] },
-  { name: "à¦°à§‚à¦ªà¦šà¦¾à¦à¦¦à¦¾", aliases: ["rupchanda", "rupchada"] },
-  { name: "à¦Ÿà§‡à¦‚à¦°à¦¾", aliases: ["tengra", "tangra"] },
-  { name: "à¦¶à§‹à¦²", aliases: ["shol"] },
-  { name: "à¦šà¦¿à¦¤à¦²", aliases: ["chital"] },
-  { name: "à¦ªà§à¦à¦Ÿà¦¿", aliases: ["puti", "punti"] },
-  { name: "à¦•à¦¾à¦šà¦•à¦¿", aliases: ["kachki"] },
-  { name: "à¦¬à¦¾à¦Ÿà¦¾", aliases: ["bata"] },
-  { name: "à¦•à§‹à¦°à¦¾à¦²", aliases: ["koral", "bhetki"] },
+  { name: "রুই", aliases: ["rui", "rohu"] },
+  { name: "কাতলা", aliases: ["katla", "catla"] },
+  { name: "তেলাপিয়া", aliases: ["tilapia", "telapiya", "telapia"] },
+  { name: "ইলিশ", aliases: ["ilish", "hilsa", "elish"] },
+  { name: "পাঙ্গাস", aliases: ["pangash", "pangas"] },
+  { name: "চিংড়ি", aliases: ["chingri", "shrimp", "prawn"] },
+  { name: "কই", aliases: ["koi"] },
+  { name: "শিং", aliases: ["shing", "sing"] },
+  { name: "মাগুর", aliases: ["magur"] },
+  { name: "পাবদা", aliases: ["pabda"] },
+  { name: "বোয়াল", aliases: ["boal"] },
+  { name: "মৃগেল", aliases: ["mrigel", "mrigal"] },
+  { name: "রূপচাঁদা", aliases: ["rupchanda", "rupchada"] },
+  { name: "টেংরা", aliases: ["tengra", "tangra"] },
+  { name: "শোল", aliases: ["shol"] },
+  { name: "চিতল", aliases: ["chital"] },
+  { name: "পুঁটি", aliases: ["puti", "punti"] },
+  { name: "কাচকি", aliases: ["kachki"] },
+  { name: "বাটা", aliases: ["bata"] },
+  { name: "কোরাল", aliases: ["koral", "bhetki"] },
 ];
 
 const BAZAR_NESTED_SEARCH_OPTIONS = {
@@ -898,18 +898,18 @@ const BAZAR_NESTED_SEARCH_OPTIONS = {
   mosla: BAZAR_MOSHLA_OPTIONS.map((name) => ({
     name,
     aliases: ({
-      "à¦œà¦¿à¦°à¦¾ à¦—à§à§œà¦¾": ["jira", "jire", "cumin"],
-      "à¦¹à¦²à§à¦¦ à¦—à§à§œà¦¾": ["holud", "turmeric"],
-      "à¦®à¦°à¦¿à¦š à¦—à§à§œà¦¾": ["morich gura", "chili powder", "chilli powder"],
-      "à¦§à¦¨à¦¿à§Ÿà¦¾ à¦—à§à§œà¦¾": ["dhonia gura", "coriander powder"],
-      "à¦—à¦°à¦® à¦®à¦¸à¦²à¦¾": ["gorom mosla", "garam masala"],
-      "à¦®à§à¦°à¦—à¦¿à¦° à¦®à¦¸à¦²à¦¾": ["murgir mosla", "chicken masala"],
-      "à¦®à¦¾à¦›à§‡à¦° à¦®à¦¸à¦²à¦¾": ["macher mosla", "fish masala"],
+      "জিরা গুড়া": ["jira", "jire", "cumin"],
+      "হলুদ গুড়া": ["holud", "turmeric"],
+      "মরিচ গুড়া": ["morich gura", "chili powder", "chilli powder"],
+      "ধনিয়া গুড়া": ["dhonia gura", "coriander powder"],
+      "গরম মসলা": ["gorom mosla", "garam masala"],
+      "মুরগির মসলা": ["murgir mosla", "chicken masala"],
+      "মাছের মসলা": ["macher mosla", "fish masala"],
     })[name] || [],
   })),
   mangsho: BAZAR_MANGSHO_OPTIONS.map((name) => ({
     name,
-    aliases: name === "à¦®à§à¦°à¦—à¦¿" ? ["murgi", "chicken"] : ["goru", "beef", "cow"],
+    aliases: name === "মুরগি" ? ["murgi", "chicken"] : ["goru", "beef", "cow"],
   })),
 };
 
@@ -917,12 +917,12 @@ function isSobjiBaseName(baseName) {
   const clean = String(baseName || "").trim();
   if (!clean) return { isSobji: false, subName: "" };
   const lower = clean.toLowerCase();
-  if (clean === "à¦¸à¦¬à¦œà¦¿" || lower === "vegetables" || lower === "veg") {
-    return { isSobji: true, subName: "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦¸à¦¬à¦œà¦¿" };
+  if (clean === "সবজি" || lower === "vegetables" || lower === "veg") {
+    return { isSobji: true, subName: "সাধারণ সবজি" };
   }
-  const prefixMatch = clean.match(/^à¦¸à¦¬à¦œà¦¿\s*[-â€“:]\s*(.+)$/);
+  const prefixMatch = clean.match(/^সবজি\s*[-–:]\s*(.+)$/);
   if (prefixMatch) {
-    return { isSobji: true, subName: prefixMatch[1].trim() || "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦¸à¦¬à¦œà¦¿" };
+    return { isSobji: true, subName: prefixMatch[1].trim() || "সাধারণ সবজি" };
   }
   const matched = BAZAR_SHOBJI_SUGGESTIONS.find(
     (s) => s.name === clean || s.aliases.some((a) => a === lower),
@@ -940,71 +940,71 @@ function classifyBazarDashboardGroup(baseName) {
 
   const sobjiInfo = isSobjiBaseName(clean);
   if (sobjiInfo.isSobji) {
-    return { groupName: "à¦¸à¦¬à¦œà¦¿", emoji: "ðŸ¥¬", subName: sobjiInfo.subName };
+    return { groupName: "সবজি", emoji: "🥬", subName: sobjiInfo.subName };
   }
 
-  // Check à¦®à¦¶à¦²à¦¾ before à¦®à¦¾à¦›/à¦®à¦°à¦¿à¦š because "à¦®à¦¾à¦›à§‡à¦° à¦®à¦¸à¦²à¦¾" & "à¦®à¦°à¦¿à¦š à¦—à§à§œà¦¾" belong to à¦®à¦¸à¦²à¦¾
+  // Check মশলা before মাছ/মরিচ because "মাছের মসলা" & "মরিচ গুড়া" belong to মসলা
   if (
-    clean === "à¦®à¦¸à¦²à¦¾" ||
+    clean === "মসলা" ||
     lower === "spices" ||
     lower === "masala" ||
-    clean.includes("à¦®à¦¸à¦²à¦¾") ||
-    clean.includes("à¦—à§à§œà¦¾") ||
+    clean.includes("মসলা") ||
+    clean.includes("গুড়া") ||
     BAZAR_MOSHLA_OPTIONS.some((opt) => clean.toLowerCase().includes(opt.toLowerCase()))
   ) {
     const subName =
-      clean === "à¦®à¦¸à¦²à¦¾" || lower === "spices" || lower === "masala"
-        ? "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦®à¦¸à¦²à¦¾"
-        : clean.replace(/^à¦®à¦¸à¦²à¦¾\s*[-â€“:]\s*/, "").trim() || "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦®à¦¸à¦²à¦¾";
-    return { groupName: "à¦®à¦¸à¦²à¦¾", emoji: "ðŸ«™", subName };
+      clean === "মসলা" || lower === "spices" || lower === "masala"
+        ? "সাধারণ মসলা"
+        : clean.replace(/^মসলা\s*[-–:]\s*/, "").trim() || "সাধারণ মসলা";
+    return { groupName: "মসলা", emoji: "🫙", subName };
   }
 
-  // Check à¦®à¦¾à¦‚à¦¸
+  // Check মাংস
   if (
-    clean === "à¦®à¦¾à¦‚à¦¸" ||
+    clean === "মাংস" ||
     lower === "meat" ||
     lower === "chicken" ||
     lower === "beef" ||
-    clean.includes("à¦®à¦¾à¦‚à¦¸") ||
+    clean.includes("মাংস") ||
     BAZAR_MANGSHO_OPTIONS.some((opt) => clean === opt || clean.includes(opt))
   ) {
     const subName =
-      clean === "à¦®à¦¾à¦‚à¦¸" || lower === "meat"
-        ? "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦®à¦¾à¦‚à¦¸"
-        : clean.replace(/^à¦®à¦¾à¦‚à¦¸\s*[-â€“:]\s*/, "").trim() || "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦®à¦¾à¦‚à¦¸";
-    return { groupName: "à¦®à¦¾à¦‚à¦¸", emoji: "ðŸ¥©", subName };
+      clean === "মাংস" || lower === "meat"
+        ? "সাধারণ মাংস"
+        : clean.replace(/^মাংস\s*[-–:]\s*/, "").trim() || "সাধারণ মাংস";
+    return { groupName: "মাংস", emoji: "🥩", subName };
   }
 
-  // Check à¦®à¦¾à¦›
-  const machPrefix = clean.match(/^à¦®à¦¾à¦›\s*[-â€“:]\s*(.+)$/);
+  // Check মাছ
+  const machPrefix = clean.match(/^মাছ\s*[-–:]\s*(.+)$/);
   const matchedMach = BAZAR_MACH_SUGGESTIONS.find(
-    (m) => clean === m.name || clean === `${m.name} à¦®à¦¾à¦›` || m.aliases.some((a) => a === lower),
+    (m) => clean === m.name || clean === `${m.name} মাছ` || m.aliases.some((a) => a === lower),
   );
   if (
-    clean === "à¦®à¦¾à¦›" ||
+    clean === "মাছ" ||
     lower === "fish" ||
     machPrefix ||
     matchedMach ||
-    clean.includes("à¦®à¦¾à¦›")
+    clean.includes("মাছ")
   ) {
     const subName =
-      clean === "à¦®à¦¾à¦›" || lower === "fish"
-        ? "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦®à¦¾à¦›"
+      clean === "মাছ" || lower === "fish"
+        ? "সাধারণ মাছ"
         : machPrefix
-          ? machPrefix[1].trim() || "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦®à¦¾à¦›"
+          ? machPrefix[1].trim() || "সাধারণ মাছ"
           : matchedMach
             ? matchedMach.name
             : clean;
-    return { groupName: "à¦®à¦¾à¦›", emoji: "ðŸŸ", subName };
+    return { groupName: "মাছ", emoji: "🐟", subName };
   }
 
   const matchedCatalog = findBazarFoodCatalogItem(clean);
-  if (matchedCatalog?.parentId === "accessories" || clean.startsWith("à¦•à¦¿à¦šà§‡à¦¨ à¦¸à¦°à¦žà§à¦œà¦¾à¦®")) {
+  if (matchedCatalog?.parentId === "accessories" || clean.startsWith("কিচেন সরঞ্জাম")) {
     const subName =
-      clean === "à¦•à¦¿à¦šà§‡à¦¨ à¦¸à¦°à¦žà§à¦œà¦¾à¦®"
-        ? "à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦¸à¦°à¦žà§à¦œà¦¾à¦®"
-        : clean.replace(/^à¦•à¦¿à¦šà§‡à¦¨ à¦¸à¦°à¦žà§à¦œà¦¾à¦®\s*[-â€“:]\s*/, "").trim() || matchedCatalog?.name || clean;
-    return { groupName: "à¦•à¦¿à¦šà§‡à¦¨ à¦¸à¦°à¦žà§à¦œà¦¾à¦®", emoji: "ðŸ§½", subName };
+      clean === "কিচেন সরঞ্জাম"
+        ? "সাধারণ সরঞ্জাম"
+        : clean.replace(/^কিচেন সরঞ্জাম\s*[-–:]\s*/, "").trim() || matchedCatalog?.name || clean;
+    return { groupName: "কিচেন সরঞ্জাম", emoji: "🧽", subName };
   }
 
   return null;
@@ -1079,22 +1079,22 @@ const BAZAR_ITEM_ALIAS_IDS = [
 
 function isOilFoodName(clean) {
   if (!clean) return false;
-  if (clean.includes("à¦¨à¦¾à¦°à¦¿à¦•à§‡à¦²") || clean.includes("coconut") || clean.includes("olive") || clean.includes("à¦…à¦²à¦¿à¦­") || clean.includes("à¦¸à§‚à¦°à§à¦¯à¦®à§à¦–à§€") || clean.includes("sunflower")) {
+  if (clean.includes("নারিকেল") || clean.includes("coconut") || clean.includes("olive") || clean.includes("অলিভ") || clean.includes("সূর্যমুখী") || clean.includes("sunflower")) {
     return false;
   }
   return (
-    clean === "à¦¤à§‡à¦²" ||
+    clean === "তেল" ||
     clean === "tel" ||
     clean === "oil" ||
-    clean.includes("à¦¸à§Ÿà¦¾à¦¬à¦¿à¦¨ à¦¤à§‡à¦²") ||
-    clean.includes("à¦¸à¦°à¦¿à¦·à¦¾à¦° à¦¤à§‡à¦²") ||
+    clean.includes("সয়াবিন তেল") ||
+    clean.includes("সরিষার তেল") ||
     /\b(oil|tel)\b/.test(clean)
   );
 }
 
 function renderBazarItemIcon(itemName, size = 18) {
   const clean = normalizeBazarFoodSearch(String(itemName || "").replace(/\([^)]*\)/g, ""));
-  if (clean.includes("à¦¸à¦°à¦¿à¦·à¦¾à¦° à¦¤à§‡à¦²") || clean.includes("mustard oil")) {
+  if (clean.includes("সরিষার তেল") || clean.includes("mustard oil")) {
     return renderPngBazarIcon("/bazar-icons/mustard-oil.png", size);
   }
   if (isOilFoodName(clean)) {
@@ -1126,16 +1126,16 @@ function renderBazarItemIcon(itemName, size = 18) {
   }
   if (matched) return renderCommonBazarIcon(matched, size);
   if (
-    clean.includes("à¦®à¦¸à¦²à¦¾") ||
-    clean.includes("à¦—à§à§œà¦¾") ||
+    clean.includes("মসলা") ||
+    clean.includes("গুড়া") ||
     BAZAR_MOSHLA_OPTIONS.some((opt) => clean.includes(opt.toLowerCase()))
   ) {
     return renderPngBazarIcon("/bazar-icons/spice-jar.png", size);
   }
-  if (clean.includes("à¦®à§à¦°à¦—à¦¿")) {
+  if (clean.includes("মুরগি")) {
     return renderPngBazarIcon("/bazar-icons/chicken.png", size);
   }
-  if (clean.includes("à¦—à¦°à§") || clean.includes("à¦–à¦¾à¦¸à¦¿")) {
+  if (clean.includes("গরু") || clean.includes("খাসি")) {
     return renderPngBazarIcon("/bazar-icons/meat.png", size);
   }
   if (isSobjiBaseName(clean).isSobji) {
@@ -1237,7 +1237,7 @@ const isMissingSettlementTableError = (error) =>
 const money = (n) => {
   const num = ceilMoneyValue(n);
   const formatted = Math.abs(num).toLocaleString("en-BD", { maximumFractionDigits: 0 });
-  return num < 0 ? `-à§³${formatted}` : `à§³${formatted}`;
+  return num < 0 ? `-৳${formatted}` : `৳${formatted}`;
 };
 const getBazarItemSummary = (raw) => {
   let entries = Array.isArray(raw) ? raw : null;
@@ -1260,7 +1260,7 @@ const getBazarItemSummary = (raw) => {
 const formatBazarTableItemSummary = (raw) =>
   getBazarItemSummary(raw)
     .split(",")
-    .map((part) => part.trim().replace(/^(?:à¦¸à¦¬à¦œà¦¿|shobji|sobji|vegetables?)\s*[-â€“â€”:]\s*/i, "").trim())
+    .map((part) => part.trim().replace(/^(?:সবজি|shobji|sobji|vegetables?)\s*[-–—:]\s*/i, "").trim())
     .filter(Boolean)
     .join(", ");
 const getBazarCombineMeta = (b) => {
@@ -1452,7 +1452,7 @@ const formatNotificationTime = (value) => {
     hour: "numeric",
     minute: "2-digit",
   });
-  if (notificationDayKey(date) === notificationDayKey(now)) return `Today Â· ${time}`;
+  if (notificationDayKey(date) === notificationDayKey(now)) return `Today · ${time}`;
   if (notificationDayKey(date) === notificationDayKey(new Date(now.getTime() - 86400000))) {
     return "Yesterday";
   }
@@ -1468,30 +1468,30 @@ const getNotificationBody = (notification, currentUser) => {
   const meta = notification.metadata && typeof notification.metadata === "object"
     ? notification.metadata
     : {};
-  const memberName = String(meta.member_name || "à¦à¦•à¦œà¦¨ à¦¸à¦¦à¦¸à§à¦¯");
+  const memberName = String(meta.member_name || "একজন সদস্য");
   const actorName = String(meta.actor_name || memberName);
   if (notification.activity_type === "bazar_added") {
-    const payer = meta.paid_from_cash ? `${actorName} Cash in Hand à¦¥à§‡à¦•à§‡` : memberName;
+    const payer = meta.paid_from_cash ? `${actorName} Cash in Hand থেকে` : memberName;
     const itemSummary = getBazarItemSummary(meta.items)
       .split(",")
       .map((item) => item.trim())
       .filter(Boolean)
       .slice(0, 3)
       .join(", ");
-    return `${payer} à¦¬à¦¾à¦œà¦¾à¦° à¦•à¦°à§‡à¦›à§‡${itemSummary ? ` (${itemSummary})` : ""}à¥¤`;
+    return `${payer} বাজার করেছে${itemSummary ? ` (${itemSummary})` : ""}।`;
   }
   if (notification.activity_type === "payment_confirmed") {
-    const paymentLabel = meta.payment_type === "meal" ? "à¦®à¦¿à¦²" : "à¦°à§‡à¦¨à§à¦Ÿ";
+    const paymentLabel = meta.payment_type === "meal" ? "মিল" : "রেন্ট";
     return String(meta.member_id || "") === String(currentUser?.id || "")
-      ? `à¦¤à§‹à¦®à¦¾à¦° ${paymentLabel} à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ Confirm à¦¹à§Ÿà§‡à¦›à§‡à¥¤`
-      : `${memberName}-à¦à¦° ${paymentLabel} à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ Confirm à¦¹à§Ÿà§‡à¦›à§‡à¥¤`;
+      ? `তোমার ${paymentLabel} পেমেন্ট Confirm হয়েছে।`
+      : `${memberName}-এর ${paymentLabel} পেমেন্ট Confirm হয়েছে।`;
   }
   if (notification.activity_type === "cash_contribution_added") {
     return String(meta.member_id || "") === String(currentUser?.id || "")
-      ? `à¦¤à§‹à¦®à¦¾à¦° Cash in Hand contribution à¦¯à§‹à¦— à¦¹à§Ÿà§‡à¦›à§‡à¥¤`
-      : `${memberName} Cash in Hand-à¦ contribution à¦•à¦°à§‡à¦›à§‡à¥¤`;
+      ? `তোমার Cash in Hand contribution যোগ হয়েছে।`
+      : `${memberName} Cash in Hand-এ contribution করেছে।`;
   }
-  return notification.body || "à¦¨à¦¤à§à¦¨ à¦¹à¦¿à¦¸à¦¾à¦¬à§‡à¦° activity à¦¯à§‹à¦— à¦¹à§Ÿà§‡à¦›à§‡à¥¤";
+  return notification.body || "নতুন হিসাবের activity যোগ হয়েছে।";
 };
 const isBazarNotification = (notification) =>
   notification?.activity_type === "bazar_added" ||
@@ -1997,9 +1997,9 @@ function App() {
       if (!parent) return null;
       const resolvedName =
         catalogItem.parentId === "sobji"
-          ? `à¦¸à¦¬à¦œà¦¿ - ${catalogItem.name}`
+          ? `সবজি - ${catalogItem.name}`
           : catalogItem.parentId === "mach"
-            ? `à¦®à¦¾à¦› - ${catalogItem.name}`
+            ? `মাছ - ${catalogItem.name}`
             : catalogItem.name;
       return {
         ...parent,
@@ -2132,12 +2132,12 @@ function App() {
     if (preset.id === "mangsho") return picker.mangshoType || BAZAR_MANGSHO_OPTIONS[0];
     if (preset.id === "sobji") {
       const extra = picker.sobjiName.trim();
-      return extra ? `à¦¸à¦¬à¦œà¦¿ - ${extra}` : preset.name;
+      return extra ? `সবজি - ${extra}` : preset.name;
     }
     if (preset.id === "mach") {
       const extra = picker.machName.trim();
       if (!extra) return preset.name;
-      return extra.includes("à¦®à¦¾à¦›") ? extra : `à¦®à¦¾à¦› - ${extra}`;
+      return extra.includes("মাছ") ? extra : `মাছ - ${extra}`;
     }
     return preset.name;
   };
@@ -3192,20 +3192,20 @@ function App() {
   const bazarItemUsageReport = useMemo(() => {
     const pickItemEmoji = (name) => {
       const lower = String(name || "").toLowerCase();
-      if (/spice|masala|mosla|à¦®à¦¸à¦²à¦¾|à¦¹à¦²à§à¦¦|à¦—à§à§œà¦¾|à¦œà¦¿à¦°à¦¾|à¦§à¦¨à¦¿à§Ÿà¦¾/.test(lower)) return "ðŸ«™";
-      if (/chal|à¦šà¦¾à¦²|rice/.test(lower)) return "ðŸš";
-      if (/dal|à¦¡à¦¾à¦²|lentil/.test(lower)) return "ðŸ¥£";
-      if (/tel|oil|à¦¤à§‡à¦²/.test(lower)) return "oil";
-      if (/onion|peyaj|à¦ªà§‡à¦à¦¯à¦¼à¦¾à¦œ|à¦ªà§‡à§Ÿà¦¾à¦œ/.test(lower)) return "ðŸ§…";
-      if (/morich|chili|à¦®à¦°à¦¿à¦š/.test(lower)) return "ðŸŒ¶ï¸";
-      if (/rosun|garlic|à¦°à¦¸à§à¦¨/.test(lower)) return "ðŸ§„";
-      if (/potato|alu|à¦†à¦²à§/.test(lower)) return "ðŸ¥”";
-      if (/egg|dim|à¦¡à¦¿à¦®/.test(lower)) return "ðŸ¥š";
-      if (/chicken|murgi|beef|meat|à¦®à¦¾à¦‚à¦¸|à¦®à§à¦°à¦—à¦¿|à¦—à¦°à§/.test(lower)) return "ðŸ¥©";
-      if (/fish|mach|à¦®à¦¾à¦›/.test(lower)) return "ðŸŸ";
-      if (/veg|sobji|à¦¶à¦¾à¦•|à¦¸à¦¬à¦œà¦¿/.test(lower)) return "ðŸ¥¬";
-      if (/milk|dudh|à¦¦à§à¦§/.test(lower)) return "ðŸ¥›";
-      return "ðŸ›’";
+      if (/spice|masala|mosla|মসলা|হলুদ|গুড়া|জিরা|ধনিয়া/.test(lower)) return "🫙";
+      if (/chal|চাল|rice/.test(lower)) return "🍚";
+      if (/dal|ডাল|lentil/.test(lower)) return "🥣";
+      if (/tel|oil|তেল/.test(lower)) return "oil";
+      if (/onion|peyaj|পেঁয়াজ|পেয়াজ/.test(lower)) return "🧅";
+      if (/morich|chili|মরিচ/.test(lower)) return "🌶️";
+      if (/rosun|garlic|রসুন/.test(lower)) return "🧄";
+      if (/potato|alu|আলু/.test(lower)) return "🥔";
+      if (/egg|dim|ডিম/.test(lower)) return "🥚";
+      if (/chicken|murgi|beef|meat|মাংস|মুরগি|গরু/.test(lower)) return "🥩";
+      if (/fish|mach|মাছ/.test(lower)) return "🐟";
+      if (/veg|sobji|শাক|সবজি/.test(lower)) return "🥬";
+      if (/milk|dudh|দুধ/.test(lower)) return "🥛";
+      return "🛒";
     };
     const buckets = new Map();
     let grandTotal = 0;
@@ -3525,8 +3525,8 @@ function App() {
           settlementPeriod: isPreviousMonth ? "previous" : "current",
           settlementMonth,
           timelineDetail: isPreviousMonth
-            ? `${settlementMonth} Â· Cash in Hand paid ${receiverName} using your contribution`
-            : `${settlementMonth} Â· Paid to ${receiverName}`,
+            ? `${settlementMonth} · Cash in Hand paid ${receiverName} using your contribution`
+            : `${settlementMonth} · Paid to ${receiverName}`,
           timelineId: `settlement-paid-${s.id}`,
           timelineType: "settlement-paid",
         };
@@ -3548,8 +3548,8 @@ function App() {
           settlementPeriod: isPreviousMonth ? "previous" : "current",
           settlementMonth,
           timelineDetail: isHouseCash
-            ? `${settlementMonth} Â· Received from Cash in Hand Â· contribution by ${contributorName}`
-            : `${settlementMonth} Â· Received from ${contributorName}`,
+            ? `${settlementMonth} · Received from Cash in Hand · contribution by ${contributorName}`
+            : `${settlementMonth} · Received from ${contributorName}`,
           timelineId: `settlement-received-${s.id}`,
           timelineType: "settlement-received",
         };
@@ -4943,7 +4943,7 @@ function App() {
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     }[character]));
-    const rows = utilityCategories.filter((category) => category.shared && !isFlatRentName(category.name)).map((category) => `<tr><td><span class="utility-mark" aria-hidden="true">âŒ</span>${escapeHtml(category.name)}</td><td>${money(category.amount)}</td><td>${money(utilityMemberCount > 0 ? roundMoney(Number(category.amount || 0) / utilityMemberCount) : 0)}</td></tr>`).join("");
+    const rows = utilityCategories.filter((category) => category.shared && !isFlatRentName(category.name)).map((category) => `<tr><td><span class="utility-mark" aria-hidden="true">⌁</span>${escapeHtml(category.name)}</td><td>${money(category.amount)}</td><td>${money(utilityMemberCount > 0 ? roundMoney(Number(category.amount || 0) / utilityMemberCount) : 0)}</td></tr>`).join("");
     const reportMember = reportUser;
     const ownTotalRent = Number(reportUser.rent || 0) + utilitiesPerMember;
     const mealCost = memberMealShare(reportUser);
@@ -4974,7 +4974,7 @@ function App() {
       .note{display:flex;align-items:center;gap:13px;margin:30px 0 0;padding:16px 21px;border-radius:16px;background:#edf2e8;color:#46576a;font-size:17px;font-style:italic}.note-icon{width:25px;height:25px;display:grid;place-items:center;flex:none;border:2px solid #087343;border-radius:50%;color:#087343;font:700 16px "Hind Siliguri",sans-serif;font-style:normal}
       @page{size:A4;margin:13mm}@media(max-width:620px){body{padding:24px 16px}.brand-icon{width:58px;height:58px;border-radius:17px}.brand-icon svg{width:34px;height:34px}.heading{gap:13px}.divider{height:54px}.heading p{font-size:17px}.cards{gap:10px}.card{min-height:96px;padding:14px 12px;gap:10px;border-radius:15px}.card-icon{width:42px;height:42px;border-radius:12px}.card-icon svg{width:25px;height:25px}.label{font-size:14px}.value{font-size:24px}.section-title h2{font-size:27px}th,td{padding:11px 9px;font-size:14px}.utility-mark{width:27px;margin-right:7px}.note{font-size:15px}}
       @media print{body{padding:0;background:#fcf9f4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.print{display:none}.sheet{max-width:none}.cards{gap:12px;margin-bottom:32px}.card{min-height:96px;padding:15px 18px;break-inside:avoid}.section-title{break-after:avoid}.table-wrap{break-inside:avoid}.note{break-inside:avoid}}
-      </style></head><body><main class="sheet"><header class="heading"><span class="brand-icon">${icons.home}</span><span class="divider"></span><div><h1>My Monthly Hisab</h1><p>${escapeHtml(month)} Â· ${escapeHtml(reportMember.name)}</p></div></header>${popupBlocked ? '<button class="print" onclick="window.history.back()">Back to app</button>' : ''}<button class="print" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>Save as PDF / Print</button><section class="cards"><article class="card"><span class="card-icon">${icons.home}</span><div><div class="label">Total rent</div><div class="value">${money(ownTotalRent)}</div></div></article><article class="card"><span class="card-icon">${icons.meal}</span><div><div class="label">Individual meal cost</div><div class="value">${money(mealCost)}</div></div></article><article class="card"><span class="card-icon">${icons.paid}</span><div><div class="label">Paid</div><div class="value">${money(ownPayments)}</div></div></article><article class="card"><span class="card-icon">${icons.due}</span><div><div class="label">Current month due</div><div class="value">${money(currentDue)}</div></div></article><article class="card"><span class="card-icon">${icons.due}</span><div><div class="label">Previous months due</div><div class="value">${money(pastDue)}</div></div></article><article class="card"><span class="card-icon">${icons.total}</span><div><div class="label">Total due</div><div class="value">${money(totalDue)}</div></div></article></section><section><div class="section-title"><h2>Utilities breakdown</h2></div><div class="table-wrap"><table><thead><tr><th>Utility</th><th>Total</th><th>Your share</th></tr></thead><tbody>${rows || '<tr><td colspan="3">No utilities</td></tr>'}</tbody></table></div></section><aside class="note"><span class="note-icon">i</span><span>Individual meal cost = total bazar divided by ${bazarMemberCount} meal members.</span></aside></main><script>window.onafterprint=()=>${popupBlocked ? "window.history.back()" : "window.close()"};</script></body></html>`);
+      </style></head><body><main class="sheet"><header class="heading"><span class="brand-icon">${icons.home}</span><span class="divider"></span><div><h1>My Monthly Hisab</h1><p>${escapeHtml(month)} · ${escapeHtml(reportMember.name)}</p></div></header>${popupBlocked ? '<button class="print" onclick="window.history.back()">Back to app</button>' : ''}<button class="print" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>Save as PDF / Print</button><section class="cards"><article class="card"><span class="card-icon">${icons.home}</span><div><div class="label">Total rent</div><div class="value">${money(ownTotalRent)}</div></div></article><article class="card"><span class="card-icon">${icons.meal}</span><div><div class="label">Individual meal cost</div><div class="value">${money(mealCost)}</div></div></article><article class="card"><span class="card-icon">${icons.paid}</span><div><div class="label">Paid</div><div class="value">${money(ownPayments)}</div></div></article><article class="card"><span class="card-icon">${icons.due}</span><div><div class="label">Current month due</div><div class="value">${money(currentDue)}</div></div></article><article class="card"><span class="card-icon">${icons.due}</span><div><div class="label">Previous months due</div><div class="value">${money(pastDue)}</div></div></article><article class="card"><span class="card-icon">${icons.total}</span><div><div class="label">Total due</div><div class="value">${money(totalDue)}</div></div></article></section><section><div class="section-title"><h2>Utilities breakdown</h2></div><div class="table-wrap"><table><thead><tr><th>Utility</th><th>Total</th><th>Your share</th></tr></thead><tbody>${rows || '<tr><td colspan="3">No utilities</td></tr>'}</tbody></table></div></section><aside class="note"><span class="note-icon">i</span><span>Individual meal cost = total bazar divided by ${bazarMemberCount} meal members.</span></aside></main><script>window.onafterprint=()=>${popupBlocked ? "window.history.back()" : "window.close()"};</script></body></html>`);
     reportDocument.close();
     if (popupBlocked) {
       const reportBlob = new Blob(
@@ -5107,7 +5107,7 @@ function App() {
                 emoji: "",
                 iconUrl: item.iconUrl ? String(item.iconUrl).trim() : "/bazar-icons/basket.png",
                 defaultUnit: String(item.defaultUnit || "kg"),
-                hint: item.hint ? String(item.hint) : `${String(item.name).trim()} à¦à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨`,
+                hint: item.hint ? String(item.hint) : `${String(item.name).trim()} এর দাম ও পরিমান লিখুন`,
               }));
             setCustomBazarItems(normalizedCustom);
           }
@@ -5142,7 +5142,7 @@ function App() {
                 emoji: "",
                 iconUrl: item.iconUrl ? String(item.iconUrl).trim() : "/bazar-icons/basket.png",
                 defaultUnit: String(item.defaultUnit || "kg"),
-                hint: item.hint ? String(item.hint) : `${String(item.name).trim()} à¦à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨`,
+                hint: item.hint ? String(item.hint) : `${String(item.name).trim()} এর দাম ও পরিমান লিখুন`,
               }));
             setLegacyMigratedItems(migrated);
           }
@@ -5772,7 +5772,7 @@ function App() {
     setCommonItemForm({
       editingId: "",
       name: "",
-      emoji: "ðŸ›’",
+      emoji: "🛒",
       iconUrl: "",
       defaultUnit: "kg",
     });
@@ -5894,7 +5894,7 @@ function App() {
               emoji: "",
               iconUrl: trimmedIconUrl,
               defaultUnit: commonItemForm.defaultUnit || item.defaultUnit || "kg",
-              hint: `${trimmedName} à¦à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨`,
+              hint: `${trimmedName} এর দাম ও পরিমান লিখুন`,
             }
           : item,
       );
@@ -5915,7 +5915,7 @@ function App() {
       emoji: "",
       iconUrl: trimmedIconUrl,
       defaultUnit: commonItemForm.defaultUnit || "kg",
-      hint: `${trimmedName} à¦à¦° à¦¦à¦¾à¦® à¦“ à¦ªà¦°à¦¿à¦®à¦¾à¦¨ à¦²à¦¿à¦–à§à¦¨`,
+      hint: `${trimmedName} এর দাম ও পরিমান লিখুন`,
     };
     const nextItems = [...customBazarItems, newItem];
     const ok = await saveCommonBazarItems(nextItems, `Added "${trimmedName}"`);
@@ -6088,7 +6088,7 @@ function App() {
     if (
       !item ||
       !(await askConfirm(
-        `Remove â€œ${item.name}â€ from the need-to-buy list?`,
+        `Remove “${item.name}” from the need-to-buy list?`,
         "Remove item?",
         "bazar-needed-item",
       ))
@@ -6112,7 +6112,7 @@ function App() {
   async function deletePayment(p) {
     if (!admin) return;
     if (
-      !(await askConfirm(`Delete ${db.users.find((u) => u.id === p.userId)?.name || "member"}â€™s payment of ${money(p.amount)}? This cannot be undone.`, "Delete payment?"))
+      !(await askConfirm(`Delete ${db.users.find((u) => u.id === p.userId)?.name || "member"}’s payment of ${money(p.amount)}? This cannot be undone.`, "Delete payment?"))
     )
       return;
     try {
@@ -6777,7 +6777,7 @@ function App() {
       return;
     }
     if (
-      !(await askConfirm(`Delete ${db.users.find((u) => u.id === c.paidBy)?.name || "member"}â€™s cash contribution of ${money(c.amount)}? This cannot be undone.`, "Delete contribution?"))
+      !(await askConfirm(`Delete ${db.users.find((u) => u.id === c.paidBy)?.name || "member"}’s cash contribution of ${money(c.amount)}? This cannot be undone.`, "Delete contribution?"))
     )
       return;
     try {
@@ -7274,7 +7274,7 @@ function App() {
     } else {
       const text = [String(n.title || "").trim(), String(n.body || "").trim()]
         .filter((part) => part && part.toLowerCase() !== "notice")
-        .join(" â€” ") || String(n.body || n.title || "Notice").trim();
+        .join(" — ") || String(n.body || n.title || "Notice").trim();
       const next = [
         {
           id: `bulletin-notice-${n.id}`,
@@ -7328,7 +7328,7 @@ function App() {
       if (noticeForm.isBulletin) {
         const bulletinText = [noticeForm.title.trim(), noticeForm.body.trim()]
           .filter((part) => part && part.toLowerCase() !== "notice")
-          .join(" â€” ") || noticeForm.body.trim() || noticeForm.title.trim();
+          .join(" — ") || noticeForm.body.trim() || noticeForm.title.trim();
         if (bulletinText) {
           const nextBulletins = [
             {
@@ -7541,7 +7541,7 @@ function App() {
       </span>
     ) : (
       <span className="pay-logo pay-logo-generic" aria-label={provider}>
-        à§³
+        ৳
       </span>
     );
   }
@@ -7605,7 +7605,7 @@ function App() {
     const currentBalance = rentUtilitiesDue + mealBalance;
     const finalBalance = currentBalance + previousBalance;
     const signedMoney = (amount) =>
-      amount < 0 ? `âˆ’${money(Math.abs(amount))}` : money(amount);
+      amount < 0 ? `−${money(Math.abs(amount))}` : money(amount);
     const estimatedMealTarget = 2000;
     const estimatedMealRemaining = Math.max(0, estimatedMealTarget - mealCost);
     const estimatedMonthDue = finalBalance + estimatedMealRemaining;
@@ -7648,7 +7648,7 @@ function App() {
     reportDocument.open();
     reportDocument.write(`<!doctype html><html><head><meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>Residence Summary Â· ${escapeHtml(month)} Â· ${escapeHtml(member.name)}</title>
+      <title>Residence Summary · ${escapeHtml(month)} · ${escapeHtml(member.name)}</title>
       <base href="${escapeHtml(window.location.origin)}/">
       <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
       <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -7672,7 +7672,7 @@ function App() {
         body>.toolbar button.btn-save-image .toolbar-spinner{border-color:rgba(11,151,96,.25);border-top-color:#08734f}
         @keyframes tb-spin{to{transform:rotate(360deg)}}
 
-        /* A4 Statement Sheet â€” Website Background & Emerald Theme */
+        /* A4 Statement Sheet — Website Background & Emerald Theme */
         .sheet{position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(100%,210mm);min-height:297mm;padding:24px 30px 20px;overflow:hidden;border:1px solid #c6e3d4;border-radius:22px;background:radial-gradient(ellipse at 82% -10%,rgba(117,211,151,.34) 0 22%,transparent 22.5%),radial-gradient(ellipse at 80% -10%,rgba(154,224,180,.26) 0 34%,transparent 34.5%),radial-gradient(ellipse at 78% -12%,rgba(204,239,217,.46) 0 46%,transparent 46.5%),linear-gradient(180deg,rgba(244,250,247,.93) 0%,rgba(247,251,249,.91) 70%,rgba(238,249,243,.68) 100%),url("/modern-green-bottom-wave.png") center bottom/100% auto no-repeat,#f4f8f6;box-shadow:0 28px 80px rgba(8,78,52,.16)}
         .sheet-watermark{position:absolute;right:-10px;bottom:-10px;z-index:0;width:340px;height:390px;pointer-events:none;opacity:.065;color:#0b7a50}
         .sheet>*:not(.sheet-watermark){position:relative;z-index:1}
@@ -7981,7 +7981,7 @@ function App() {
 
           <section class="estimate-strip">
             <div class="estimate-left">
-              <span class="estimate-dot" aria-hidden="true">â‰ˆ</span>
+              <span class="estimate-dot" aria-hidden="true">≈</span>
               <div class="estimate-copy">
                 <strong>Estimated Total</strong>
                 <small>(if Meal Cost reaches ${money(estimatedMealTarget)})</small>
@@ -8194,7 +8194,7 @@ function App() {
       : document.implementation.createHTMLDocument("Preparing monthly bill");
     if (reportWindow) {
       reportDocument.write(
-        "<!doctype html><title>Preparing monthly bill</title><p style='font:16px \"Hind Siliguri\",sans-serif;padding:32px'>Preparing monthly billâ€¦</p>",
+        "<!doctype html><title>Preparing monthly bill</title><p style='font:16px \"Hind Siliguri\",sans-serif;padding:32px'>Preparing monthly bill…</p>",
       );
     }
     try {
@@ -8408,7 +8408,7 @@ function App() {
       reportDocument.open();
       reportDocument.write(`<!doctype html>
         <html><head><meta charset="utf-8">
-        <title>Monthly Bill Â· ${escapeHtml(reportMonth)} Â· ${escapeHtml(member.name)}</title>
+        <title>Monthly Bill · ${escapeHtml(reportMonth)} · ${escapeHtml(member.name)}</title>
         <style>
           @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
         *{box-sizing:border-box}
@@ -8455,7 +8455,7 @@ function App() {
           <header class="header">
             <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M25 6C15 6 8 10 7 19c-.4 3.8 2.3 6.5 6 6 9-1 13-8 12-19Z" stroke="currentColor" stroke-width="2.5"/><path d="M8 24 20 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
               <div class="brand-copy"><h1>Monthly Bill</h1><p>Monthly Hisab</p></div></div>
-            <div class="member-tag">${escapeHtml(reportMonth)} Â· ${escapeHtml(member.name)} (${escapeHtml(member.username || "")})</div>
+            <div class="member-tag">${escapeHtml(reportMonth)} · ${escapeHtml(member.name)} (${escapeHtml(member.username || "")})</div>
           </header>
           <div class="layout">
             <section><h2 class="section-title">Utilities</h2><div class="utility-card"><table>
@@ -8475,7 +8475,7 @@ function App() {
               </div>
             </section>
           </div>
-          <footer><span>Monthly Hisab Â· ${escapeHtml(reportMonth)}</span><span>Generated ${escapeHtml(generatedDate)}</span></footer>
+          <footer><span>Monthly Hisab · ${escapeHtml(reportMonth)}</span><span>Generated ${escapeHtml(generatedDate)}</span></footer>
         </main></body></html>`);
       reportDocument.close();
       if (popupBlocked) {
@@ -8560,9 +8560,9 @@ function App() {
       '<tr><td colspan="5" class="empty">No records for this month</td></tr>';
     reportDocument.open();
     reportDocument
-      .write(`<!doctype html><html><head><meta charset="utf-8"><title>Monthly Hisab Â· ${esc(month)} Report</title><style>
+      .write(`<!doctype html><html><head><meta charset="utf-8"><title>Monthly Hisab · ${esc(month)} Report</title><style>
    @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');@page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;color:#18233b;font:12px/1.5 "Hind Siliguri",sans-serif;background:#f4f7fc;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{max-width:900px;margin:0 auto;background:white;min-height:100vh}.hero{padding:30px 32px 26px;color:#fff;background:linear-gradient(125deg,#283b91,#4f46e5 55%,#8b5cf6);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-45px;top:-100px;background:#ffffff20}.brand{font-size:13px;text-transform:uppercase;letter-spacing:2px;font-weight:800;opacity:.85}.hero h1{font-size:29px;line-height:1.15;margin:10px 0 5px}.hero p{margin:0;color:#e4e9ff;font-size:14px}.hero .tag{display:inline-block;margin-top:17px;padding:5px 10px;border:1px solid #ffffff55;border-radius:99px;font-size:13px;font-weight:700}.content{padding:24px 30px 30px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}.stat{border:1px solid #e4e9f4;border-radius:12px;padding:13px;background:linear-gradient(145deg,#fff,#f7f8ff);border-top:3px solid #6366f1}.stat:nth-child(2){border-top-color:#8b5cf6}.stat:nth-child(3){border-top-color:#10b981}.stat:nth-child(4){border-top-color:#f59e0b}.stat span{display:block;color:#66728a;font-size:13px;margin-bottom:7px}.stat strong{font-size:18px;color:#17213a;letter-spacing:-.3px}.section{margin-top:21px;break-inside:avoid}.section h2{font-size:16px;margin:0 0 3px;color:#1e2b49}.section .sub{margin:0 0 10px;color:#77839a;font-size:13px}.section-title{display:flex;align-items:center;gap:9px}.section-title i{display:inline-block;width:4px;height:19px;border-radius:4px;background:linear-gradient(#6366f1,#a78bfa)}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#fff;background:#27356f;padding:9px 8px;font-weight:700}td{padding:8px;border-bottom:1px solid #e8edf5;color:#27344d;vertical-align:top}tbody tr:nth-child(even){background:#f7f9fd}td small{display:block;color:#8a95a8;font-size:13px}.green{color:#059669;font-weight:700}.due{color:#d97706;font-weight:700}.empty{text-align:center;color:#8993a5;padding:14px}.footer{margin-top:26px;padding-top:12px;border-top:1px solid #e8edf5;display:flex;justify-content:space-between;color:#8b95a7;font-size:13px}.footer strong{color:#4f46e5}.printbar{display:flex;justify-content:flex-end;gap:8px;padding:12px 30px;background:#eef2ff}.printbar button{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer}.printbtn{background:#4f46e5;color:#fff}.closebtn{background:#fff;color:#334155;border:1px solid #dbe2ef!important}@media print{body{background:white}.sheet{max-width:none}.printbar{display:none}.hero{padding:24px 28px}.content{padding:20px 28px}.section{break-inside:avoid}.stats{gap:8px}.stat{padding:10px}.stat strong{font-size:16px}}
-   </style></head><body><div class="sheet"><div class="printbar"><button class="closebtn" onclick="${popupBlocked ? "window.history.back()" : "window.close()"}">${popupBlocked ? "Back to app" : "Close report"}</button><button class="printbtn" onclick="window.print()">Save as PDF / Print</button></div><header class="hero"><div class="brand">Monthly Hisab Â· Household finance</div><h1>Monthly Financial Report</h1><p>${esc(month)} Â· A clear snapshot of your shared home expenses</p><span class="tag">PREPARED BY RAHAT Â· ${esc(new Date().toLocaleDateString())}</span></header><main class="content"><div class="stats"><div class="stat"><span>Monthly bazar</span><strong>${money(bazarTotal)}</strong></div><div class="stat"><span>Total rent</span><strong>${money(totalRent)}</strong></div><div class="stat"><span>Rent paid</span><strong>${money(rentPaid)}</strong></div><div class="stat"><span>Cash contributions</span><strong>${money(cashTotal)}</strong></div></div><section class="section"><div class="section-title"><i></i><h2>Member balances</h2></div><p class="sub">Rent, shared expenses, recorded payments and estimated remaining due</p><table><thead><tr><th>Member</th><th>Rent</th><th>Individual meal</th><th>Rent paid</th><th>Meal paid</th><th>Due</th></tr></thead><tbody>${memberRows || tableEmpty}</tbody></table></section><section class="section"><div class="section-title"><i></i><h2>Expense breakdown</h2></div><p class="sub">Expenses configured for ${esc(month)}</p><table><thead><tr><th>Expense</th><th>Type</th><th>Amount</th></tr></thead><tbody>${expenseRows || '<tr><td colspan="3" class="empty">No expenses configured</td></tr>'}</tbody></table></section><section class="section"><div class="section-title"><i></i><h2>Monthly bazar history</h2></div><p class="sub">Recorded purchases for ${esc(month)} Â· total ${money(bazarTotal)}</p><table><thead><tr><th>Date</th><th>Items</th><th>Paid by</th><th>Amount</th></tr></thead><tbody>${bazarRows || '<tr><td colspan="4" class="empty">No bazar entries for this month</td></tr>'}</tbody></table></section><section class="section"><div class="section-title"><i></i><h2>Member payment history</h2></div><p class="sub">Payments recorded by admin</p><table><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th></tr></thead><tbody>${paymentRows || '<tr><td colspan="4" class="empty">No payments recorded for this month</td></tr>'}</tbody></table></section><div class="footer"><span>Designed &amp; developed by <strong>Rahat</strong> Â· Monthly Hisab</span><span>Private household report Â· ${esc(month)}</span></div></main></div><script>window.addEventListener('load',()=>{document.title='Monthly-Hisab-${esc(month).replace(/[^a-zA-Z0-9-]/g, "-")}-Report'});</script></body></html>`);
+   </style></head><body><div class="sheet"><div class="printbar"><button class="closebtn" onclick="${popupBlocked ? "window.history.back()" : "window.close()"}">${popupBlocked ? "Back to app" : "Close report"}</button><button class="printbtn" onclick="window.print()">Save as PDF / Print</button></div><header class="hero"><div class="brand">Monthly Hisab · Household finance</div><h1>Monthly Financial Report</h1><p>${esc(month)} · A clear snapshot of your shared home expenses</p><span class="tag">PREPARED BY RAHAT · ${esc(new Date().toLocaleDateString())}</span></header><main class="content"><div class="stats"><div class="stat"><span>Monthly bazar</span><strong>${money(bazarTotal)}</strong></div><div class="stat"><span>Total rent</span><strong>${money(totalRent)}</strong></div><div class="stat"><span>Rent paid</span><strong>${money(rentPaid)}</strong></div><div class="stat"><span>Cash contributions</span><strong>${money(cashTotal)}</strong></div></div><section class="section"><div class="section-title"><i></i><h2>Member balances</h2></div><p class="sub">Rent, shared expenses, recorded payments and estimated remaining due</p><table><thead><tr><th>Member</th><th>Rent</th><th>Individual meal</th><th>Rent paid</th><th>Meal paid</th><th>Due</th></tr></thead><tbody>${memberRows || tableEmpty}</tbody></table></section><section class="section"><div class="section-title"><i></i><h2>Expense breakdown</h2></div><p class="sub">Expenses configured for ${esc(month)}</p><table><thead><tr><th>Expense</th><th>Type</th><th>Amount</th></tr></thead><tbody>${expenseRows || '<tr><td colspan="3" class="empty">No expenses configured</td></tr>'}</tbody></table></section><section class="section"><div class="section-title"><i></i><h2>Monthly bazar history</h2></div><p class="sub">Recorded purchases for ${esc(month)} · total ${money(bazarTotal)}</p><table><thead><tr><th>Date</th><th>Items</th><th>Paid by</th><th>Amount</th></tr></thead><tbody>${bazarRows || '<tr><td colspan="4" class="empty">No bazar entries for this month</td></tr>'}</tbody></table></section><section class="section"><div class="section-title"><i></i><h2>Member payment history</h2></div><p class="sub">Payments recorded by admin</p><table><thead><tr><th>Date</th><th>Member</th><th>Note</th><th>Amount</th></tr></thead><tbody>${paymentRows || '<tr><td colspan="4" class="empty">No payments recorded for this month</td></tr>'}</tbody></table></section><div class="footer"><span>Designed &amp; developed by <strong>Rahat</strong> · Monthly Hisab</span><span>Private household report · ${esc(month)}</span></div></main></div><script>window.addEventListener('load',()=>{document.title='Monthly-Hisab-${esc(month).replace(/[^a-zA-Z0-9-]/g, "-")}-Report'});</script></body></html>`);
     const premiumReportStyles = reportDocument.createElement("style");
     premiumReportStyles.textContent = `
       @page{size:A4;margin:12mm}
@@ -8794,7 +8794,7 @@ function App() {
     const reportSettlements = monthSettlements
       .map((settlement) => ({
         date: settlement.date || "",
-        member: `${memberName(settlement.fromUserId)} â†’ ${memberName(settlement.toUserId)}`,
+        member: `${memberName(settlement.fromUserId)} → ${memberName(settlement.toUserId)}`,
         type:
           settlement.sourceType === "cash_contribution"
             ? "Cash refund"
@@ -8850,7 +8850,7 @@ function App() {
     return (
       <div className="app-loading-backdrop" role="status" aria-live="polite">
         <div className="app-loading-popup">
-          <div className="app-loading-mark"><span className="app-loading-ring" /><span className="app-loading-core">à§³</span></div>
+          <div className="app-loading-mark"><span className="app-loading-ring" /><span className="app-loading-core">৳</span></div>
           <div className="app-loading-title">Monthly Hisab</div>
           <div className="app-loading-caption">Preparing your account</div>
           <div className="app-loading-track"><span /></div>
@@ -8864,12 +8864,12 @@ function App() {
           type="button"
           className="language-toggle login-language-toggle"
           onClick={toggleLanguage}
-          aria-label={language === "bn" ? "Switch to English" : "à¦¬à¦¾à¦‚à¦²à¦¾ à¦­à¦¾à¦·à¦¾à§Ÿ à¦¦à§‡à¦–à§à¦¨"}
-          title={language === "bn" ? "English" : "à¦¬à¦¾à¦‚à¦²à¦¾"}
+          aria-label={language === "bn" ? "Switch to English" : "বাংলা ভাষায় দেখুন"}
+          title={language === "bn" ? "English" : "বাংলা"}
           data-no-translate
         >
           <Languages size={16} aria-hidden="true" />
-          <span>{language === "bn" ? "EN" : "à¦¬à¦¾à¦‚à¦²à¦¾"}</span>
+          <span>{language === "bn" ? "EN" : "বাংলা"}</span>
         </button>
         <button
           type="button"
@@ -8939,7 +8939,7 @@ function App() {
           {authMessage && <div className="success-message">{authMessage}</div>}
           <button className={`primary full login-submit${authBusy ? " is-loading" : ""}`} disabled={authBusy}>
             {authBusy
-              ? <><span className="login-spinner" aria-hidden="true" />{resetMode ? "Sending reset linkâ€¦" : "Signing inâ€¦"}</>
+              ? <><span className="login-spinner" aria-hidden="true" />{resetMode ? "Sending reset link…" : "Signing in…"}</>
               : resetMode
                 ? "Send reset link"
                 : "Login"}
@@ -8956,7 +8956,7 @@ function App() {
             {resetMode ? "Back to login" : "Forgot password?"}
           </button>
           <img className="login-mobile-cottage" src="/login-cottage.png" alt="" />
-          <div className="login-footer-credit">Designed &amp; developed by <strong>Rahat</strong> Â· Monthly Hisab</div>
+          <div className="login-footer-credit">Designed &amp; developed by <strong>Rahat</strong> · Monthly Hisab</div>
         </form>
         </div>
       </div>
@@ -9075,7 +9075,7 @@ function App() {
               </span>
             )}
             {key === "admin-toggle" && (
-              <span className="nav-chevron">{adminOpen ? "âˆ’" : "+"}</span>
+              <span className="nav-chevron">{adminOpen ? "−" : "+"}</span>
             )}
           </button>
         ))}
@@ -9111,7 +9111,7 @@ function App() {
               <div className="profile-settings-photo">
                 {profilePhoto ? <img src={profilePhoto} alt="Profile" /> : <div className="avatar profile-large">{user.name?.[0] || "M"}</div>}
                 <label className="btn secondary profile-upload-label">
-                  <ImagePlus size={16} /> {profilePhotoBusy ? "Uploading photoâ€¦" : "Change photo"}
+                  <ImagePlus size={16} /> {profilePhotoBusy ? "Uploading photo…" : "Change photo"}
                   <input type="file" accept="image/*" onChange={uploadProfilePhoto} disabled={profilePhotoBusy} />
                 </label>
               </div>
@@ -9123,7 +9123,7 @@ function App() {
                 <label>Current password<div className="password-field-wrap"><input type={showCurrentPassword ? "text" : "password"} value={profileCurrentPassword} onChange={e => setProfileCurrentPassword(e.target.value)} placeholder="Enter current password" required /><button type="button" className="password-eye-btn" aria-label={showCurrentPassword ? "Hide current password" : "Show current password"} onClick={() => setShowCurrentPassword(v => !v)}>{showCurrentPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
                 <label>New password<div className="password-field-wrap"><input type={showNewPassword ? "text" : "password"} value={profilePassword} onChange={e => setProfilePassword(e.target.value)} placeholder="Enter new password" required /><button type="button" className="password-eye-btn" aria-label={showNewPassword ? "Hide new password" : "Show new password"} onClick={() => setShowNewPassword(v => !v)}>{showNewPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
                 <label>Confirm new password<div className="password-field-wrap"><input type={showConfirmPassword ? "text" : "password"} value={profileConfirmPassword} onChange={e => setProfileConfirmPassword(e.target.value)} placeholder="Repeat new password" required /><button type="button" className="password-eye-btn" aria-label={showConfirmPassword ? "Hide confirmation password" : "Show confirmation password"} onClick={() => setShowConfirmPassword(v => !v)}>{showConfirmPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div></label>
-                <button type="submit" className="btn secondary" disabled={profileBusy || !profileCurrentPassword || !profilePassword || !profileConfirmPassword}>{profileBusy ? "Updating passwordâ€¦" : "Change password"}</button>
+                <button type="submit" className="btn secondary" disabled={profileBusy || !profileCurrentPassword || !profilePassword || !profileConfirmPassword}>{profileBusy ? "Updating password…" : "Change password"}</button>
               </form>
               {profileError && <div className="error">{profileError}</div>}
               {profileMessage && <div className="success-message">{profileMessage}</div>}
@@ -9160,9 +9160,9 @@ function App() {
                 <small>Monthly bazar item</small>
                 <h3 id="bazar-usage-details-title">{bazarUsageDetailsItem.name}</h3>
                 <p>
-                  {bazarUsageDetailsItem.count}Ã— bought
+                  {bazarUsageDetailsItem.count}× bought
                   {bazarUsageDetailsItem.qtySummary
-                    ? ` â€¢ ${bazarUsageDetailsItem.qtySummary}`
+                    ? ` • ${bazarUsageDetailsItem.qtySummary}`
                     : ""}
                 </p>
               </div>
@@ -9174,7 +9174,7 @@ function App() {
               </div>
               <div>
                 <span>Total quantity</span>
-                <strong>{bazarUsageDetailsItem.qtySummary || "â€”"}</strong>
+                <strong>{bazarUsageDetailsItem.qtySummary || "—"}</strong>
               </div>
             </div>
             {Array.isArray(bazarUsageDetailsItem.subItems) &&
@@ -9191,8 +9191,8 @@ function App() {
                     <div>
                       <strong>{sub.name}</strong>
                       <small>
-                        {sub.count}Ã— bought
-                        {sub.qtySummary ? ` â€¢ ${sub.qtySummary}` : ""}
+                        {sub.count}× bought
+                        {sub.qtySummary ? ` • ${sub.qtySummary}` : ""}
                       </small>
                     </div>
                     <b>{money(sub.totalSpent)}</b>
@@ -9240,12 +9240,12 @@ function App() {
               type="button"
               className="icon-btn header-language-toggle"
               onClick={toggleLanguage}
-              aria-label={language === "bn" ? "Switch to English" : "à¦¬à¦¾à¦‚à¦²à¦¾ à¦­à¦¾à¦·à¦¾à§Ÿ à¦¦à§‡à¦–à§à¦¨"}
-              title={language === "bn" ? "English" : "à¦¬à¦¾à¦‚à¦²à¦¾"}
+              aria-label={language === "bn" ? "Switch to English" : "বাংলা ভাষায় দেখুন"}
+              title={language === "bn" ? "English" : "বাংলা"}
               data-no-translate
             >
               <Languages size={15} aria-hidden="true" />
-              <span>{language === "bn" ? "EN" : isPhoneView ? "à¦¬à¦¾à¦‚" : "à¦¬à¦¾à¦‚à¦²à¦¾"}</span>
+              <span>{language === "bn" ? "EN" : isPhoneView ? "বাং" : "বাংলা"}</span>
             </button>
             <button
               type="button"
@@ -9282,7 +9282,7 @@ function App() {
                         <b>Notifications</b>
                         <small>
                           {publishedNotifications.length
-                            ? `${unreadNotifications.length} unread Â· ${publishedNotifications.length} total`
+                            ? `${unreadNotifications.length} unread · ${publishedNotifications.length} total`
                             : "You're all caught up"}
                         </small>
                       </span>
@@ -9305,7 +9305,7 @@ function App() {
                         <Check size={15} strokeWidth={2.4} />
                       </span>
                       <span className="notice-action-label">
-                        {noticeReadBusy ? "Savingâ€¦" : "Mark all read"}
+                        {noticeReadBusy ? "Saving…" : "Mark all read"}
                       </span>
                     </button>
                     <button
@@ -9518,7 +9518,7 @@ function App() {
               <>
                 <div className="account-header-welcome">
                   <span className="eyebrow">PERSONAL ACCOUNT</span>
-                  <h1>Hello, {user.name}<span className="account-wave" aria-hidden="true"> ðŸ‘‹</span></h1>
+                  <h1>Hello, {user.name}<span className="account-wave" aria-hidden="true"> 👋</span></h1>
                   <p>Your room rent, utilities, and meal cost for {month}.</p>
                 </div>
                 <div className="account-welcome-actions">
@@ -9723,7 +9723,7 @@ function App() {
                           <td>{money(memberMealShare(x.u))}</td>
                           <td className="green-text">{money(memberRentPaid(x.u.id))}</td>
                           <td className="green-text">{money(memberMealPaid(x.u.id))}</td>
-                          <td>{previousDueLoading ? "Loadingâ€¦" : money(memberPreviousDueBalance(x.u.id))}</td>
+                          <td>{previousDueLoading ? "Loading…" : money(memberPreviousDueBalance(x.u.id))}</td>
                           <td className={`due ${normalizeDueAmount(memberDue(x.u) + memberPreviousDueBalance(x.u.id)) < 0 ? "is-credit" : "is-owed"}`}>
                             {money(
                               normalizeDueAmount(
@@ -9775,7 +9775,7 @@ function App() {
                                 )}
                                 <div>
                                   <b>{row.member.name}</b>
-                                  <small>{money(row.contributed)} contributed Â· {money(row.used)} used</small>
+                                  <small>{money(row.contributed)} contributed · {money(row.used)} used</small>
                                 </div>
                               </div>
                               <strong>{money(row.remaining)}</strong>
@@ -10028,7 +10028,7 @@ function App() {
                 </span>
                 <span className="bulletin-notice-divider" aria-hidden="true" />
                 <div className="bulletin-notice-content">
-                  <span className="bulletin-notice-megaphone" aria-hidden="true">ðŸ“¢</span>
+                  <span className="bulletin-notice-megaphone" aria-hidden="true">📢</span>
                   <div className="bulletin-notice-text-viewport" ref={setBulletinTextViewportRef}>
                     <p
                       key={`${bulletinIndex}-${currentBulletinText}`}
@@ -10095,7 +10095,7 @@ function App() {
               />
               <Stat
                 title="Previous Due"
-                value={previousDueLoading ? "Loadingâ€¦" : money(memberPreviousDueBalance(user.id))}
+                value={previousDueLoading ? "Loading…" : money(memberPreviousDueBalance(user.id))}
                 icon={FileText}
                 watermarkIcon={Clock3}
                 tone="orange"
@@ -10111,7 +10111,7 @@ function App() {
                 title="Total Due"
                 value={
                   previousDueLoading
-                    ? "Loadingâ€¦"
+                    ? "Loading…"
                     : money(normalizeDueAmount(ownDue + memberPreviousDueBalance(user.id)))
                 }
                 icon={Wallet}
@@ -10119,7 +10119,7 @@ function App() {
                 tone="orange"
                 hint={
                   previousDueLoading
-                    ? "Calculatingâ€¦"
+                    ? "Calculating…"
                     : `Prev ${money(memberPreviousDueBalance(user.id))} + This ${money(ownDue)}`
                 }
                 progress={progressPercent(
@@ -10322,7 +10322,7 @@ function App() {
                   onClick={() => loadCloudData(user.id, month)}
                   disabled={cloudBusy}
                 >
-                  {cloudBusy ? "Checkingâ€¦" : "Check again"}
+                  {cloudBusy ? "Checking…" : "Check again"}
                 </button>
               </section>
             )}
@@ -10672,9 +10672,9 @@ function App() {
                                 <div className="settlement-ledger-transfer">
                                   <small>{isCashRefund ? "Total refund due" : isPreviousDue ? "Previous due payment" : "Total due"}</small>
                                   <div>
-                                    <span className="settlement-transfer-dash" aria-hidden="true">â€”</span>
+                                    <span className="settlement-transfer-dash" aria-hidden="true">—</span>
                                     <strong>{money(settlement.amount)}</strong>
-                                    <span className="settlement-transfer-dash" aria-hidden="true">â€”</span>
+                                    <span className="settlement-transfer-dash" aria-hidden="true">—</span>
                                   </div>
                                 </div>
                                 <div className="settlement-ledger-party receiver">
@@ -10738,7 +10738,7 @@ function App() {
                                         ? "Previous due payment"
                                         : "Direct transfer"}
                                 </span>
-                                <small>{settlement.date}{settlement.note ? ` Â· ${settlement.note}` : ""}</small>
+                                <small>{settlement.date}{settlement.note ? ` · ${settlement.note}` : ""}</small>
                               </div>
                               {(canConfirmPayment || admin) && (
                                 <div className="settlement-history-actions">
@@ -10856,10 +10856,10 @@ function App() {
                             value: member.id,
                             label: `${member.name}${
                               settlementForm.sourceType === "cash_contribution"
-                                ? ` Â· ${money(availableContributionForSettlement(member.id))} available`
+                                ? ` · ${money(availableContributionForSettlement(member.id))} available`
                                 : settlementForm.sourceType === "previous_due"
-                                  ? ` Â· ${money(availableContributionForSettlement(member.id))} cash Â· ${money(payablePreviousDueForSettlement(member.id))} due`
-                                  : ` Â· balance ${money(memberMealBalance(member, true))}`
+                                  ? ` · ${money(availableContributionForSettlement(member.id))} cash · ${money(payablePreviousDueForSettlement(member.id))} due`
+                                  : ` · balance ${money(memberMealBalance(member, true))}`
                             }`,
                           }))}
                           onChange={(nextId) =>
@@ -10898,8 +10898,8 @@ function App() {
                             value: member.id,
                             label:
                               settlementForm.sourceType === "previous_due"
-                                ? `${member.name} Â· ${money(availablePreviousDueForSettlement(member.id))} receivable`
-                                : `${member.name} Â· balance ${money(memberMealBalance(member, true))}`,
+                                ? `${member.name} · ${money(availablePreviousDueForSettlement(member.id))} receivable`
+                                : `${member.name} · balance ${money(memberMealBalance(member, true))}`,
                           }))}
                           onChange={(nextId) =>
                             setSettlementForm({
@@ -10914,7 +10914,7 @@ function App() {
                     </div>
                     <div className="settlement-form-grid">
                       <label>
-                        Total due (à§³)
+                        Total due (৳)
                         <input
                           type="number"
                           min="1"
@@ -10965,7 +10965,7 @@ function App() {
                         Cancel
                       </button>
                       <button type="submit" className="primary" disabled={settlementBusy}>
-                        {settlementBusy ? "Savingâ€¦" : "Create settlement"}
+                        {settlementBusy ? "Saving…" : "Create settlement"}
                       </button>
                     </div>
                   </form>
@@ -11027,7 +11027,7 @@ function App() {
                       </span>
                     </div>
                     <label>
-                      Amount received (à§³)
+                      Amount received (৳)
                       <input
                         type="number"
                         min="1"
@@ -11055,7 +11055,7 @@ function App() {
                         Cancel
                       </button>
                       <button type="submit" className="primary" disabled={settlementBusy}>
-                        {settlementBusy ? "Confirmingâ€¦" : "Confirm payment"}
+                        {settlementBusy ? "Confirming…" : "Confirm payment"}
                       </button>
                     </div>
                   </form>
@@ -14030,8 +14030,8 @@ function App() {
                           {cashSlices.map((slice) => (
                             <div key={slice.userId} className="bazar-details-combine-row cash">
                               <span>
-                                {bazarDetailsEntry.isCombined ? "â†³ " : ""}
-                                {db.users.find((u) => u.id === slice.userId)?.name || "Member"}â€™s cash contribution
+                                {bazarDetailsEntry.isCombined ? "↳ " : ""}
+                                {db.users.find((u) => u.id === slice.userId)?.name || "Member"}’s cash contribution
                               </span>
                               <strong>{money(slice.amount)}</strong>
                             </div>

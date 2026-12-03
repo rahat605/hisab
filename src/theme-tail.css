@@ -7487,7 +7487,7 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .bazar-auto-
 }
 
 /* ==========================================================================
- * LUMINOUS MIDNIGHT GLASSMORPHISM Ã¢â‚¬â€ GLOBAL DARK MODE DESIGN SYSTEM
+ * LUMINOUS MIDNIGHT GLASSMORPHISM â€” GLOBAL DARK MODE DESIGN SYSTEM
  * ==========================================================================
  * Design Tokens:
  * - Canvas Base:           #080A12 (Deep Midnight Obsidian)
@@ -7496,12 +7496,12 @@ html[data-theme="dark"] body #app-shell#app-shell.app.premium-theme .bazar-auto-
  * - Glass Card Surface:    rgba(18, 22, 38, 0.75) + backdrop-filter: blur(16px)
  * - Subtle Inner Border:   1px solid rgba(255, 255, 255, 0.08)
  * - Summary Gradient Rim:  1px linear-gradient(90deg, #A855F7 0%, #2DD4BF 100%)
- * - Card Radius:           16pxÃ¢â‚¬â€œ20px | Inner & Input Radius: 12px
+ * - Card Radius:           16pxâ€“20px | Inner & Input Radius: 12px
  * - Primary Accent:        #A855F7 + 0 0 20px rgba(168, 85, 247, 0.35)
  * - Secondary Accent:      #2DD4BF + 0 0 20px rgba(45, 212, 191, 0.35)
  * - Primary Text/Figures:  #FFFFFF + 0 0 18px rgba(255, 255, 255, 0.22)
  * - Secondary Copy:        #94A3B8
- * - Eyebrows / Labels:     #7DD3FC / #94A3B8, 11pxÃ¢â‚¬â€œ12px, uppercase, 0.12em tracking
+ * - Eyebrows / Labels:     #7DD3FC / #94A3B8, 11pxâ€“12px, uppercase, 0.12em tracking
  * ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -8419,7 +8419,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .f
   color: #FFFFFF !important;
 }
 
-/* Eyebrow & Section Labels: Uppercase, 11pxÃ¢â‚¬â€œ12px, 0.12em tracking, Cyan-Slate (#7DD3FC) */
+/* Eyebrow & Section Labels: Uppercase, 11pxâ€“12px, 0.12em tracking, Cyan-Slate (#7DD3FC) */
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme :is(
   .eyebrow,
   .bazar-filter-menu-label,
@@ -8856,7 +8856,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .m
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease !important;
 }
 
-/* 1. Export CSV Ã¢â‚¬â€ Sleek Mint-Teal Frosted Pill */
+/* 1. Export CSV â€” Sleek Mint-Teal Frosted Pill */
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.overview-page :is(.welcome-actions, .overview-mobile-actions) > .overview-export-csv {
   border: 1px solid rgba(45, 212, 191, 0.24) !important;
   background: linear-gradient(180deg, rgba(22, 28, 48, 0.88) 0%, rgba(15, 20, 36, 0.92) 100%) !important;
@@ -8886,7 +8886,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .m
   color: #5EEAD4 !important;
 }
 
-/* 2. Export PDF Ã¢â‚¬â€ Luminous Electric Violet Primary Pill */
+/* 2. Export PDF â€” Luminous Electric Violet Primary Pill */
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.overview-page :is(.welcome-actions, .overview-mobile-actions) > .overview-export-pdf {
   border: 1px solid rgba(192, 132, 252, 0.46) !important;
   background: linear-gradient(135deg, #9333EA 0%, #7C3AED 55%, #6D28D9 100%) !important;
@@ -8913,7 +8913,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .m
     inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
 }
 
-/* 3. Reset Hisab Ã¢â‚¬â€ Refined Dark Rose Destructive Glass Pill */
+/* 3. Reset Hisab â€” Refined Dark Rose Destructive Glass Pill */
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.overview-page :is(.welcome-actions, .overview-mobile-actions) > .overview-reset-btn {
   border: 1px solid rgba(251, 113, 133, 0.26) !important;
   background: linear-gradient(180deg, rgba(42, 18, 30, 0.78) 0%, rgba(26, 13, 24, 0.88) 100%) !important;
@@ -9576,7 +9576,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme :i
 }
 
 /* --------------------------------------------------------------------------
- * 12. Login Screen Ã¢â‚¬â€ Luminous Midnight Glassmorphism
+ * 12. Login Screen â€” Luminous Midnight Glassmorphism
  * -------------------------------------------------------------------------- */
 html[data-theme="dark"][data-theme="dark"] body .login-wrap {
   background: transparent !important;
@@ -10599,7 +10599,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme :i
   box-shadow: none !important;
 }
 
-/* Table Headers: Uppercase, 11pxÃ¢â‚¬â€œ12px, 0.1em Tracking, Muted Slate (#94A3B8), Bottom Hairline */
+/* Table Headers: Uppercase, 11pxâ€“12px, 0.1em Tracking, Muted Slate (#94A3B8), Bottom Hairline */
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme :is(
   table thead th,
   .settlement-member-table thead th,
@@ -13340,5 +13340,132 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .p
     border-radius: 12px !important;
     font-size: 14px !important;
     font-weight: 750 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 33. Desktop My Account 7-Card KPI Grid — Full Title & Breakdown Visibility
+ * -------------------------------------------------------------------------- */
+@media (min-width: 701px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px !important;
+    grid-template-rows: auto 1fr !important;
+    align-items: start !important;
+    column-gap: 6px !important;
+    row-gap: 8px !important;
+    min-height: 98px !important;
+    padding: 12px 12px 11px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding-right: 0 !important;
+    gap: 2px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > span,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > span {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > small,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > small {
+    font-size: 10.2px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    justify-self: end !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-progress-core {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    z-index: 1 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-action,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-action {
+    position: relative !important;
+    z-index: 2 !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    min-height: 20px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > strong,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > strong {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: end !important;
+    margin: 0 !important;
+    font-size: clamp(19px, 1.45vw, 24px) !important;
+    font-weight: 850 !important;
+    line-height: 1.06 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: end !important;
+    justify-self: end !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    border-radius: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon svg,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon svg {
+    width: 15px !important;
+    height: 15px !important;
   }
 }
