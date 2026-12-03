@@ -5044,6 +5044,7 @@ function App() {
         { data: utilityCountSetting, error: utilityCountError },
         { data: sharedUtilitySetting, error: sharedUtilityError },
         { data: monthUtilitySetting, error: monthUtilityError },
+        { data: defaultFlatRentSetting, error: defaultFlatRentError },
         { data: bazarNeededSetting, error: bazarNeededError },
         { data: commonBazarSetting, error: commonBazarError },
         { data: customBazarSetting, error: customBazarError },
@@ -5072,6 +5073,11 @@ function App() {
           .from("app_settings")
           .select("value")
           .eq("key", `shared_utilities_list_${label}`)
+          .maybeSingle(),
+        supabase
+          .from("app_settings")
+          .select("value")
+          .eq("key", "default_flat_rent")
           .maybeSingle(),
         supabase
           .from("app_settings")
@@ -5320,9 +5326,31 @@ function App() {
         amount: Number(c.amount || 0),
         shared: !!c.shared,
       }));
-      const loadedFlatRent = categories.find((category) =>
+      let loadedFlatRent = categories.find((category) =>
         isFlatRentName(category.name),
       );
+      if (!loadedFlatRent) {
+        let baseUtilities = null;
+        try { baseUtilities = JSON.parse(sharedUtilitySetting?.value || "null"); } catch { baseUtilities = null; }
+        const baseFlatRent = Array.isArray(baseUtilities)
+          ? baseUtilities.find((item) => isFlatRentName(item?.name))
+          : null;
+        const rawDefaultFlatRent =
+          !defaultFlatRentError && defaultFlatRentSetting?.value !== undefined && defaultFlatRentSetting?.value !== null
+            ? Number(defaultFlatRentSetting.value)
+            : baseFlatRent
+              ? Number(baseFlatRent.amount || 0)
+              : NaN;
+        if (Number.isFinite(rawDefaultFlatRent) && rawDefaultFlatRent >= 0) {
+          loadedFlatRent = {
+            id: "shared-utility-flat-rent",
+            name: FLAT_RENT_NAME,
+            amount: rawDefaultFlatRent,
+            shared: false,
+          };
+          categories.unshift(loadedFlatRent);
+        }
+      }
       setFlatRentInput(
         loadedFlatRent ? String(Number(loadedFlatRent.amount || 0)) : "",
       );
@@ -5645,16 +5673,23 @@ function App() {
       if (existingIndex >= 0) utilities[existingIndex] = flatRent;
       else utilities.unshift(flatRent);
       const { error } = await supabase.from("app_settings").upsert(
-        {
-          key: `shared_utilities_list_${month}`,
-          value: JSON.stringify(utilities),
-          updated_at: new Date().toISOString(),
-        },
+        [
+          {
+            key: `shared_utilities_list_${month}`,
+            value: JSON.stringify(utilities),
+            updated_at: new Date().toISOString(),
+          },
+          {
+            key: "default_flat_rent",
+            value: String(amount),
+            updated_at: new Date().toISOString(),
+          },
+        ],
         { onConflict: "key" },
       );
       if (error) throw error;
       await loadCloudData(user.id, month);
-      setFlatRentMessage("Flat rent saved. It is not divided among members.");
+      setFlatRentMessage("Flat rent saved for this month & next months.");
     } catch (error) {
       setFlatRentMessage(error.message || "Could not save flat rent.");
     } finally {
@@ -9674,8 +9709,8 @@ function App() {
                       <tr>
                         <th>Member</th>
                         <th>Rent</th>
-                        <th>Ind. meal</th>
                         <th>Rent paid</th>
+                        <th>Ind. meal</th>
                         <th>Meal paid</th>
                         <th>Prev. due</th>
                         <th>Due</th>
@@ -9720,8 +9755,8 @@ function App() {
                             </div>
                           </td>
                           <td>{money(memberRentShare(x.u))}</td>
-                          <td>{money(memberMealShare(x.u))}</td>
                           <td className="green-text">{money(memberRentPaid(x.u.id))}</td>
+                          <td>{money(memberMealShare(x.u))}</td>
                           <td className="green-text">{money(memberMealPaid(x.u.id))}</td>
                           <td>{previousDueLoading ? "Loading…" : money(memberPreviousDueBalance(x.u.id))}</td>
                           <td className={`due ${normalizeDueAmount(memberDue(x.u) + memberPreviousDueBalance(x.u.id)) < 0 ? "is-credit" : "is-owed"}`}>
@@ -11116,7 +11151,6 @@ function App() {
               </div>
             ) : (
               <div className="pay-rent-empty-state">
-                <Wallet size={22} />
                 <p>Payment details will appear here once the admin configures them.</p>
               </div>
             )}
@@ -13179,31 +13213,58 @@ function App() {
                     </label>
                   )}
 
-                  {(bazarForm.paidBy === "cash-in-hand" || bazarForm.paidBy === "combine") && (
-                    <label>
-                      Cash contribution source
-                      <PremiumDropdown
-                        ariaLabel="Cash contribution source"
-                        menuLabel="CASH CONTRIBUTION SOURCE"
-                        value={bazarForm.cashSourceUserId}
-                        options={allActiveUsers
-                          .filter(
-                            (member) =>
-                              memberCashContribution(member.id) > 0.009 ||
-                              member.id === bazarForm.cashSourceUserId,
-                          )
-                          .map((member) => ({
-                            value: member.id,
-                            label: `${member.name} · ${money(availableContributionForSettlement(member.id))} available`,
-                          }))}
-                        onChange={(nextId) =>
-                          setBazarForm((form) => ({ ...form, cashSourceUserId: nextId }))
-                        }
-                        minMenuWidth={240}
-                        align="left"
-                      />
-                    </label>
-                  )}
+                  {(bazarForm.paidBy === "cash-in-hand" || bazarForm.paidBy === "combine") && (() => {
+                    const addTotal = roundMoney(
+                      bazarRows.reduce((sum, row) => sum + Number(row.price || 0), 0),
+                    );
+                    const targetCash =
+                      bazarForm.paidBy === "combine"
+                        ? roundMoney(Number(bazarForm.combinedCashAmount) || 0)
+                        : addTotal;
+                    const preview = allocateCashFromContributors(targetCash);
+                    return (
+                      <div className="bazar-auto-cash-source" role="status" aria-live="polite">
+                        <div className="bazar-auto-cash-source-head">
+                          <span>Cash contribution source</span>
+                          <span className="bazar-auto-cash-badge">Auto-detected</span>
+                        </div>
+                        {targetCash > 0.009 && preview.allocations.length > 0 ? (
+                          <div className="bazar-auto-cash-chips">
+                            {preview.allocations.map((slice) => {
+                              const contributorName =
+                                db.users.find((u) => u.id === slice.userId)?.name || "Member";
+                              return (
+                                <span key={slice.userId} className="bazar-auto-cash-chip">
+                                  <span>{contributorName}</span>
+                                  <strong>{money(slice.amount)}</strong>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        ) : preview.availableContributors.length > 0 ? (
+                          <p className="bazar-auto-cash-hint">
+                            Available pool:{" "}
+                            {preview.availableContributors
+                              .map((row) => {
+                                const contributorName =
+                                  db.users.find((u) => u.id === row.userId)?.name || "Member";
+                                return `${contributorName} (${money(row.available)})`;
+                              })
+                              .join(" · ")}
+                          </p>
+                        ) : (
+                          <p className="bazar-auto-cash-hint is-empty">
+                            No contributor balance available in Cash in Hand.
+                          </p>
+                        )}
+                        {targetCash > 0.009 && preview.shortfall > 0.009 && (
+                          <p className="bazar-auto-cash-shortfall">
+                            Exceeds available Cash in Hand by {money(preview.shortfall)}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {bazarForm.paidBy === "combine" && (
                     <div className="bazar-combine-card">
@@ -13775,50 +13836,69 @@ function App() {
                       )
                     )}
 
-                    {(bazarEditEntry.editPaidBy === "cash-in-hand" || bazarEditEntry.editPaidBy === "combine") && (
-                      <label>
-                        Cash contribution source
-                        <PremiumDropdown
-                          ariaLabel="Cash contribution source"
-                          menuLabel="CASH CONTRIBUTION SOURCE"
-                          value={bazarEditEntry.cashSourceUserId || ""}
-                          options={allActiveUsers
-                            .filter(
-                              (member) =>
-                                memberCashContribution(member.id) > 0.009 ||
-                                member.id === bazarEditEntry.cashSourceUserId,
-                            )
-                            .map((member) => {
-                              const oldCashAmount = bazarEditEntry.isCombined
-                                ? Number(bazarEditEntry.cashEntry?.amount ?? bazarEditEntry.cashAmount ?? 0)
-                                : bazarEditEntry.paidFromCash
-                                  ? Number(bazarEditEntry.amount || 0)
-                                  : 0;
-                              const oldCashSourceId = bazarEditEntry.isCombined
-                                ? cashSourceUserIdForEntry(bazarEditEntry.cashEntry)
-                                : bazarEditEntry.paidFromCash
-                                  ? cashSourceUserIdForEntry(bazarEditEntry)
-                                  : null;
-                              const available = roundMoney(
-                                availableContributionForSettlement(member.id) +
-                                  (oldCashSourceId === member.id ? oldCashAmount : 0),
-                              );
-                              return {
-                                value: member.id,
-                                label: `${member.name} · ${money(available)} available`,
-                              };
-                            })}
-                          onChange={(nextId) =>
-                            setBazarEditEntry((entry) => ({
-                              ...entry,
-                              cashSourceUserId: nextId,
-                            }))
-                          }
-                          minMenuWidth={240}
-                          align="left"
-                        />
-                      </label>
-                    )}
+                    {(bazarEditEntry.editPaidBy === "cash-in-hand" || bazarEditEntry.editPaidBy === "combine") && (() => {
+                      const editTotal = roundMoney(
+                        (bazarEditEntry.editItems || []).reduce(
+                          (sum, row) => sum + (Number(row.price) || 0),
+                          0,
+                        ),
+                      );
+                      const targetCash =
+                        bazarEditEntry.editPaidBy === "combine"
+                          ? roundMoney(Number(bazarEditEntry.combinedCashAmount) || 0)
+                          : editTotal;
+                      const existingCashId = bazarEditEntry.isCombined
+                        ? bazarEditEntry.cashEntry?.id
+                        : bazarEditEntry.paidFromCash
+                          ? bazarEditEntry.id
+                          : null;
+                      const preview = allocateCashFromContributors(
+                        targetCash,
+                        existingCashId ? new Set([existingCashId]) : null,
+                      );
+                      return (
+                        <div className="bazar-auto-cash-source" role="status" aria-live="polite">
+                          <div className="bazar-auto-cash-source-head">
+                            <span>Cash contribution source</span>
+                            <span className="bazar-auto-cash-badge">Auto-detected</span>
+                          </div>
+                          {targetCash > 0.009 && preview.allocations.length > 0 ? (
+                            <div className="bazar-auto-cash-chips">
+                              {preview.allocations.map((slice) => {
+                                const contributorName =
+                                  db.users.find((u) => u.id === slice.userId)?.name || "Member";
+                                return (
+                                  <span key={slice.userId} className="bazar-auto-cash-chip">
+                                    <span>{contributorName}</span>
+                                    <strong>{money(slice.amount)}</strong>
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          ) : preview.availableContributors.length > 0 ? (
+                            <p className="bazar-auto-cash-hint">
+                              Available pool:{" "}
+                              {preview.availableContributors
+                                .map((row) => {
+                                  const contributorName =
+                                    db.users.find((u) => u.id === row.userId)?.name || "Member";
+                                  return `${contributorName} (${money(row.available)})`;
+                                })
+                                .join(" · ")}
+                            </p>
+                          ) : (
+                            <p className="bazar-auto-cash-hint is-empty">
+                              No contributor balance available in Cash in Hand.
+                            </p>
+                          )}
+                          {targetCash > 0.009 && preview.shortfall > 0.009 && (
+                            <p className="bazar-auto-cash-shortfall">
+                              Exceeds available Cash in Hand by {money(preview.shortfall)}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })()}
 
                     {bazarEditEntry.editPaidBy === "combine" && (
                       <div className="bazar-combine-card">
@@ -14956,21 +15036,25 @@ function App() {
                     </div>
                   </section>
 
-                  <section id="bazar-usage-breakdown" className="panel bazar-usage-dashboard is-minimal" aria-label="Detailed item usage breakdown">
+                  <section
+                    id="bazar-usage-breakdown"
+                    className={`panel bazar-usage-dashboard is-minimal${showAllBazarReportItems ? " is-expanded" : ""}`}
+                    aria-label="Detailed item usage breakdown"
+                  >
                     <div className="bazar-usage-min-head">
                       <div className="bazar-usage-min-title">
                         <h4>Item Usage Breakdown</h4>
                         <span>{bazarItemUsageReport.items.length} items · tap Details on categories for sub-items</span>
                       </div>
-                      {bazarItemUsageReport.items.length > 6 && (
+                      {bazarItemUsageReport.items.length > 0 && (
                         <button
                           type="button"
-                          className="bazar-usage-min-toggle"
+                          className="bazar-usage-min-toggle bazar-top-items-viewall"
+                          aria-expanded={showAllBazarReportItems}
                           onClick={() => setShowAllBazarReportItems((prev) => !prev)}
                         >
-                          {showAllBazarReportItems
-                            ? "Show top 6"
-                            : `View all (${bazarItemUsageReport.items.length})`}
+                          <span>{showAllBazarReportItems ? "Show Top 5" : "View All"}</span>
+                          <ArrowRight size={14} />
                         </button>
                       )}
                     </div>
@@ -14978,7 +15062,7 @@ function App() {
                     <div className="bazar-usage-bars is-two-col is-minimal-grid">
                       {(showAllBazarReportItems
                         ? bazarItemUsageReport.items
-                        : bazarItemUsageReport.items.slice(0, 6)
+                        : bazarItemUsageReport.items.slice(0, 5)
                       ).map((item) => {
                         const hasCategoryDetails =
                           Array.isArray(item.subItems) && item.subItems.length > 0;
@@ -15023,19 +15107,7 @@ function App() {
                       })}
                     </div>
 
-                    {bazarItemUsageReport.items.length > 6 && (
-                      <div className="bazar-usage-more">
-                        <button
-                          type="button"
-                          className="bazar-usage-more-btn"
-                          onClick={() => setShowAllBazarReportItems((prev) => !prev)}
-                        >
-                          {showAllBazarReportItems
-                            ? "Show top 6 items"
-                            : `Show all ${bazarItemUsageReport.items.length} items`}
-                        </button>
-                      </div>
-                    )}
+
                   </section>
                 </>
               ) : (

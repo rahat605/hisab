@@ -12291,21 +12291,18 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .o
  * 28. My Account: 7 summary cards (Cash in Hand added)
  * -------------------------------------------------------------------------- */
 @media (min-width: 1101px) {
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .stats.account-stats {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats {
     grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-    gap: 10px !important;
   }
 }
-
 :root body #app-shell#app-shell#app-shell.app.premium-theme .summary-stat.summary-teal { --card-accent: #0f8b83; }
-
 
 /* --------------------------------------------------------------------------
  * 29. Member balances table: font color per column
  * -------------------------------------------------------------------------- */
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td:nth-child(2) { color: #A5B4FC !important; text-shadow: 0 0 12px rgba(165, 180, 252, 0.30) !important; }
-html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td:nth-child(3) { color: #FBBF24 !important; text-shadow: 0 0 12px rgba(251, 191, 36, 0.30) !important; }
-html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td:nth-child(4) { color: #34D399 !important; text-shadow: 0 0 12px rgba(52, 211, 153, 0.30) !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td:nth-child(3) { color: #34D399 !important; text-shadow: 0 0 12px rgba(52, 211, 153, 0.30) !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td:nth-child(4) { color: #FBBF24 !important; text-shadow: 0 0 12px rgba(251, 191, 36, 0.30) !important; }
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td:nth-child(5) { color: #22D3EE !important; text-shadow: 0 0 12px rgba(34, 211, 238, 0.30) !important; }
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td:nth-child(6) { color: #C084FC !important; text-shadow: 0 0 12px rgba(192, 132, 252, 0.30) !important; }
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-table tbody td.due.is-owed { color: #FB7185 !important; text-shadow: 0 0 12px rgba(251, 113, 133, 0.38) !important; }
@@ -12508,195 +12505,554 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell#app-shell.app.premiu
   }
 }
 
+/* --------------------------------------------------------------------------
+ * 33. Desktop My Account 7-Card KPI Grid — Full Title & Breakdown Visibility
+ * -------------------------------------------------------------------------- */
+@media (min-width: 701px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 34px !important;
+    grid-template-rows: auto 1fr !important;
+    align-items: start !important;
+    column-gap: 6px !important;
+    row-gap: 8px !important;
+    min-height: 98px !important;
+    padding: 12px 12px 11px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding-right: 0 !important;
+    gap: 2px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > span,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > span {
+    font-size: 13.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > small,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > small {
+    font-size: 10.2px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    justify-self: end !important;
+    width: 34px !important;
+    height: 34px !important;
+    display: grid !important;
+    place-items: center !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-progress-core {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    z-index: 1 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-action,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-action {
+    position: relative !important;
+    z-index: 2 !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    min-height: 20px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > strong,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > strong {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    align-self: end !important;
+    margin: 0 !important;
+    font-size: clamp(19px, 1.45vw, 24px) !important;
+    font-weight: 850 !important;
+    line-height: 1.06 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: end !important;
+    justify-self: end !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    border-radius: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon svg,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+}
 
 /* --------------------------------------------------------------------------
- * 30. Meal Settlement & Mobile Phone View Fixes (<= 700px, Light & Dark Mode)
+ * 34. Desktop Meal Settlement (>= 1101px) — Single-Screen Fit & Card Scroll
  * -------------------------------------------------------------------------- */
-@media (max-width: 700px) {
+@media (min-width: 1101px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.settlement-page {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding-bottom: 10px !important;
+  }
+
   :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.settlement-page > header.app-page-header {
-    margin-bottom: 4px !important;
+    flex: 0 0 auto !important;
+    margin-bottom: 0 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.settlement-page > header.app-page-header + .settlement-dashboard,
   :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.settlement-page > header.app-page-header + .settlement-dashboard.settlement-dashboard-compact {
-    margin-top: 0 !important;
-    padding-top: 2px !important;
-  }
-
-  /* Override desktop 4x4 grid-template-areas & display:contents from inbox.css so all 3 panels stack 1-column full width */
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard.settlement-dashboard-compact {
-    display: flex !important;
-    flex-direction: column !important;
-    grid-template-columns: none !important;
-    grid-template-rows: none !important;
-    grid-template-areas: none !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
+    flex: 1 1 auto !important;
     min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    gap: 12px !important;
-    padding-bottom: 16px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact > .settlement-balance-row,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row {
-    display: flex !important;
-    flex-direction: column !important;
-    grid-template-columns: none !important;
-    gap: 12px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact > .settlement-history-section-row,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-history-section-row {
-    display: block !important;
-    grid-area: auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-surface,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-members-panel,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-plan-panel,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-history-panel {
-    grid-area: auto !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
     height: auto !important;
     max-height: none !important;
-    overflow: visible !important;
-  }
-
-  /* Member Meal Balances header: stack title row and actions row cleanly */
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-members-toolbar {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
+    padding-top: 6px !important;
+    padding-bottom: 0 !important;
     gap: 8px !important;
+    overflow: hidden !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      "member member history history"
+      "plan plan history history" !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-surface {
+    display: flex !important;
+    flex-direction: column !important;
     min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-members-panel {
     height: auto !important;
-    padding: 10px 12px 6px !important;
+    overflow: visible !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-members-toolbar > .settlement-heading-main {
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-members-toolbar > .settlement-heading-actions {
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-  }
-
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-members-toolbar,
   :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel > .settlement-section-heading,
   :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-section-heading {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px 10px !important;
-    padding: 13px 12px 11px !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    padding: 8px 14px 6px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page :is(.settlement-plan-panel, .settlement-ledger-panel) .settlement-heading-main {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-table-wrap {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 12px 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-balance-pill {
+    white-space: nowrap !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-footer {
+    display: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel > .settlement-plan-list {
+    flex: 1 1 auto !important;
     display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-evenly !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 4px 14px 6px !important;
+    gap: 8px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-row {
+    flex: 0 0 auto !important;
+    display: grid !important;
+    grid-template-columns: 28px minmax(0, 1fr) 232px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 50px !important;
+    height: auto !important;
+    padding: 8px 14px !important;
+    border-radius: 13px !important;
+    overflow: visible !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-match-number {
+    grid-column: 1 !important;
+    justify-self: center !important;
+    align-self: center !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-route {
+    grid-column: 2 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) !important;
     align-items: center !important;
     gap: 10px !important;
     min-width: 0 !important;
-    flex: 1 1 200px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page :is(.settlement-plan-panel, .settlement-ledger-panel) .settlement-panel-icon {
-    width: 38px !important;
-    min-width: 38px !important;
-    height: 38px !important;
-    min-height: 38px !important;
-    flex: 0 0 38px !important;
-    border-radius: 11px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-arrow {
+    justify-self: center !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page :is(.settlement-plan-panel, .settlement-ledger-panel) .settlement-heading-main h3 {
-    font-size: 16.5px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value {
+    grid-column: 3 !important;
+    display: grid !important;
+    grid-template-columns: 142px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value > small {
+    justify-self: start !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 5px 12px !important;
+    border-radius: 999px !important;
     line-height: 1.2 !important;
+    white-space: nowrap !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page :is(.settlement-plan-panel, .settlement-ledger-panel) .settlement-heading-main p {
-    font-size: 12px !important;
-    line-height: 1.3 !important;
-    white-space: normal !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value > strong {
+    justify-self: end !important;
+    text-align: right !important;
+    margin: 0 !important;
+    font-variant-numeric: tabular-nums !important;
   }
 
-  /* Member Meal Balances table -> stacked mobile cards */
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-members-panel .settlement-table-wrap {
-    margin: 4px 12px 10px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel > .settlement-plan-actionbar {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 14px 12px !important;
+    margin: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: fit-content !important;
+    min-width: 246px !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    border-radius: 999px !important;
+    gap: 9px !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: linear-gradient(135deg, #0f9b68 0%, #0a7852 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 8px 20px rgba(10, 120, 82, 0.26) !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action:hover:not(:disabled) {
+    transform: translateY(-1px) !important;
+    filter: brightness(1.04) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 12px 24px rgba(10, 120, 82, 0.32) !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action {
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 52%, #14b8a6 100%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 0 20px rgba(139, 92, 246, 0.32),
+      0 8px 20px rgba(2, 6, 23, 0.45) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action::before {
+    display: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action .settlement-plan-action-icon {
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action .settlement-plan-action-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action .settlement-plan-action-copy {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action .settlement-plan-action-copy > strong {
+    font-size: 13.5px !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.01em !important;
+    color: #ffffff !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action .settlement-plan-action-copy > small {
+    display: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-action > svg:last-child {
+    width: 16px !important;
+    height: 16px !important;
+    margin-left: 2px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-empty-state {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 35. Member Accounts Panel — Premium Desktop & Phone View (Light & Dark)
+ * -------------------------------------------------------------------------- */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .member-accounts-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .member-accounts-heading > button.primary {
+  min-height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 12px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* Fix stretched role pill inside Name cell */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel td .role {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-top: 0 !important;
+  margin-left: 8px !important;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  vertical-align: middle !important;
+  text-transform: capitalize !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #475569 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel td .role {
+  border: 1px solid rgba(192, 132, 252, 0.34) !important;
+  background: rgba(168, 85, 247, 0.14) !important;
+  color: #d8b4fe !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(3) {
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #0f764c !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(3) {
+  color: #34d399 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody tr:hover td {
+  background: rgba(15, 118, 76, 0.035) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody tr:hover td {
+  background: rgba(45, 212, 191, 0.05) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel :is(th, td):is(:nth-child(4), :nth-child(5)) {
+  text-align: center !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel :is(th, td):nth-child(7) {
+  text-align: right !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel td:nth-child(7) .actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .meal-table-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .meal-table-footer > button.btn.primary {
+  min-height: 38px !important;
+  padding: 0 18px !important;
+  border-radius: 12px !important;
+  font-size: 13.5px !important;
+  font-weight: 750 !important;
+}
+
+@media (max-width: 700px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel {
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .member-accounts-heading {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .member-accounts-heading > button.primary {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel > .table-wrap,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel > .table-wrap {
+    margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
     overflow: visible !important;
-    max-height: none !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel table {
     display: block !important;
     width: 100% !important;
     min-width: 0 !important;
-    table-layout: auto !important;
-    border-collapse: separate !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table thead {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel thead {
     display: none !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 8px !important;
+    gap: 10px !important;
     width: 100% !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody tr {
     display: grid !important;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) auto !important;
     grid-template-areas:
-      "person pill pill"
-      "cost paid balance" !important;
-    align-items: stretch !important;
-    border-radius: 14px !important;
+      "name status actions"
+      "userid rent meal"
+      "active active active" !important;
+    align-items: center !important;
+    border-radius: 15px !important;
     overflow: hidden !important;
     border: 1px solid rgba(15, 23, 42, 0.1) !important;
-    background: rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay {
-    border-left: 3px solid #d69a31 !important;
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody tr {
+    border: 1px solid rgba(45, 212, 191, 0.24) !important;
+    background: rgba(11, 14, 26, 0.72) !important;
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.12), 0 8px 20px rgba(2, 4, 12, 0.42) !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
-    border-left: 3px solid #1d9b6c !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td {
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
@@ -12705,75 +13061,71 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell#app-shell.app.premiu
     border: 0 !important;
     background: transparent !important;
     text-align: left !important;
+    white-space: normal !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(1) {
-    grid-area: person !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(1) {
+    grid-area: name !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    padding: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(1) .role {
+    margin-left: 0 !important;
+    margin-top: 2px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(5) {
+    grid-area: status !important;
+    align-items: center !important;
+    padding: 10px 4px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(7) {
+    grid-area: actions !important;
+    align-items: flex-end !important;
+    padding: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(2) {
+    grid-area: userid !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+    border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(3) {
+    grid-area: rent !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+    border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(4) {
+    grid-area: meal !important;
+    align-items: center !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(6) {
+    grid-area: active !important;
     flex-direction: row !important;
     align-items: center !important;
-    justify-content: flex-start !important;
-    padding: 9px 10px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) {
-    grid-area: pill !important;
-    align-items: flex-end !important;
-    justify-content: center !important;
-    padding: 8px 10px 8px 4px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) .settlement-balance-pill {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 5px !important;
-    width: auto !important;
-    max-width: 100% !important;
-    min-height: 28px !important;
-    padding: 4px 10px !important;
-    border-radius: 999px !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 7px 10px !important;
     font-size: 12px !important;
-    font-weight: 700 !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    box-sizing: border-box !important;
-  }
-
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) .settlement-balance-pill.will-pay {
-    border: 1px solid rgba(192, 132, 252, 0.44) !important;
-    background: rgba(168, 85, 247, 0.14) !important;
-  }
-
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) .settlement-balance-pill.will-receive {
-    border: 1px solid rgba(45, 212, 191, 0.44) !important;
-    background: rgba(45, 212, 191, 0.12) !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(2) {
-    grid-area: cost !important;
-    align-items: flex-start !important;
-    padding: 7px 8px 9px 10px !important;
-    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
-    border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(3) {
-    grid-area: paid !important;
-    align-items: flex-start !important;
-    padding: 7px 8px 9px 10px !important;
-    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
-    border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(4) {
-    display: flex !important;
-    grid-area: balance !important;
-    align-items: flex-start !important;
-    padding: 7px 10px 9px 10px !important;
     border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n+2):nth-child(-n+4)::before {
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(6)) {
+    border-top-color: rgba(255, 255, 255, 0.07) !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:is(:nth-child(2), :nth-child(3)) {
+    border-right-color: rgba(255, 255, 255, 0.07) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(6))::before {
     display: block !important;
     margin-bottom: 2px !important;
     font-size: 9.5px !important;
@@ -12783,185 +13135,625 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell#app-shell.app.premiu
     color: #6b7c74 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(2)::before {
-    content: "Meal cost" !important;
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:is(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(6))::before {
+    color: #7dd3fc !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(3)::before {
-    content: "Meal paid" !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(2)::before { content: "User ID" !important; }
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(3)::before { content: "Rent" !important; }
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(4)::before { content: "Meal" !important; }
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel tbody td:nth-child(6)::before { content: "Last active" !important; margin-bottom: 0 !important; }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .meal-table-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(4)::before {
-    content: "Balance" !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-accounts-panel .meal-table-footer > button.btn.primary {
+    width: 100% !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 36. Utilities Page (>= 1101px) — Single-Screen Fit Without Page Scroll
+ * -------------------------------------------------------------------------- */
+@media (min-width: 1101px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main:has(> .utilities-layout-step1) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding-bottom: 12px !important;
   }
 
-  /* Dark mode mobile member cards */
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
-    border: 1px solid rgba(45, 212, 191, 0.24) !important;
-    background: rgba(11, 14, 26, 0.72) !important;
-    box-shadow:
-      0 0 10px rgba(45, 212, 191, 0.14),
-      0 8px 22px rgba(2, 4, 12, 0.45) !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main:has(> .utilities-layout-step1) > header.app-page-header {
+    flex: 0 0 auto !important;
+    margin-bottom: 0 !important;
   }
 
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay {
-    border-left: 3px solid #A855F7 !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding-top: 8px !important;
+    overflow: hidden !important;
   }
 
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
-    border-left: 3px solid #2DD4BF !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .flat-rent-panel {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    margin: 0 !important;
+    padding: 10px 16px !important;
   }
 
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n+2):nth-child(-n+4) {
-    border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
-    color: #E2E8F0 !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .flat-rent-panel > .flat-rent-heading {
+    margin: 0 !important;
   }
 
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(2),
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(3) {
-    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .flat-rent-panel > .flat-rent-form {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    margin: 0 !important;
   }
 
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n+2):nth-child(-n+4)::before {
-    color: #7DD3FC !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .flat-rent-panel > .flat-rent-form > label {
+    white-space: nowrap !important;
+    margin: 0 !important;
   }
 
-  /* Balance summary footer wrapping */
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-footer {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .flat-rent-panel > .flat-rent-form > .flat-rent-input-wrap {
+    width: 150px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .flat-rent-panel > .flat-rent-form > button {
+    white-space: nowrap !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .utilities-history-panel {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+    gap: 8px 12px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .utilities-history-panel > .utilities-history-head {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 4px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .utilities-history-panel > .break-row {
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    min-height: 46px !important;
+    border-radius: 12px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .utilities-layout-step1 > .utilities-history-panel > .total-row {
+    grid-column: 1 / -1 !important;
+    margin-top: 4px !important;
+    padding: 10px 14px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 37. Rent & Cash Page (>= 1101px) — Single-Screen Fit & Card-Internal Scroll
+ * -------------------------------------------------------------------------- */
+@media (min-width: 1101px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.payments-page {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding-bottom: 12px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.payments-page > header.app-page-header {
+    flex: 0 0 auto !important;
+    margin-bottom: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.payments-page .payments-cash-grid {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    margin-bottom: 0 !important;
+    padding-top: 8px !important;
+    overflow: hidden !important;
+    align-items: stretch !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.payments-page .payments-cash-grid > .panel {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.payments-page .payments-panel-head {
+    flex: 0 0 auto !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.payments-page .payments-entry-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.payments-page .payments-total-banner {
+    flex: 0 0 auto !important;
+    margin-top: 10px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 38. Contacts & Pay Your Rent Pages (>= 1101px) — Single-Screen Fit
+ * -------------------------------------------------------------------------- */
+@media (min-width: 1101px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main:is(.contacts-page, .pay-rent-app-page) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding-bottom: 12px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main:is(.contacts-page, .pay-rent-app-page) > header.app-page-header {
+    flex: 0 0 auto !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Contacts: 2x2 category grid inside card with internal scroll fallback */
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.contacts-page .contacts-directory {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    margin: 8px 0 0 !important;
+    padding: 14px 16px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+    gap: 10px 12px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.contacts-page .contacts-directory-heading {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 2px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.contacts-page .contact-category-card {
+    margin: 0 !important;
+    padding: 12px 14px !important;
+  }
+
+  /* Pay your rent: single-screen panel with internal method-grid scroll */
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-page {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    margin: 8px 0 0 !important;
+    padding: 14px 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading {
+    flex: 0 0 auto !important;
+    margin-bottom: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-grid {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    align-content: start !important;
+    gap: 12px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 39. Notices Page (>= 1101px) — Single-Screen Fit & Card-Internal Scroll
+ * -------------------------------------------------------------------------- */
+@media (min-width: 1101px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main:has(> .notices-page) {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding-bottom: 12px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main:has(> .notices-page) > header.app-page-header {
+    flex: 0 0 auto !important;
+    margin-bottom: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding-top: 8px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page > .notices-admin-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page > .notices-admin-panel > .notices-admin-heading,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page > .notices-admin-panel > .bulletin-admin-form {
+    flex: 0 0 auto !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page > .notices-admin-panel > :is(.bulletin-admin-list, .notices-admin-list, .notices-admin-empty) {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .notices-add-button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 38px !important;
+    padding: 0 16px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .notices-admin-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: max-content !important;
+    align-content: start !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .notices-admin-list > .notice-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 14px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .notices-admin-list > .notice-card img {
+    max-height: 240px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .notice-card-footer {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: 6px 8px !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-footer > small {
-    flex: 1 0 100% !important;
-    margin-left: 0 !important;
-    font-size: 11px !important;
-    line-height: 1.3 !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .notice-card-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
   }
 
-  /* Smart Matching rows on phone (<= 700px): symmetric Payer -> Receiver alignment & modern premium spacing */
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-list {
-    max-height: none !important;
-    overflow: visible !important;
-    padding: 4px 12px 12px !important;
-    gap: 10px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-row {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .bulletin-admin-row {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 10px !important;
-    min-height: 0 !important;
-    padding: 12px 13px !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    border-radius: 15px !important;
+    padding: 12px 14px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-match-number {
-    display: none !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-route {
-    width: 100% !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 8px !important;
-    min-width: 0 !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .notices-page .bulletin-admin-row-actions {
     display: flex !important;
     align-items: center !important;
-    min-width: 0 !important;
+    justify-content: flex-end !important;
     gap: 8px !important;
   }
+}
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person:first-child {
-    justify-self: start !important;
-    justify-content: flex-start !important;
-    text-align: left !important;
+/* --------------------------------------------------------------------------
+ * 40. Member Balances Table — Swapped Column Labels on Mobile (<= 700px)
+ * -------------------------------------------------------------------------- */
+@media (max-width: 700px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-panel .member-balances-table tbody td:nth-child(3)::before {
+    content: "Rent paid" !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person:last-child {
-    justify-self: end !important;
-    flex-direction: row-reverse !important;
-    justify-content: flex-start !important;
-    text-align: right !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .member-balances-panel .member-balances-table tbody td:nth-child(4)::before {
+    content: "Ind. Meal" !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 41. Flat Rent Input Box — Remove Inner Double Border
+ * -------------------------------------------------------------------------- */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .flat-rent-panel .flat-rent-input-wrap,
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .flat-rent-panel .flat-rent-input-wrap {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .flat-rent-panel .flat-rent-input-wrap > input,
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .flat-rent-panel .flat-rent-input-wrap > input {
+  box-sizing: border-box !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 42. Monthly Bazar Report — Hide Legacy Category Card & Single-Screen Fit
+ * -------------------------------------------------------------------------- */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-chart-card.bazar-legacy-category-card {
+  display: none !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page #bazar-usage-breakdown.is-expanded > .bazar-usage-bars {
+  max-height: 360px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+@media (min-width: 1101px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.bazar-report-page {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    padding-bottom: 10px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person-copy {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.bazar-report-page > header.app-page-header {
+    flex: 0 0 auto !important;
+    margin-bottom: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-shell {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-rows: auto minmax(0, 1.22fr) minmax(0, 0.78fr) !important;
+    gap: 10px !important;
+    padding-top: 8px !important;
+    padding-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-kpis {
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-kpi {
+    min-height: 0 !important;
+    padding: 9px 14px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-charts-grid {
+    min-height: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-chart-card:not(.bazar-legacy-category-card) {
+    grid-column: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-chart-card > :is(.bazar-report-card-head, .bazar-top-items-head) {
+    flex: 0 0 auto !important;
+    margin-bottom: 8px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-report-chart-card > :not(.bazar-report-card-head):not(.bazar-top-items-head) {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Scale Top Items This Month text & rows proportionally to the wider card */
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-items-title h4 {
+    font-size: 16.5px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-items-chart {
+    display: grid !important;
+    grid-template-columns: 162px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 16px !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-donut-wrap {
+    width: 158px !important;
+    height: 158px !important;
+    margin: 0 auto !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-donut-center small {
+    font-size: 12.5px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-donut-center strong {
+    font-size: 19px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-chart-bars {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 8px !important;
     min-width: 0 !important;
-    overflow: hidden !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    padding-right: 2px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person b {
-    display: block !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-    font-size: 14px !important;
-    font-weight: 750 !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-row {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 6px 4px !important;
+    gap: 6px !important;
+    border-radius: 0 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-mini-avatar {
-    width: 30px !important;
-    min-width: 30px !important;
-    height: 30px !important;
-    flex: 0 0 30px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-item {
+    gap: 10px !important;
+    min-width: 0 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-arrow {
-    justify-self: center !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-dot {
+    width: 10px !important;
+    height: 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-icon {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     width: 28px !important;
     height: 28px !important;
-    border-radius: 999px !important;
-    display: grid !important;
-    place-items: center !important;
+    font-size: 20px !important;
+    flex-shrink: 0 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-name {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-values {
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-amount {
+    font-size: 18.5px !important;
+    font-weight: 800 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-pct {
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page .bazar-top-items-card-grid .bazar-top-bar-track {
+    height: 6px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page #bazar-usage-breakdown.bazar-usage-dashboard.is-minimal {
     display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    padding-top: 9px !important;
-    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
-    text-align: left !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    overflow: hidden !important;
   }
 
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value {
-    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page #bazar-usage-breakdown > .bazar-usage-min-head {
+    flex: 0 0 auto !important;
+    margin-bottom: 8px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value > strong {
-    margin-top: 0 !important;
-    font-size: 17.5px !important;
-    font-weight: 850 !important;
-    font-variant-numeric: tabular-nums !important;
-    letter-spacing: -0.02em !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page #bazar-usage-breakdown > .bazar-usage-bars {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)) !important;
+    align-content: start !important;
+    gap: 10px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
   }
+}
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .premium-settlement-plan-action {
-    padding: 7px 11px 7px 10px !important;
-  }
-
-  /* Settlement History list padding on phone */
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel .settlement-history-list {
-    padding: 4px 12px 12px !important;
-  }
-
-  /* Compact Bulletin Notice bar on phone view (minimal padding & tight gap before KPI grid) */
+/* --------------------------------------------------------------------------
+ * 43. Compact Bulletin Notice & Full-Width Cash in Hand Card (<= 700px)
+ * -------------------------------------------------------------------------- */
+@media (max-width: 700px) {
   :root body #app-shell#app-shell#app-shell.app.premium-theme .bulletin-notice-bar,
   html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .bulletin-notice-bar {
     display: flex !important;
@@ -12996,88 +13788,15 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell#app-shell.app.premiu
     margin-top: 2px !important;
   }
 
-  /* My Account Monthly Breakdown utility rows on phone (<= 700px): sleek single-row fintech cards */
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-scroll {
-    gap: 8px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .break-row.expense-detail-row {
-    display: grid !important;
-    grid-template-columns: 36px minmax(0, 1fr) auto !important;
-    grid-template-areas: "expense-icon expense-info expense-share" !important;
-    align-items: center !important;
-    gap: 10px !important;
-    min-height: 56px !important;
-    padding: 9px 11px !important;
-    border-radius: 14px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .account-expense-icon {
-    grid-area: expense-icon !important;
-    align-self: center !important;
-    width: 36px !important;
-    min-width: 36px !important;
-    height: 36px !important;
-    border-radius: 10px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .account-expense-info {
-    grid-area: expense-info !important;
-    min-width: 0 !important;
-    font-size: 14.5px !important;
-    font-weight: 750 !important;
-    line-height: 1.2 !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .account-expense-info > small {
-    display: block !important;
-    margin-top: 2px !important;
-    font-size: 11.5px !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .expense-share {
-    grid-area: expense-share !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-end !important;
-    justify-content: center !important;
-    gap: 1px !important;
-    width: auto !important;
-    min-width: 78px !important;
-    max-width: none !important;
-    min-height: 0 !important;
-    padding: 5px 10px !important;
-    border-radius: 10px !important;
-    text-align: right !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .expense-share > small {
-    font-size: 9.5px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.04em !important;
-    text-transform: uppercase !important;
-    line-height: 1.1 !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .expense-share > b {
-    font-size: 15.5px !important;
-    font-weight: 850 !important;
-    font-variant-numeric: tabular-nums !important;
-    line-height: 1.15 !important;
-  }
-
-  /* My Account orphan 7th KPI card (Cash in Hand) on phone: span full width cleanly */
   :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd),
   html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) {
     grid-column: 1 / -1 !important;
-    grid-template-columns: 32px minmax(0, 1fr) auto 30px !important;
+    grid-template-columns: 34px minmax(0, 1fr) auto 30px !important;
     grid-template-rows: auto !important;
     align-items: center !important;
-    min-height: 54px !important;
-    padding: 9px 11px !important;
-    column-gap: 9px !important;
+    min-height: 56px !important;
+    padding: 10px 12px !important;
+    column-gap: 10px !important;
     row-gap: 0 !important;
   }
 
@@ -13122,78 +13841,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell#app-shell.app.premiu
 }
 
 /* --------------------------------------------------------------------------
- * 31. Minimalistic Single-Card Notice Modal
- * -------------------------------------------------------------------------- */
-:root body .notice-modal.notice-modal--minimal {
-  width: min(440px, calc(100vw - 24px)) !important;
-  max-width: 440px !important;
-  padding: 16px !important;
-  gap: 12px !important;
-  border-radius: 20px !important;
-}
-
-:root body .notice-modal.notice-modal--minimal > .notice-modal-head--minimal {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-}
-
-:root body .notice-modal.notice-modal--minimal > .notice-modal-head--minimal > h2 {
-  margin: 0 !important;
-  font-size: 18px !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.015em !important;
-}
-
-:root body .notice-modal.notice-modal--minimal > .notice-modal-list--minimal {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-  max-height: min(74vh, 560px) !important;
-  overflow-y: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-:root body .notice-modal.notice-modal--minimal .notice-minimal-item {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-:root body .notice-modal.notice-modal--minimal .notice-minimal-item > h3 {
-  margin: 0 !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
-}
-
-:root body .notice-modal.notice-modal--minimal .notice-minimal-item > p {
-  margin: 0 !important;
-  font-size: 14px !important;
-  line-height: 1.5 !important;
-  white-space: pre-wrap !important;
-}
-
-:root body .notice-modal.notice-modal--minimal .notice-minimal-item > img {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  max-height: 62vh !important;
-  object-fit: contain !important;
-  border-radius: 14px !important;
-}
-
-/* --------------------------------------------------------------------------
- * 32. Profile Settings Modal — Modern Phone Redesign & Eye-Button Fix
+ * 44. Profile Settings Modal — Modern Phone Redesign & Eye-Button Fix
  * -------------------------------------------------------------------------- */
 :root body #app-shell#app-shell#app-shell.app.premium-theme .profile-modal .password-field-wrap,
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .profile-modal .password-field-wrap {
@@ -13344,128 +13992,516 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .p
 }
 
 /* --------------------------------------------------------------------------
- * 33. Desktop My Account 7-Card KPI Grid — Full Title & Breakdown Visibility
+ * 45. Minimalistic Single-Card Notice Modal & Mobile Breakdown / Settlement
  * -------------------------------------------------------------------------- */
-@media (min-width: 701px) {
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 34px !important;
-    grid-template-rows: auto 1fr !important;
-    align-items: start !important;
-    column-gap: 6px !important;
-    row-gap: 8px !important;
-    min-height: 98px !important;
-    padding: 12px 12px 11px !important;
+:root body .notice-modal.notice-modal--minimal {
+  width: min(440px, calc(100vw - 24px)) !important;
+  max-width: 440px !important;
+  padding: 16px !important;
+  gap: 12px !important;
+  border-radius: 20px !important;
+}
+
+:root body .notice-modal.notice-modal--minimal > .notice-modal-head--minimal {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+:root body .notice-modal.notice-modal--minimal > .notice-modal-head--minimal > h2 {
+  margin: 0 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em !important;
+}
+
+:root body .notice-modal.notice-modal--minimal > .notice-modal-list--minimal {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  max-height: min(74vh, 560px) !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root body .notice-modal.notice-modal--minimal .notice-minimal-item {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:root body .notice-modal.notice-modal--minimal .notice-minimal-item > h3 {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+:root body .notice-modal.notice-modal--minimal .notice-minimal-item > p {
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  white-space: pre-wrap !important;
+}
+
+:root body .notice-modal.notice-modal--minimal .notice-minimal-item > img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 62vh !important;
+  object-fit: contain !important;
+  border-radius: 14px !important;
+}
+
+@media (max-width: 700px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.settlement-page > header.app-page-header {
+    margin-bottom: 4px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
-    align-self: start !important;
-    min-width: 0 !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.settlement-page > header.app-page-header + .settlement-dashboard,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme > .main.settlement-page > header.app-page-header + .settlement-dashboard.settlement-dashboard-compact {
+    margin-top: 0 !important;
+    padding-top: 2px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard.settlement-dashboard-compact {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    grid-template-areas: none !important;
     width: 100% !important;
-    padding-right: 0 !important;
-    gap: 2px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > span,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > span {
-    font-size: 13.5px !important;
-    font-weight: 800 !important;
-    line-height: 1.18 !important;
-    white-space: normal !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     overflow: visible !important;
-    text-overflow: clip !important;
+    gap: 12px !important;
+    padding-bottom: 16px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > small,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-heading > small {
-    font-size: 10.2px !important;
-    line-height: 1.2 !important;
-    white-space: normal !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact > .settlement-balance-row,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact > .settlement-history-section-row,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-history-section-row {
+    display: block !important;
+    grid-area: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-surface,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-members-panel,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-plan-panel,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-dashboard-compact .settlement-history-panel {
+    grid-area: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
     overflow: visible !important;
-    text-overflow: clip !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress {
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
-    left: auto !important;
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    align-self: start !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-members-toolbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 10px 12px 6px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-members-toolbar > .settlement-heading-main {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-members-panel > .settlement-members-toolbar > .settlement-heading-actions {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-members-panel .settlement-table-wrap {
+    margin: 4px 12px 10px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table thead {
+    display: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1fr) !important;
+    grid-template-areas:
+      "person pill pill"
+      "cost paid balance" !important;
+    align-items: stretch !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay {
+    border-left: 3px solid #d69a31 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
+    border-left: 3px solid #1d9b6c !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n) {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    padding: 8px 10px !important;
+    border: 0 !important;
+    background: transparent !important;
+    text-align: left !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(1) {
+    grid-area: person !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 9px 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) {
+    grid-area: pill !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding: 8px 10px 8px 4px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) .settlement-balance-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-height: 28px !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) .settlement-balance-pill.will-pay {
+    border: 1px solid rgba(192, 132, 252, 0.44) !important;
+    background: rgba(168, 85, 247, 0.14) !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(5) .settlement-balance-pill.will-receive {
+    border: 1px solid rgba(45, 212, 191, 0.44) !important;
+    background: rgba(45, 212, 191, 0.12) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(2) {
+    grid-area: cost !important;
+    align-items: flex-start !important;
+    padding: 7px 8px 9px 10px !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+    border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(3) {
+    grid-area: paid !important;
+    align-items: flex-start !important;
+    padding: 7px 8px 9px 10px !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+    border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(4) {
+    display: flex !important;
+    grid-area: balance !important;
+    align-items: flex-start !important;
+    padding: 7px 10px 9px 10px !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n+2):nth-child(-n+4)::before {
+    display: block !important;
+    margin-bottom: 2px !important;
+    font-size: 9.5px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #6b7c74 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(2)::before { content: "Meal cost" !important; }
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(3)::before { content: "Meal paid" !important; }
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(4)::before { content: "Balance" !important; }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
+    border: 1px solid rgba(45, 212, 191, 0.24) !important;
+    background: rgba(11, 14, 26, 0.72) !important;
+    box-shadow: 0 0 10px rgba(45, 212, 191, 0.14), 0 8px 22px rgba(2, 4, 12, 0.45) !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-pay {
+    border-left: 3px solid #A855F7 !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-receive,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody tr.balance-row-settled {
+    border-left: 3px solid #2DD4BF !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n+2):nth-child(-n+4) {
+    border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+    color: #E2E8F0 !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(2),
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(3) {
+    border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+  }
+
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-balance-row .settlement-member-table tbody td:nth-child(n+2):nth-child(-n+4)::before {
+    color: #7DD3FC !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-plan-list {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 4px 12px 12px !important;
+    gap: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    min-height: 0 !important;
+    padding: 12px 13px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-radius: 15px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-match-number {
+    display: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-route {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person {
+    display: flex !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person:first-child {
+    justify-self: start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person:last-child {
     justify-self: end !important;
-    width: 34px !important;
-    height: 34px !important;
+    flex-direction: row-reverse !important;
+    justify-content: flex-start !important;
+    text-align: right !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person-copy {
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-person b {
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-mini-avatar {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    flex: 0 0 30px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-arrow {
+    justify-self: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 999px !important;
     display: grid !important;
     place-items: center !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-progress-core {
-    position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    width: 26px !important;
-    min-width: 26px !important;
-    height: 26px !important;
-    min-height: 26px !important;
-    z-index: 1 !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding-top: 9px !important;
+    border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+    text-align: left !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-action,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-progress > .stat-action {
-    position: relative !important;
-    z-index: 2 !important;
-    top: auto !important;
-    right: auto !important;
-    left: auto !important;
-    transform: none !important;
-    width: 20px !important;
-    min-width: 20px !important;
-    height: 20px !important;
-    min-height: 20px !important;
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > strong,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > strong {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-    align-self: end !important;
-    margin: 0 !important;
-    font-size: clamp(19px, 1.45vw, 24px) !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value > strong {
+    margin-top: 0 !important;
+    font-size: 17.5px !important;
     font-weight: 850 !important;
-    line-height: 1.06 !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: -0.02em !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon {
-    position: static !important;
-    top: auto !important;
-    bottom: auto !important;
-    left: auto !important;
-    right: auto !important;
-    transform: none !important;
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-    align-self: end !important;
-    justify-self: end !important;
-    width: 30px !important;
-    min-width: 30px !important;
-    max-width: 30px !important;
-    height: 30px !important;
-    min-height: 30px !important;
-    max-height: 30px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-scroll {
+    gap: 8px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .break-row.expense-detail-row {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) auto !important;
+    grid-template-areas: "expense-icon expense-info expense-share" !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 56px !important;
+    padding: 9px 11px !important;
+    border-radius: 14px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .account-expense-icon {
+    grid-area: expense-icon !important;
+    align-self: center !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
     border-radius: 10px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon svg,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat > .stat-icon svg {
-    width: 15px !important;
-    height: 15px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .account-expense-info {
+    grid-area: expense-info !important;
+    min-width: 0 !important;
+    font-size: 14.5px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .account-expense-info > small {
+    display: block !important;
+    margin-top: 2px !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .expense-share {
+    grid-area: expense-share !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    width: auto !important;
+    min-width: 78px !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    text-align: right !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .expense-share > small {
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    line-height: 1.1 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-breakdown-panel .expense-share > b {
+    font-size: 15.5px !important;
+    font-weight: 850 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1.15 !important;
   }
 }
