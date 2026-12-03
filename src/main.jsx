@@ -1954,6 +1954,7 @@ function App() {
   const bazarActionMenuRef = useRef(null);
   const [bazarFilterMenuOpen, setBazarFilterMenuOpen] = useState(false);
   const [bazarUsageDetailsItem, setBazarUsageDetailsItem] = useState(null);
+  const [showAllUsageModal, setShowAllUsageModal] = useState(false);
   const [monthlyBazarHistory, setMonthlyBazarHistory] = useState([]);
   const [bazarTrendRange, setBazarTrendRange] = useState("30D");
   const [bazarTrendFocusIdx, setBazarTrendFocusIdx] = useState(null);
@@ -9166,6 +9167,98 @@ function App() {
           </section>
         </div>
       )}
+      {page === "bazar-report" && showAllUsageModal && (
+        <div
+          className="modal-backdrop bazar-usage-details-backdrop bazar-all-usage-backdrop"
+          role="presentation"
+          onClick={() => setShowAllUsageModal(false)}
+        >
+          <section
+            className="modal panel bazar-usage-details-modal bazar-all-usage-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bazar-all-usage-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="bazar-usage-details-close-icon"
+              aria-label="Close all items"
+              onClick={() => setShowAllUsageModal(false)}
+            >
+              <X size={19} />
+            </button>
+            <div className="bazar-usage-details-head">
+              <span className="bazar-usage-details-icon" aria-hidden="true">
+                <ShoppingBasket size={28} />
+              </span>
+              <div>
+                <small>{month}</small>
+                <h3 id="bazar-all-usage-title">Item Usage Breakdown</h3>
+                <p>
+                  {bazarItemUsageReport.items.length} items •{" "}
+                  {money(bazarItemUsageReport.totalSpent)} total
+                </p>
+              </div>
+            </div>
+            <div className="bazar-usage-bars is-two-col is-minimal-grid bazar-all-usage-grid">
+              {bazarItemUsageReport.items.map((item) => {
+                const modalChartColors =
+                  colorMode === "dark"
+                    ? ["#A855F7", "#2DD4BF", "#7DD3FC", "#C084FC", "#38BDF8", "#F472B6", "#94A3B8"]
+                    : ["#0d6f49", "#10b981", "#0ea5e9", "#f59e0b", "#8b5cf6", "#ef4444", "#94a3b8"];
+                const hasCategoryDetails =
+                  Array.isArray(item.subItems) && item.subItems.length > 0;
+                return (
+                  <div
+                    className="bazar-usage-row-wrap"
+                    style={{ "--spending-color": modalChartColors[item.colorIndex] || modalChartColors[0] }}
+                    key={item.key}
+                  >
+                    <div className="bazar-usage-row">
+                      <div className="bazar-usage-item-info">
+                        <span className="bazar-usage-item-emoji" aria-hidden="true">
+                          {renderBazarReportIcon(item.name, 70)}
+                        </span>
+                      </div>
+                      <div className="bazar-usage-amount">
+                        <strong>{money(item.totalSpent)}</strong>
+                        {hasCategoryDetails ? (
+                          <button
+                            type="button"
+                            className="bazar-usage-details-chip"
+                            aria-haspopup="dialog"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setBazarUsageDetailsItem(item);
+                            }}
+                          >
+                            Details
+                          </button>
+                        ) : null}
+                      </div>
+                      <div className="bazar-usage-item-copy">
+                        <strong className="bazar-usage-item-name">{item.name}</strong>
+                        <small className="bazar-usage-quantity">
+                          {item.count}× bought
+                          {item.qtySummary ? ` • ${item.qtySummary}` : ""}
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              className="secondary full bazar-usage-details-close"
+              onClick={() => setShowAllUsageModal(false)}
+            >
+              Close
+            </button>
+          </section>
+        </div>
+      )}
       {page === "bazar-report" && bazarUsageDetailsItem && (
         <div
           className="modal-backdrop bazar-usage-details-backdrop"
@@ -9307,7 +9400,13 @@ function App() {
                 )}
               </button>
               {noticePanelOpen && (
-                <div className="notice-popover">
+                <>
+                  <div
+                    className="notice-popover-backdrop"
+                    aria-hidden="true"
+                    onClick={() => setNoticePanelOpen(false)}
+                  />
+                  <div className="notice-popover">
                   <div className="notice-popover-head">
                     <div className="notice-popover-heading">
                       <span className="notice-popover-heading-icon" aria-hidden="true">
@@ -9403,6 +9502,7 @@ function App() {
                     )}
                   </div>
                 </div>
+                </>
               )}
             </div>
             <div className="month-picker" ref={monthPickerRef}>
@@ -10083,99 +10183,214 @@ function App() {
               </div>
             )}
             <div className="stats account-stats">
-              <Stat
-                title="Total Rent"
-                value={money(ownTotalRent)}
-                icon={Home}
-                tone="blue"
-                hint="Rent + utilities"
-                progress={progressPercent(memberRentPaid(user.id), ownTotalRent)}
-                className="summary-stat summary-indigo"
-                showAction
-              />
-              <Stat
-                title="Rent Paid"
-                value={money(memberRentPaid(user.id))}
-                icon={Wallet}
-                watermarkIcon={Wallet}
-                tone="green"
-                hint="Recorded payment"
-                progress={progressPercent(memberRentPaid(user.id), ownTotalRent)}
-                className="summary-stat summary-cyan"
-                showAction
-                actionKind="check"
-              />
-              <Stat
-                title="Meal Cost"
-                value={money(memberMealShare(user))}
-                icon={Utensils}
-                watermarkIcon={Utensils}
-                tone="orange"
-                hint={`${bazarMemberCount} members`}
-                progress={progressPercent(memberMealPaid(user.id), memberMealShare(user))}
-                className="summary-stat summary-rose"
-                showAction
-              />
-              <Stat
-                title="Meal Paid"
-                value={money(memberMealPaid(user.id))}
-                icon={Utensils}
-                watermarkIcon={CheckCircle2}
-                tone="green"
-                hint="Payments + credits"
-                progress={progressPercent(memberMealPaid(user.id), memberMealShare(user))}
-                className="summary-stat summary-green"
-                showAction
-                actionKind="check"
-              />
-              <Stat
-                title="Previous Due"
-                value={previousDueLoading ? "Loading…" : money(memberPreviousDueBalance(user.id))}
-                icon={FileText}
-                watermarkIcon={Clock3}
-                tone="orange"
-                hint="Carried forward"
-                progress={progressPercent(
-                  Math.abs(memberPreviousDueBalance(user.id)),
-                  ownTotalRent + memberMealShare(user) + Math.abs(memberPreviousDueBalance(user.id)),
-                )}
-                className="summary-stat summary-violet"
-                showAction
-              />
-              <Stat
-                title="Total Due"
-                value={
-                  previousDueLoading
-                    ? "Loading…"
-                    : money(normalizeDueAmount(ownDue + memberPreviousDueBalance(user.id)))
-                }
-                icon={Wallet}
-                watermarkIcon={TriangleAlert}
-                tone="orange"
-                hint={
-                  previousDueLoading
-                    ? "Calculating…"
-                    : `Prev ${money(memberPreviousDueBalance(user.id))} + This ${money(ownDue)}`
-                }
-                progress={progressPercent(
-                  Math.max(0, normalizeDueAmount(ownDue + memberPreviousDueBalance(user.id))),
-                  ownTotalRent + memberMealShare(user) + Math.max(0, memberPreviousDueBalance(user.id)),
-                )}
-                className="summary-stat summary-amber"
-                showAction
-                actionKind="alert"
-              />
-              <Stat
-                title="Cash in Hand"
-                value={money(cashInHand)}
-                icon={Wallet}
-                watermarkIcon={Wallet}
-                tone="purple"
-                hint="Available cash"
-                progress={progressPercent(cashInHand, cashContributionsTotal)}
-                className="summary-stat summary-teal"
-                showAction
-              />
+              {(() => {
+                const ownRentDueAmount = Math.max(
+                  0,
+                  roundMoney(ownTotalRent - memberRentPaid(user.id)),
+                );
+                const isOwnRentPaid = ownRentDueAmount <= 0;
+                return (
+                  <article
+                    className={`stat panel summary-stat summary-indigo account-rent-combined-stat ${isOwnRentPaid ? "is-paid" : "is-due"}`}
+                    aria-label="Total Rent"
+                  >
+                    <div className="account-rent-combined-left">
+                      <span className="account-rent-icon-box" aria-hidden="true">
+                        <Home size={22} />
+                      </span>
+                      <span className="account-rent-divider" aria-hidden="true" />
+                      <div className="account-rent-main-copy">
+                        <span className="account-rent-label">Total Rent</span>
+                        <strong className="account-rent-total">{money(ownTotalRent)}</strong>
+                      </div>
+                    </div>
+                    <div className="account-rent-combined-right">
+                      {isOwnRentPaid ? (
+                        <span className="account-rent-status-pill is-paid">
+                          <span className="account-rent-status-circle" aria-hidden="true">
+                            <Check size={13} strokeWidth={3} />
+                          </span>
+                          <span>Paid</span>
+                        </span>
+                      ) : (
+                        <div className="account-rent-due-wrap">
+                          <span className="account-rent-status-pill is-due">
+                            <span className="account-rent-status-circle" aria-hidden="true">
+                              !
+                            </span>
+                            <span>Due</span>
+                          </span>
+                          <div className="account-rent-sub-info">
+                            <small className="account-rent-due-label">Due Amount</small>
+                            <strong className="account-rent-due-value">
+                              {money(ownRentDueAmount)}
+                            </strong>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })()}
+              {(() => {
+                const ownMealCost = memberMealShare(user);
+                const ownMealPaid = memberMealPaid(user.id);
+                const ownMealDiff = roundMoney(ownMealCost - ownMealPaid);
+                const ownMealDueAmount = Math.max(0, ownMealDiff);
+                const ownMealReceiveAmount = Math.max(0, -ownMealDiff);
+                const isOwnMealPaid = ownMealDueAmount <= 0;
+                return (
+                  <article
+                    className={`stat panel summary-stat summary-rose account-rent-combined-stat account-meal-combined-stat ${isOwnMealPaid ? "is-paid" : "is-due"}`}
+                    aria-label="Meal Cost"
+                  >
+                    <div className="account-rent-combined-left">
+                      <span className="account-rent-icon-box" aria-hidden="true">
+                        <Utensils size={22} />
+                      </span>
+                      <span className="account-rent-divider" aria-hidden="true" />
+                      <div className="account-rent-main-copy">
+                        <span className="account-rent-label">Meal Cost</span>
+                        <strong className="account-rent-total">{money(ownMealCost)}</strong>
+                      </div>
+                    </div>
+                    <div className="account-rent-combined-right">
+                      {isOwnMealPaid ? (
+                        ownMealReceiveAmount > 0 ? (
+                          <div className="account-rent-due-wrap account-rent-receive-wrap">
+                            <span className="account-rent-status-pill is-paid">
+                              <span className="account-rent-status-circle" aria-hidden="true">
+                                <Check size={13} strokeWidth={3} />
+                              </span>
+                              <span>Paid</span>
+                            </span>
+                            <div className="account-rent-sub-info">
+                              <small className="account-rent-due-label">Will Receive</small>
+                              <strong className="account-rent-receive-value">
+                                {money(ownMealReceiveAmount)}
+                              </strong>
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="account-rent-status-pill is-paid">
+                            <span className="account-rent-status-circle" aria-hidden="true">
+                              <Check size={13} strokeWidth={3} />
+                            </span>
+                            <span>Paid</span>
+                          </span>
+                        )
+                      ) : (
+                        <div className="account-rent-due-wrap">
+                          <span className="account-rent-status-pill is-due">
+                            <span className="account-rent-status-circle" aria-hidden="true">
+                              !
+                            </span>
+                            <span>Due</span>
+                          </span>
+                          <div className="account-rent-sub-info">
+                            <small className="account-rent-due-label">Due Amount</small>
+                            <strong className="account-rent-due-value">
+                              {money(ownMealDueAmount)}
+                            </strong>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })()}
+              {(() => {
+                const prevDueBalance = memberPreviousDueBalance(user.id);
+                const totalDueBalance = normalizeDueAmount(ownDue + prevDueBalance);
+                const isDueSettled = totalDueBalance <= 0;
+                return (
+                  <article
+                    className={`stat panel summary-stat summary-amber account-rent-combined-stat account-due-combined-stat ${isDueSettled ? "is-paid" : "is-due"}`}
+                    aria-label="Total Due"
+                  >
+                    <div className="account-rent-combined-left">
+                      <span className="account-rent-icon-box" aria-hidden="true">
+                        <Wallet size={22} />
+                      </span>
+                      <span className="account-rent-divider" aria-hidden="true" />
+                      <div className="account-rent-main-copy">
+                        <span className="account-rent-label">Total Due</span>
+                        <strong className="account-rent-total">
+                          {previousDueLoading ? "Loading…" : money(totalDueBalance)}
+                        </strong>
+                      </div>
+                    </div>
+                    <div className="account-rent-combined-right">
+                      <div className="account-rent-due-wrap account-due-right-wrap">
+                        {previousDueLoading ? (
+                          <span className="account-rent-due-label">Calculating…</span>
+                        ) : (
+                          <>
+                            {isDueSettled ? (
+                              <span className="account-rent-status-pill is-paid">
+                                <span className="account-rent-status-circle" aria-hidden="true">
+                                  <Check size={13} strokeWidth={3} />
+                                </span>
+                                <span>{totalDueBalance < 0 ? "Will Receive" : "Paid"}</span>
+                              </span>
+                            ) : (
+                              <span className="account-rent-status-pill is-due">
+                                <span className="account-rent-status-circle" aria-hidden="true">
+                                  !
+                                </span>
+                                <span>Due</span>
+                              </span>
+                            )}
+                            <div className="account-due-sub-lines">
+                              <span>
+                                Prev Due: <b>{money(prevDueBalance)}</b>
+                              </span>
+                              <span>
+                                Current: <b>{money(ownDue)}</b>
+                              </span>
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })()}
+              {(() => {
+                const hasCashInHand = roundMoney(cashInHand) > 0;
+                return (
+                  <article
+                    className={`stat panel summary-stat summary-teal account-rent-combined-stat account-cash-stat ${hasCashInHand ? "is-paid" : "is-due"}`}
+                    aria-label="Cash in Hand"
+                  >
+                    <div className="account-rent-combined-left">
+                      <span className="account-rent-icon-box" aria-hidden="true">
+                        <Wallet size={22} />
+                      </span>
+                      <span className="account-rent-divider" aria-hidden="true" />
+                      <div className="account-rent-main-copy">
+                        <span className="account-rent-label">Cash in Hand</span>
+                        <strong className="account-rent-total">{money(cashInHand)}</strong>
+                      </div>
+                    </div>
+                    <div className="account-rent-combined-right">
+                      <div className="account-rent-due-wrap account-due-right-wrap">
+                        <span
+                          className={`account-rent-status-pill ${hasCashInHand ? "is-paid" : "is-due"}`}
+                        >
+                          <span className="account-rent-status-circle" aria-hidden="true">
+                            {hasCashInHand ? <Check size={13} strokeWidth={3} /> : "!"}
+                          </span>
+                          <span>{hasCashInHand ? "Available" : "Empty"}</span>
+                        </span>
+                        <div className="account-rent-sub-info">
+                          <small className="account-rent-due-label">Available cash</small>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })()}
             </div>
             <div className="account-details-grid">
             <section className="panel account-breakdown-panel">
@@ -14838,10 +15053,8 @@ function App() {
                         <button
                           type="button"
                           className="bazar-top-items-viewall"
-                          onClick={() => {
-                            setShowAllBazarReportItems(true);
-                            document.getElementById("bazar-usage-breakdown")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                          }}
+                          aria-haspopup="dialog"
+                          onClick={() => setShowAllUsageModal(true)}
                         >
                           <span>View All</span>
                           <ArrowRight size={14} />
@@ -15009,10 +15222,8 @@ function App() {
                       <button
                         type="button"
                         className="bazar-top-items-viewall"
-                        onClick={() => {
-                          setShowAllBazarReportItems(true);
-                          document.getElementById("bazar-usage-breakdown")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }}
+                        aria-haspopup="dialog"
+                        onClick={() => setShowAllUsageModal(true)}
                       >
                         <span>View All</span>
                         <ArrowRight size={14} />
@@ -15038,7 +15249,7 @@ function App() {
 
                   <section
                     id="bazar-usage-breakdown"
-                    className={`panel bazar-usage-dashboard is-minimal${showAllBazarReportItems ? " is-expanded" : ""}`}
+                    className="panel bazar-usage-dashboard is-minimal"
                     aria-label="Detailed item usage breakdown"
                   >
                     <div className="bazar-usage-min-head">
@@ -15050,20 +15261,17 @@ function App() {
                         <button
                           type="button"
                           className="bazar-usage-min-toggle bazar-top-items-viewall"
-                          aria-expanded={showAllBazarReportItems}
-                          onClick={() => setShowAllBazarReportItems((prev) => !prev)}
+                          aria-haspopup="dialog"
+                          onClick={() => setShowAllUsageModal(true)}
                         >
-                          <span>{showAllBazarReportItems ? "Show Top 5" : "View All"}</span>
+                          <span>View All</span>
                           <ArrowRight size={14} />
                         </button>
                       )}
                     </div>
 
                     <div className="bazar-usage-bars is-two-col is-minimal-grid">
-                      {(showAllBazarReportItems
-                        ? bazarItemUsageReport.items
-                        : bazarItemUsageReport.items.slice(0, 5)
-                      ).map((item) => {
+                      {bazarItemUsageReport.items.slice(0, 5).map((item) => {
                         const hasCategoryDetails =
                           Array.isArray(item.subItems) && item.subItems.length > 0;
                         return (

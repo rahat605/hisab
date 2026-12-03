@@ -12288,11 +12288,103 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .o
 }
 
 /* --------------------------------------------------------------------------
- * 28. My Account: 7 summary cards (Cash in Hand added)
+ * 28. My Account: 4 combined status cards in one compact row on desktop
  * -------------------------------------------------------------------------- */
 @media (min-width: 1101px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page > :is(.account-hero, .bulletin-notice-bar, .account-stats, .account-details-grid) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
   :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats {
-    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-details-grid {
+    gap: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-cash-stat {
+    grid-column: auto !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    min-height: 0 !important;
+    gap: 8px !important;
+    border-radius: 15px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-left {
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-divider {
+    height: 32px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-label {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-total {
+    font-size: clamp(17px, 1.55vw, 22px) !important;
+    white-space: nowrap !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill {
+    padding: 3px 8px 3px 5px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    min-height: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill > span:last-child {
+    font-size: 11px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-circle {
+    width: 14px !important;
+    height: 14px !important;
+    font-size: 9px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-label {
+    font-size: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-value,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-receive-value {
+    font-size: 15px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines > span,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines b {
+    font-size: 10px !important;
   }
 }
 :root body #app-shell#app-shell#app-shell.app.premium-theme .summary-stat.summary-teal { --card-accent: #0f8b83; }
@@ -13784,12 +13876,27 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .f
     box-shadow: none !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme :is(.main.overview-page .overview-stats, .main.my-account-page .account-stats) {
-    margin-top: 2px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.overview-page {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd),
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.overview-page > :is(header.app-page-header, .overview-mobile-actions, .overview-stats, .content-grid) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.overview-page .overview-stats {
+    gap: 8px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme :is(.main.overview-page .overview-stats, .main.my-account-page .account-stats) {
+    margin-top: 0 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)),
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) {
     grid-column: 1 / -1 !important;
     grid-template-columns: 34px minmax(0, 1fr) auto 30px !important;
     grid-template-rows: auto !important;
@@ -13800,8 +13907,8 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .f
     row-gap: 0 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > .stat-icon,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > .stat-icon {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > .stat-icon,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > .stat-icon {
     grid-column: 1 !important;
     grid-row: 1 !important;
     align-self: center !important;
@@ -13814,15 +13921,15 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .f
     max-height: 34px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > .stat-heading,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > .stat-heading {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > .stat-heading,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > .stat-heading {
     grid-column: 2 !important;
     grid-row: 1 !important;
     align-self: center !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > strong,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > strong {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > strong,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > strong {
     grid-column: 3 !important;
     grid-row: 1 !important;
     align-self: center !important;
@@ -13831,8 +13938,8 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .f
     font-size: clamp(20px, 5.8vw, 24px) !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > .stat-progress,
-  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:last-child:nth-child(odd) > .stat-progress {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > .stat-progress,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .summary-stat:not(.account-rent-combined-stat):is(.account-cash-stat, :last-child:nth-child(odd)) > .stat-progress {
     grid-column: 4 !important;
     grid-row: 1 !important;
     align-self: center !important;
@@ -14504,4 +14611,1206 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .p
     font-variant-numeric: tabular-nums !important;
     line-height: 1.15 !important;
   }
+}
+
+/* --------------------------------------------------------------------------
+ * 46. My Account: Combined Status Cards (Desktop, Light/Dark & 2x2 Phone View)
+ * -------------------------------------------------------------------------- */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 14px 18px !important;
+  border-radius: 18px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(118deg, rgba(109, 82, 232, 0.12) 0%, rgba(255, 255, 255, 0.94) 52%, rgba(20, 184, 166, 0.13) 100%) !important;
+  border: 1.25px solid rgba(99, 102, 241, 0.34) !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+  background: linear-gradient(118deg, rgba(84, 52, 178, 0.36) 0%, rgba(15, 28, 48, 0.92) 52%, rgba(13, 128, 118, 0.28) 100%) !important;
+  border: 1.25px solid rgba(114, 152, 246, 0.45) !important;
+  box-shadow: 0 12px 28px rgba(4, 9, 22, 0.48), 0 0 22px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat::before {
+  display: none !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat::after {
+  content: "" !important;
+  position: absolute !important;
+  right: -28px !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 175px !important;
+  height: 175px !important;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.05) 70%, transparent 100%) !important;
+  pointer-events: none !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat.summary-indigo::after {
+  background: radial-gradient(circle at center, rgba(20, 184, 166, 0.14) 0%, rgba(20, 184, 166, 0.06) 72%, transparent 100%) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-meal-combined-stat::after {
+  background: radial-gradient(circle at center, rgba(244, 63, 94, 0.13) 0%, rgba(244, 63, 94, 0.05) 72%, transparent 100%) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-due-combined-stat::after {
+  background: radial-gradient(circle at center, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.06) 72%, transparent 100%) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-cash-stat::after {
+  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0.06) 72%, transparent 100%) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-icon-box {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  border: 1px solid rgba(99, 102, 241, 0.24) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-divider {
+  width: 1.5px !important;
+  height: 46px !important;
+  flex-shrink: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(100, 116, 139, 0.36) 50%, transparent 100%) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-divider {
+  background: linear-gradient(180deg, transparent 0%, rgba(148, 163, 184, 0.36) 50%, transparent 100%) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat.summary-indigo {
+  background: linear-gradient(118deg, rgba(20, 184, 166, 0.13) 0%, rgba(255, 255, 255, 0.95) 52%, rgba(16, 185, 129, 0.11) 100%) !important;
+  border-color: rgba(20, 184, 166, 0.34) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat.summary-indigo {
+  background: linear-gradient(118deg, rgba(13, 148, 136, 0.30) 0%, rgba(12, 27, 34, 0.92) 54%, rgba(20, 184, 166, 0.22) 100%) !important;
+  border-color: rgba(45, 212, 191, 0.44) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-stat.summary-indigo .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.2), rgba(13, 148, 136, 0.09)) !important;
+  color: #0d9488 !important;
+  border-color: rgba(20, 184, 166, 0.34) !important;
+  box-shadow: 0 6px 14px rgba(13, 148, 136, 0.14) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-stat.summary-indigo .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(45, 212, 191, 0.3), rgba(13, 148, 136, 0.14)) !important;
+  color: #5eead4 !important;
+  border-color: rgba(94, 234, 212, 0.38) !important;
+  box-shadow: 0 0 16px rgba(45, 212, 191, 0.22) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-stat.summary-indigo .account-rent-label { color: #0f766e !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-stat.summary-indigo .account-rent-label { color: #5eead4 !important; }
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-stat.summary-indigo .account-rent-total { color: #115e59 !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-stat.summary-indigo .account-rent-total {
+  color: #2dd4bf !important;
+  text-shadow: 0 0 18px rgba(45, 212, 191, 0.35) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-meal-combined-stat {
+  background: linear-gradient(118deg, rgba(244, 63, 94, 0.12) 0%, rgba(255, 255, 255, 0.95) 52%, rgba(251, 113, 133, 0.10) 100%) !important;
+  border-color: rgba(244, 63, 94, 0.32) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-meal-combined-stat {
+  background: linear-gradient(118deg, rgba(225, 29, 72, 0.28) 0%, rgba(24, 16, 30, 0.92) 54%, rgba(244, 63, 94, 0.20) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.42) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-meal-combined-stat .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(244, 63, 94, 0.18), rgba(225, 29, 72, 0.08)) !important;
+  color: #e11d48 !important;
+  border-color: rgba(244, 63, 94, 0.32) !important;
+  box-shadow: 0 6px 14px rgba(225, 29, 72, 0.12) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-meal-combined-stat .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(251, 113, 133, 0.3), rgba(225, 29, 72, 0.14)) !important;
+  color: #fda4af !important;
+  border-color: rgba(253, 164, 175, 0.38) !important;
+  box-shadow: 0 0 16px rgba(251, 113, 133, 0.22) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-meal-combined-stat .account-rent-label { color: #be123c !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-meal-combined-stat .account-rent-label { color: #fda4af !important; }
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-meal-combined-stat .account-rent-total { color: #881337 !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-meal-combined-stat .account-rent-total {
+  color: #fb7185 !important;
+  text-shadow: 0 0 18px rgba(251, 113, 133, 0.35) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-due-combined-stat {
+  background: linear-gradient(118deg, rgba(245, 158, 11, 0.13) 0%, rgba(255, 255, 255, 0.95) 52%, rgba(251, 191, 36, 0.10) 100%) !important;
+  border-color: rgba(245, 158, 11, 0.34) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-due-combined-stat {
+  background: linear-gradient(118deg, rgba(217, 119, 6, 0.28) 0%, rgba(24, 21, 16, 0.92) 54%, rgba(245, 158, 11, 0.20) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.42) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-combined-stat .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.09)) !important;
+  color: #d97706 !important;
+  border-color: rgba(245, 158, 11, 0.34) !important;
+  box-shadow: 0 6px 14px rgba(217, 119, 6, 0.14) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-due-combined-stat .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.3), rgba(217, 119, 6, 0.14)) !important;
+  color: #fcd34d !important;
+  border-color: rgba(252, 211, 77, 0.38) !important;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.22) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-combined-stat .account-rent-label { color: #b45309 !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-due-combined-stat .account-rent-label { color: #fcd34d !important; }
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-combined-stat .account-rent-total { color: #92400e !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-due-combined-stat .account-rent-total {
+  color: #fbbf24 !important;
+  text-shadow: 0 0 18px rgba(251, 191, 36, 0.35) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-cash-stat {
+  background: linear-gradient(118deg, rgba(99, 102, 241, 0.13) 0%, rgba(255, 255, 255, 0.95) 52%, rgba(129, 140, 248, 0.11) 100%) !important;
+  border-color: rgba(99, 102, 241, 0.34) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-cash-stat {
+  background: linear-gradient(118deg, rgba(79, 70, 229, 0.32) 0%, rgba(15, 23, 42, 0.92) 54%, rgba(99, 102, 241, 0.22) 100%) !important;
+  border-color: rgba(129, 140, 248, 0.44) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-cash-stat .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.2), rgba(79, 70, 229, 0.09)) !important;
+  color: #4f46e5 !important;
+  border-color: rgba(99, 102, 241, 0.34) !important;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.14) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-cash-stat .account-rent-icon-box {
+  background: linear-gradient(145deg, rgba(129, 140, 248, 0.3), rgba(79, 70, 229, 0.14)) !important;
+  color: #a5b4fc !important;
+  border-color: rgba(165, 180, 252, 0.38) !important;
+  box-shadow: 0 0 16px rgba(129, 140, 248, 0.22) !important;
+}
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-cash-stat .account-rent-label { color: #4338ca !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-cash-stat .account-rent-label { color: #a5b4fc !important; }
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-cash-stat .account-rent-total { color: #312e81 !important; }
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-cash-stat .account-rent-total {
+  color: #a5b4fc !important;
+  text-shadow: 0 0 18px rgba(129, 140, 248, 0.35) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-main-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-label {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em !important;
+  line-height: 1.2 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-total {
+  font-size: clamp(23px, 2.25vw, 29px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.08 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-combined-right {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-due-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 1px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-sub-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 1px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 14px 6px 8px !important;
+  border-radius: 999px !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid,
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid > span:last-child {
+  color: #047857 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border: 1.5px solid rgba(16, 185, 129, 0.55) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid,
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid > span:last-child {
+  color: #34d399 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1.5px solid rgba(45, 212, 191, 0.65) !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.2) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-due,
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-due > span:last-child {
+  color: #b45309 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-due {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border: 1.5px solid rgba(245, 158, 11, 0.6) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-due,
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-due > span:last-child {
+  color: #fbbf24 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-due {
+  background: rgba(245, 158, 11, 0.2) !important;
+  border: 1.5px solid rgba(251, 146, 60, 0.72) !important;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.22) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-circle {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  flex-shrink: 0 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid .account-rent-status-circle {
+  background: #10b981 !important;
+  color: #06281e !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-paid .account-rent-status-circle {
+  background: #2dd4bf !important;
+  color: #052e26 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-status-pill.is-due .account-rent-status-circle {
+  background: #f59e0b !important;
+  color: #1f1302 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-due-label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  line-height: 1.1 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-due-label {
+  color: #cbd5e1 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-due-value {
+  font-size: 19px !important;
+  font-weight: 850 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #d97706 !important;
+  line-height: 1.1 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-due-value {
+  color: #fb923c !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-receive-value {
+  font-size: 19px !important;
+  font-weight: 850 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #059669 !important;
+  line-height: 1.1 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-receive-value {
+  color: #34d399 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-right-wrap {
+  align-items: flex-end !important;
+  gap: 2px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 1px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines > span,
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines b {
+  font-size: 11px !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines {
+  color: #cbd5e1 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines b {
+  font-weight: 800 !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines b {
+  color: #f1f5ff !important;
+}
+
+@media (max-width: 1100px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
+    width: 100% !important;
+    gap: 7px !important;
+    margin-bottom: 6px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+    grid-column: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto 1fr !important;
+    align-items: center !important;
+    align-content: stretch !important;
+    justify-items: start !important;
+    column-gap: 6px !important;
+    row-gap: 2px !important;
+    padding: 8px 10px !important;
+    min-height: 70px !important;
+    border-radius: 14px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-left,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-main-copy,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-right,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-wrap {
+    display: contents !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-divider {
+    display: none !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box {
+    display: inline-flex !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    justify-self: start !important;
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 7px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-label {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    align-self: center !important;
+    justify-self: start !important;
+    text-align: left !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+    font-size: 13.5px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-total {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    align-self: end !important;
+    justify-self: start !important;
+    text-align: left !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    border-left: none !important;
+    white-space: nowrap !important;
+    font-size: clamp(18px, 5vw, 22px) !important;
+    font-weight: 850 !important;
+    line-height: 1.05 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-sub-info {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    justify-self: end !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: baseline !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    white-space: nowrap !important;
+    opacity: 0.94 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    justify-self: end !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 0 !important;
+    white-space: nowrap !important;
+    font-size: 10.5px !important;
+    line-height: 1.15 !important;
+    opacity: 0.94 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    align-self: end !important;
+    justify-self: end !important;
+    min-height: 0 !important;
+    height: auto !important;
+    line-height: 1 !important;
+    padding: 1.5px 5px 1.5px 2.5px !important;
+    gap: 2.5px !important;
+    font-size: 8px !important;
+    border-width: 1px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill > span:last-child {
+    font-size: 8px !important;
+    line-height: 1 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-circle {
+    width: 9px !important;
+    min-width: 9px !important;
+    max-width: 9px !important;
+    height: 9px !important;
+    min-height: 9px !important;
+    max-height: 9px !important;
+    font-size: 6.5px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-circle svg {
+    width: 6.5px !important;
+    height: 6.5px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines > span,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines b {
+    font-size: 10.5px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .account-due-sub-lines b {
+    font-weight: 700 !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-due-label {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-due-value,
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .account-rent-receive-value {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 47. Monthly Bazar Report: All Item Usage Breakdown Popup Modal
+ * -------------------------------------------------------------------------- */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page #bazar-usage-breakdown > .bazar-usage-min-head,
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-report-page #bazar-usage-breakdown .bazar-usage-min-toggle {
+  position: relative !important;
+  z-index: 6 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10040 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  padding: 18px !important;
+  overflow-y: auto !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal {
+  width: min(980px, 94vw) !important;
+  max-width: 980px !important;
+  max-height: 86dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-all-usage-grid {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)) !important;
+  grid-auto-rows: 1fr !important;
+  align-content: start !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  padding: 2px 4px 6px 2px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-row-wrap {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 14px !important;
+  border: 1px solid #dbe7e0 !important;
+  background: linear-gradient(155deg, #ffffff 0%, #f5faf7 100%) !important;
+  padding: 12px 13px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-row-wrap {
+  border-color: color-mix(in srgb, var(--spending-color, #20e29a) 24%, #29463d) !important;
+  background: linear-gradient(150deg, rgba(17, 40, 33, 0.98), rgba(11, 29, 24, 0.98)) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-row {
+  flex: 1 1 auto !important;
+  display: grid !important;
+  grid-template-columns: 40px minmax(0, 1fr) !important;
+  grid-template-rows: 1fr auto !important;
+  align-items: center !important;
+  column-gap: 10px !important;
+  row-gap: 10px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-info {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-emoji {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: color-mix(in srgb, var(--spending-color, #10b981) 12%, #f1f5f9) !important;
+  overflow: hidden !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-emoji {
+  background: color-mix(in srgb, var(--spending-color, #20e29a) 14%, #14271f) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-emoji > svg,
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-emoji > img {
+  width: 26px !important;
+  height: 26px !important;
+  max-width: 26px !important;
+  max-height: 26px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-copy {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-name {
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-item-name {
+  color: #f1f5f9 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-quantity {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  line-height: 1.2 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-quantity {
+  color: #94a3b8 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-amount {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 34px !important;
+  gap: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-amount {
+  border-top-color: rgba(82, 146, 124, 0.22) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-amount > strong {
+  font-size: 16px !important;
+  font-weight: 850 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-amount > strong {
+  color: #f8fafc !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-usage-details-chip {
+  min-height: 26px !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 640px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal {
+    width: calc(100vw - 24px) !important;
+    max-height: 88dvh !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .bazar-all-usage-modal .bazar-all-usage-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 48. Pay Your Rent — Modern Premium (Light Mode, Dark Mode & Phone View)
+ * -------------------------------------------------------------------------- */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-page {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 20px 22px 22px !important;
+  border-radius: 22px !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 251, 249, 0.94) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-page {
+  background: linear-gradient(155deg, rgba(16, 24, 42, 0.94) 0%, rgba(10, 16, 30, 0.96) 100%) !important;
+  border: 1px solid rgba(119, 157, 145, 0.24) !important;
+  box-shadow: 0 18px 42px rgba(2, 6, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 13px !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 16px !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading {
+  border-bottom-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.18), rgba(20, 184, 166, 0.08)) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  color: #059669 !important;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.12) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading-icon {
+  background: linear-gradient(145deg, rgba(45, 212, 191, 0.24), rgba(16, 185, 129, 0.12)) !important;
+  border-color: rgba(45, 212, 191, 0.34) !important;
+  color: #5eead4 !important;
+  box-shadow: 0 0 16px rgba(45, 212, 191, 0.18) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading h3 {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  margin: 0 0 2px !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading h3 {
+  color: #f1f5ff !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading p {
+  font-size: 12.5px !important;
+  margin: 0 !important;
+  color: #64748b !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading p {
+  color: #94a3b8 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card {
+  display: grid !important;
+  grid-template-columns: 96px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 16px 18px !important;
+  border-radius: 18px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:hover {
+  transform: translateY(-2px) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card {
+  box-shadow: 0 12px 28px rgba(2, 6, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+1) {
+  background: linear-gradient(122deg, rgba(244, 63, 94, 0.10) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(251, 113, 133, 0.08) 100%) !important;
+  border: 1.25px solid rgba(244, 63, 94, 0.28) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+1) {
+  background: linear-gradient(122deg, rgba(225, 29, 72, 0.22) 0%, rgba(20, 18, 34, 0.92) 55%, rgba(244, 63, 94, 0.14) 100%) !important;
+  border-color: rgba(251, 113, 133, 0.36) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+2) {
+  background: linear-gradient(122deg, rgba(245, 158, 11, 0.11) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(251, 191, 36, 0.09) 100%) !important;
+  border: 1.25px solid rgba(245, 158, 11, 0.30) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+2) {
+  background: linear-gradient(122deg, rgba(217, 119, 6, 0.22) 0%, rgba(24, 21, 18, 0.92) 55%, rgba(245, 158, 11, 0.14) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.36) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+3) {
+  background: linear-gradient(122deg, rgba(99, 102, 241, 0.11) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(129, 140, 248, 0.09) 100%) !important;
+  border: 1.25px solid rgba(99, 102, 241, 0.28) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+3) {
+  background: linear-gradient(122deg, rgba(79, 70, 229, 0.24) 0%, rgba(15, 22, 42, 0.92) 55%, rgba(99, 102, 241, 0.16) 100%) !important;
+  border-color: rgba(129, 140, 248, 0.38) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+4) {
+  background: linear-gradient(122deg, rgba(16, 185, 129, 0.11) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(20, 184, 166, 0.09) 100%) !important;
+  border: 1.25px solid rgba(16, 185, 129, 0.30) !important;
+}
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card:nth-child(4n+4) {
+  background: linear-gradient(122deg, rgba(13, 148, 136, 0.24) 0%, rgba(12, 26, 32, 0.92) 55%, rgba(20, 184, 166, 0.16) 100%) !important;
+  border-color: rgba(45, 212, 191, 0.38) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-brand {
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  height: 60px !important;
+  border-radius: 14px !important;
+  padding: 7px 9px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-brand > * {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-brand :is(img, svg) {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > b {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: #4f46e5 !important;
+  line-height: 1.2 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > b {
+  color: #a5b4fc !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > strong {
+  font-size: clamp(17.5px, 1.8vw, 22px) !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.015em !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #0f172a !important;
+  line-height: 1.2 !important;
+  word-break: break-all !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > strong {
+  color: #f8fafc !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > small {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  line-height: 1.3 !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > small {
+  color: #94a3b8 !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .copy-payment {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 9px 15px !important;
+  border-radius: 12px !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1.25px solid rgba(99, 102, 241, 0.28) !important;
+  color: #3730a3 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .copy-payment:hover {
+  background: #eef2ff !important;
+  border-color: rgba(79, 70, 229, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .copy-payment {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(129, 140, 248, 0.36) !important;
+  color: #e0e7ff !important;
+  box-shadow: 0 4px 14px rgba(2, 6, 18, 0.35) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .copy-payment:hover {
+  background: rgba(79, 70, 229, 0.28) !important;
+  border-color: rgba(165, 180, 252, 0.55) !important;
+}
+
+@media (max-width: 960px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-page {
+    padding: 13px !important;
+    border-radius: 18px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading {
+    gap: 10px !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-heading-icon {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 11px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-grid {
+    gap: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-card {
+    grid-template-columns: 68px minmax(0, 1fr) auto !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    border-radius: 15px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .pay-rent-brand {
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    height: 48px !important;
+    border-radius: 11px !important;
+    padding: 5px 6px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > b {
+    font-size: 12.5px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > strong {
+    font-size: clamp(14.5px, 4.3vw, 17px) !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .payment-method-info > small {
+    font-size: 11px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.pay-rent-app-page .copy-payment {
+    padding: 7px 11px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    gap: 4px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 49. Red Cross (X) Close Icons — Light & Dark Mode
+ * -------------------------------------------------------------------------- */
+html:not([data-theme="dark"]) body #app-shell#app-shell#app-shell.app.premium-theme button:is(
+  .mobile-close,
+  .bazar-usage-details-close-icon,
+  .notice-popover-close,
+  .member-modal-close,
+  .bazar-needed-modal-close,
+  .add-bazar-close,
+  .contact-editor-close,
+  .notice-composer-close,
+  .bazar-needed-login-close,
+  .icon-btn[aria-label*="close" i],
+  .icon-btn[aria-label*="remove" i],
+  .bazar-action[aria-label*="close" i]
+) {
+  color: #dc2626 !important;
+  border-color: rgba(220, 38, 38, 0.28) !important;
+  background: linear-gradient(145deg, rgba(254, 226, 226, 0.92), rgba(254, 242, 242, 0.96)) !important;
+}
+
+html:not([data-theme="dark"]) body #app-shell#app-shell#app-shell.app.premium-theme button:is(
+  .mobile-close,
+  .bazar-usage-details-close-icon,
+  .notice-popover-close,
+  .member-modal-close,
+  .bazar-needed-modal-close,
+  .add-bazar-close,
+  .contact-editor-close,
+  .notice-composer-close,
+  .bazar-needed-login-close,
+  .icon-btn[aria-label*="close" i],
+  .icon-btn[aria-label*="remove" i],
+  .bazar-action[aria-label*="close" i]
+):hover {
+  color: #b91c1c !important;
+  border-color: rgba(220, 38, 38, 0.48) !important;
+  background: rgba(254, 202, 202, 0.96) !important;
+}
+
+html[data-theme="dark"][data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme button:is(
+  .mobile-close,
+  .bazar-usage-details-close-icon,
+  .notice-popover-close,
+  .member-modal-close,
+  .bazar-needed-modal-close,
+  .add-bazar-close,
+  .contact-editor-close,
+  .notice-composer-close,
+  .bazar-needed-login-close,
+  .icon-btn[aria-label*="close" i],
+  .icon-btn[aria-label*="remove" i],
+  .bazar-action[aria-label*="close" i]
+) {
+  color: #fb7185 !important;
+  border-color: rgba(251, 113, 133, 0.38) !important;
+  background: linear-gradient(145deg, rgba(127, 29, 29, 0.44), rgba(69, 10, 10, 0.58)) !important;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.18) !important;
+}
+
+html[data-theme="dark"][data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme button:is(
+  .mobile-close,
+  .bazar-usage-details-close-icon,
+  .notice-popover-close,
+  .member-modal-close,
+  .bazar-needed-modal-close,
+  .add-bazar-close,
+  .contact-editor-close,
+  .notice-composer-close,
+  .bazar-needed-login-close,
+  .icon-btn[aria-label*="close" i],
+  .icon-btn[aria-label*="remove" i],
+  .bazar-action[aria-label*="close" i]
+):hover {
+  color: #fda4af !important;
+  border-color: rgba(253, 164, 175, 0.58) !important;
+  background: rgba(159, 18, 57, 0.56) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme button:is(
+  .mobile-close,
+  .bazar-usage-details-close-icon,
+  .notice-popover-close,
+  .member-modal-close,
+  .bazar-needed-modal-close,
+  .add-bazar-close,
+  .contact-editor-close,
+  .notice-composer-close,
+  .bazar-needed-login-close,
+  .icon-btn[aria-label*="close" i],
+  .icon-btn[aria-label*="remove" i],
+  .bazar-action[aria-label*="close" i]
+) :is(svg, svg *) {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 50. Notification Popover Blurred Backdrop
+ * -------------------------------------------------------------------------- */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .notice-popover-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9990 !important;
+  background: rgba(15, 23, 42, 0.28) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .notice-popover-backdrop {
+  background: rgba(4, 6, 12, 0.56) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .notice-popover {
+  z-index: 9995 !important;
 }
