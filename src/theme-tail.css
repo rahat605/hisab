@@ -12291,61 +12291,75 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .o
  * 28. My Account: 4 combined status cards in one compact row on desktop
  * -------------------------------------------------------------------------- */
 @media (min-width: 1101px) {
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page {
     display: flex !important;
     flex-direction: column !important;
     gap: 8px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page > :is(.account-hero, .bulletin-notice-bar, .account-stats, .account-details-grid) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page > :is(.account-hero, .bulletin-notice-bar, .account-stats, .account-details-grid),
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page > :is(.account-hero, .bulletin-notice-bar, .account-stats, .account-details-grid) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-details-grid {
+    grid-auto-rows: auto !important;
+    align-items: stretch !important;
     gap: 10px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-cash-stat {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-details-grid,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-details-grid {
+    gap: 10px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-cash-stat,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-cash-stat {
     grid-column: auto !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+    display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
-    padding: 11px 14px !important;
-    min-height: 0 !important;
-    gap: 8px !important;
+    justify-content: space-between !important;
+    height: auto !important;
+    padding: 12px 15px !important;
+    gap: 10px !important;
     border-radius: 16px !important;
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat:hover {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat:hover,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat:hover {
     transform: translateY(-2px) !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-left {
-    gap: 9px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-left,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-left {
+    gap: 10px !important;
     min-width: 0 !important;
     align-self: center !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-right {
-    align-self: start !important;
-    align-items: flex-start !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-right,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-combined-right {
+    align-self: center !important;
+    align-items: center !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-wrap {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-wrap,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-wrap {
     gap: 4px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-sub-info {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-sub-info,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-sub-info {
     flex-direction: row !important;
     align-items: baseline !important;
     justify-content: flex-end !important;
@@ -12353,72 +12367,77 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .o
     white-space: nowrap !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-label {
-    font-size: 10.5px !important;
-    white-space: nowrap !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-value,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-receive-value {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box svg,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-divider,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-divider {
+    height: 38px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-label,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-label {
     font-size: 13.5px !important;
     white-space: nowrap !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box {
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 10px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-icon-box svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-divider {
-    height: 32px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-label {
-    font-size: 12px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-total,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-total {
+    font-size: clamp(21px, 1.9vw, 26px) !important;
     white-space: nowrap !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-total {
-    font-size: clamp(17px, 1.55vw, 22px) !important;
-    white-space: nowrap !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill {
-    padding: 3px 8px 3px 5px !important;
-    gap: 4px !important;
-    font-size: 11px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill {
+    padding: 4px 10px 4px 6px !important;
+    gap: 5px !important;
+    font-size: 12.5px !important;
     min-height: 0 !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill > span:last-child {
-    font-size: 11px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill > span:last-child,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-pill > span:last-child {
+    font-size: 12.5px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-circle {
-    width: 14px !important;
-    height: 14px !important;
-    font-size: 9px !important;
-  }
-
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-label {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-circle,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-status-circle {
+    width: 16px !important;
+    height: 16px !important;
     font-size: 10px !important;
   }
 
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-label,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-label {
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+
   :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-value,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-receive-value {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-receive-value,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-due-value,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-rent-receive-value {
     font-size: 15px !important;
+    white-space: nowrap !important;
   }
 
   :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines,
   :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines > span,
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines b {
-    font-size: 10px !important;
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines b,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines > span,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat .account-due-sub-lines b {
+    font-size: 11px !important;
   }
 }
 :root body #app-shell#app-shell#app-shell.app.premium-theme .summary-stat.summary-teal { --card-accent: #0f8b83; }
@@ -14650,7 +14669,8 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .p
 /* --------------------------------------------------------------------------
  * 46. My Account: Combined Status Cards (Desktop, Light/Dark & 2x2 Phone View)
  * -------------------------------------------------------------------------- */
-:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat,
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
