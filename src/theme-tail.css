@@ -12234,6 +12234,7 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .s
 }
 
 html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.bazar-page .bazar-history-panel .bazar-amount-value {
+  padding: 5px 11px !important;
   color: #6be8b3 !important;
   border-color: rgba(82, 168, 130, 0.38) !important;
   background: rgba(20, 26, 46, 0.85) !important;
@@ -15086,7 +15087,8 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .a
 }
 
 @media (max-width: 1100px) {
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
     grid-column: 1 / -1 !important;
   }
 }
@@ -15101,7 +15103,8 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .a
     margin-bottom: 6px !important;
   }
 
-  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat,
+  html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.my-account-page .account-stats > .account-rent-combined-stat {
     grid-column: auto !important;
     width: 100% !important;
     max-width: 100% !important;
