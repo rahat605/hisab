@@ -1470,6 +1470,9 @@ const getNotificationBody = (notification, currentUser) => {
     : {};
   const memberName = String(meta.member_name || "একজন সদস্য");
   const actorName = String(meta.actor_name || memberName);
+  const rawAmount = Number(meta.amount);
+  const hasAmount = Number.isFinite(rawAmount) && rawAmount > 0;
+  const formattedAmount = hasAmount ? money(rawAmount) : "";
   if (notification.activity_type === "bazar_added") {
     const payer = meta.paid_from_cash ? `${actorName} Cash in Hand থেকে` : memberName;
     const itemSummary = getBazarItemSummary(meta.items)
@@ -1478,18 +1481,23 @@ const getNotificationBody = (notification, currentUser) => {
       .filter(Boolean)
       .slice(0, 3)
       .join(", ");
-    return `${payer} বাজার করেছে${itemSummary ? ` (${itemSummary})` : ""}।`;
+    return `${payer} ${hasAmount ? `মোট ${formattedAmount}-এর ` : ""}বাজার করেছে${itemSummary ? ` (${itemSummary})` : ""}।`;
   }
   if (notification.activity_type === "payment_confirmed") {
-    const paymentLabel = meta.payment_type === "meal" ? "মিল" : "রেন্ট";
-    return String(meta.member_id || "") === String(currentUser?.id || "")
-      ? `তোমার ${paymentLabel} পেমেন্ট Confirm হয়েছে।`
-      : `${memberName}-এর ${paymentLabel} পেমেন্ট Confirm হয়েছে।`;
+    const isSelf = String(meta.member_id || "") === String(currentUser?.id || "");
+    if (meta.payment_type === "meal") {
+      return isSelf
+        ? `তোমার ${hasAmount ? `${formattedAmount} ` : ""}মিল পেমেন্ট Confirm হয়েছে।`
+        : `${memberName}-এর ${hasAmount ? `${formattedAmount} ` : ""}মিল পেমেন্ট Confirm হয়েছে।`;
+    }
+    return isSelf
+      ? "তুমি রেন্ট পরিশোধ করেছ।"
+      : `${memberName} রেন্ট পরিশোধ করেছে।`;
   }
   if (notification.activity_type === "cash_contribution_added") {
     return String(meta.member_id || "") === String(currentUser?.id || "")
-      ? `তোমার Cash in Hand contribution যোগ হয়েছে।`
-      : `${memberName} Cash in Hand-এ contribution করেছে।`;
+      ? `তোমার ${hasAmount ? `${formattedAmount} ` : ""}Cash in Hand contribution যোগ হয়েছে।`
+      : `${memberName} Cash in Hand-এ ${hasAmount ? `${formattedAmount} ` : ""}contribution করেছে।`;
   }
   return notification.body || "নতুন হিসাবের activity যোগ হয়েছে।";
 };
@@ -3775,12 +3783,17 @@ function App() {
   const cashBazarSourcesForEntry = (entry) =>
     entry?.id ? cashBazarAllocation.sourcesByEntryId.get(entry.id) || [] : [];
   const cashBazarUnassignedTotal = normalizeNearZeroAmount(cashBazarAllocation.unassigned);
-  const allocateCashFromContributors = (targetAmount, excludeEntryIds = null) => {
+  const allocateCashFromContributors = (
+    targetAmount,
+    excludeEntryIds = null,
+    excludeUserIds = null,
+  ) => {
     const state =
       excludeEntryIds && excludeEntryIds.size
         ? computeCashBazarState(excludeEntryIds)
         : cashBazarAllocation;
     const availableContributors = cashContributorOrder
+      .filter((uid) => !(excludeUserIds && excludeUserIds.has(uid)))
       .map((uid) => ({
         userId: uid,
         available: Math.max(0, roundMoney(state.remainingByUser.get(uid) || 0)),
@@ -6830,16 +6843,21 @@ function App() {
     }
   }
   function openSettlementModal(prefill = {}) {
-    const defaultFrom =
-      prefill.fromUserId ||
-      allActiveUsers.find((member) => member.id !== prefill.toUserId)?.id ||
-      "";
+    const nextSourceType = prefill.sourceType || "cash_contribution";
     const defaultTo =
       prefill.toUserId ||
-      allActiveUsers.find((member) => member.id !== defaultFrom)?.id ||
+      (nextSourceType === "cash_contribution"
+        ? allActiveUsers.find((member) => memberMealBalance(member, true) < -0.009)?.id
+        : "") ||
+      allActiveUsers.find((member) => member.id !== prefill.fromUserId)?.id ||
+      allActiveUsers[0]?.id ||
+      "";
+    const defaultFrom =
+      prefill.fromUserId ||
+      allActiveUsers.find((member) => member.id !== defaultTo)?.id ||
       "";
     setSettlementForm({
-      sourceType: prefill.sourceType || "cash_contribution",
+      sourceType: nextSourceType,
       fromUserId: defaultFrom,
       toUserId: defaultTo,
       amount: prefill.amount ? String(prefill.amount) : "",
@@ -6871,13 +6889,23 @@ function App() {
     e.preventDefault();
     if (!admin || settlementBusy) return;
     const amount = roundMoney(settlementForm.amount);
+    const isCashRefund = settlementForm.sourceType === "cash_contribution";
     const fromMember = allActiveUsers.find(
       (member) => member.id === settlementForm.fromUserId,
     );
     const toMember = allActiveUsers.find(
       (member) => member.id === settlementForm.toUserId,
     );
-    if (
+    if (isCashRefund) {
+      if (
+        !toMember ||
+        amount <= 0 ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(settlementForm.date)
+      ) {
+        alert("Choose a receiver and enter a valid date and amount.");
+        return;
+      }
+    } else if (
       !fromMember ||
       !toMember ||
       fromMember.id === toMember.id ||
@@ -6887,8 +6915,8 @@ function App() {
       alert("Choose two different members and enter a valid date and amount.");
       return;
     }
-    if (settlementForm.sourceType === "cash_contribution") {
-      const memberAvailable = availableContributionForSettlement(fromMember.id);
+    let cashRefundAllocations = null;
+    if (isCashRefund) {
       const cashAvailable = Math.max(
         0,
         roundMoney(cashInHand - pendingCashSettlementTotal),
@@ -6897,12 +6925,6 @@ function App() {
         0,
         roundMoney(-Math.min(0, memberMealBalance(toMember, true))),
       );
-      if (amount > memberAvailable + 0.009) {
-        alert(
-          `${fromMember.name} has ${money(memberAvailable)} of unallocated cash contributions available.`,
-        );
-        return;
-      }
       if (amount > cashAvailable + 0.009) {
         alert(`Only ${money(cashAvailable)} cash is currently available for a new refund.`);
         return;
@@ -6913,6 +6935,24 @@ function App() {
         );
         return;
       }
+      const autoCash = allocateCashFromContributors(
+        amount,
+        null,
+        new Set([toMember.id]),
+      );
+      if (
+        !autoCash.allocations.length ||
+        autoCash.shortfall > 0.009 ||
+        Math.abs(autoCash.allocatedTotal - amount) > 0.009
+      ) {
+        alert(
+          autoCash.allocatedTotal > 0.009
+            ? `Only ${money(autoCash.allocatedTotal)} from other members' cash contributions is available to refund ${toMember.name}.`
+            : `No other member has unallocated cash contributions available to refund ${toMember.name}.`,
+        );
+        return;
+      }
+      cashRefundAllocations = autoCash.allocations;
     } else if (settlementForm.sourceType === "previous_due") {
       const memberAvailable = availableContributionForSettlement(fromMember.id);
       const cashAvailable = Math.max(
@@ -6960,21 +7000,41 @@ function App() {
     setSettlementBusy(true);
     try {
       const mid = await monthIdFor();
-      const { error } = await supabase.from("member_settlements").insert({
-        month_id: mid,
-        from_user_id: fromMember.id,
-        to_user_id: toMember.id,
-        amount,
-        source_type: settlementForm.sourceType,
-        status: "pending",
-        settlement_date: settlementForm.date,
-        note: settlementForm.note.trim() || "Meal balance settlement",
-        created_by: user.id,
-      });
+      const noteText = settlementForm.note.trim() || "Meal balance settlement";
+      const insertPayload = isCashRefund
+        ? cashRefundAllocations.map((slice) => ({
+            month_id: mid,
+            from_user_id: slice.userId,
+            to_user_id: toMember.id,
+            amount: slice.amount,
+            source_type: "cash_contribution",
+            status: "pending",
+            settlement_date: settlementForm.date,
+            note: noteText,
+            created_by: user.id,
+          }))
+        : {
+            month_id: mid,
+            from_user_id: fromMember.id,
+            to_user_id: toMember.id,
+            amount,
+            source_type: settlementForm.sourceType,
+            status: "pending",
+            settlement_date: settlementForm.date,
+            note: noteText,
+            created_by: user.id,
+          };
+      const { error } = await supabase
+        .from("member_settlements")
+        .insert(insertPayload);
       if (error) throw error;
       setShowSettlementModal(false);
       await loadCloudData(user.id, month);
-      setBazarSuccessToast("Settlement created. The receiver can now confirm payments.");
+      setBazarSuccessToast(
+        isCashRefund && cashRefundAllocations.length > 1
+          ? `Refund split automatically across ${cashRefundAllocations.length} contributors. The receiver can now confirm payments.`
+          : "Settlement created. The receiver can now confirm payments.",
+      );
       window.setTimeout(() => setBazarSuccessToast(""), 2600);
     } catch (error) {
       alert(settlementWriteError(error));
@@ -11069,87 +11129,33 @@ function App() {
                           { value: "direct", label: "Direct member transfer" },
                           { value: "previous_due", label: "Pay last month's due" },
                         ]}
-                        onChange={(nextType) =>
+                        onChange={(nextType) => {
+                          const nextFrom =
+                            nextType !== "cash_contribution" &&
+                            settlementForm.fromUserId === settlementForm.toUserId
+                              ? allActiveUsers.find((m) => m.id !== settlementForm.toUserId)?.id ||
+                                settlementForm.fromUserId
+                              : settlementForm.fromUserId;
                           setSettlementForm({
                             ...settlementForm,
                             sourceType: nextType,
-                          })
-                        }
+                            fromUserId: nextFrom,
+                          });
+                        }}
                         minMenuWidth={240}
                         align="left"
                       />
                     </label>
-                    <div className="settlement-form-grid">
+                    {settlementForm.sourceType === "cash_contribution" ? (
                       <label>
-                        {settlementForm.sourceType === "cash_contribution"
-                          ? "Contribution from"
-                          : settlementForm.sourceType === "previous_due"
-                            ? "Contribution from"
-                            : "Paid by"}
+                        Refund to
                         <PremiumDropdown
-                          ariaLabel={
-                            settlementForm.sourceType === "cash_contribution"
-                              ? "Contribution from"
-                              : settlementForm.sourceType === "previous_due"
-                                ? "Contribution from"
-                                : "Paid by"
-                          }
-                          menuLabel={
-                            settlementForm.sourceType === "cash_contribution"
-                              ? "CONTRIBUTION FROM"
-                              : settlementForm.sourceType === "previous_due"
-                                ? "CONTRIBUTION FROM"
-                                : "PAID BY"
-                          }
-                          value={settlementForm.fromUserId}
-                          options={allActiveUsers.map((member) => ({
-                            value: member.id,
-                            label: `${member.name}${
-                              settlementForm.sourceType === "cash_contribution"
-                                ? ` · ${money(availableContributionForSettlement(member.id))} available`
-                                : settlementForm.sourceType === "previous_due"
-                                  ? ` · ${money(availableContributionForSettlement(member.id))} cash · ${money(payablePreviousDueForSettlement(member.id))} due`
-                                  : ` · balance ${money(memberMealBalance(member, true))}`
-                            }`,
-                          }))}
-                          onChange={(nextId) =>
-                            setSettlementForm({
-                              ...settlementForm,
-                              fromUserId: nextId,
-                            })
-                          }
-                          minMenuWidth={230}
-                          align="left"
-                        />
-                      </label>
-                      <label>
-                        {settlementForm.sourceType === "cash_contribution"
-                          ? "Refund to"
-                          : settlementForm.sourceType === "previous_due"
-                            ? "Previous due of"
-                            : "Paid to"}
-                        <PremiumDropdown
-                          ariaLabel={
-                            settlementForm.sourceType === "cash_contribution"
-                              ? "Refund to"
-                              : settlementForm.sourceType === "previous_due"
-                                ? "Previous due of"
-                                : "Paid to"
-                          }
-                          menuLabel={
-                            settlementForm.sourceType === "cash_contribution"
-                              ? "REFUND TO"
-                              : settlementForm.sourceType === "previous_due"
-                                ? "PREVIOUS DUE OF"
-                                : "PAID TO"
-                          }
+                          ariaLabel="Refund to"
+                          menuLabel="REFUND TO"
                           value={settlementForm.toUserId}
                           options={allActiveUsers.map((member) => ({
                             value: member.id,
-                            label:
-                              settlementForm.sourceType === "previous_due"
-                                ? `${member.name} · ${money(availablePreviousDueForSettlement(member.id))} receivable`
-                                : `${member.name} · balance ${money(memberMealBalance(member, true))}`,
+                            label: `${member.name} · balance ${money(memberMealBalance(member, true))}`,
                           }))}
                           onChange={(nextId) =>
                             setSettlementForm({
@@ -11161,7 +11167,77 @@ function App() {
                           align="left"
                         />
                       </label>
-                    </div>
+                    ) : (
+                      <div className="settlement-form-grid">
+                        <label>
+                          {settlementForm.sourceType === "previous_due"
+                            ? "Contribution from"
+                            : "Paid by"}
+                          <PremiumDropdown
+                            ariaLabel={
+                              settlementForm.sourceType === "previous_due"
+                                ? "Contribution from"
+                                : "Paid by"
+                            }
+                            menuLabel={
+                              settlementForm.sourceType === "previous_due"
+                                ? "CONTRIBUTION FROM"
+                                : "PAID BY"
+                            }
+                            value={settlementForm.fromUserId}
+                            options={allActiveUsers.map((member) => ({
+                              value: member.id,
+                              label: `${member.name}${
+                                settlementForm.sourceType === "previous_due"
+                                  ? ` · ${money(availableContributionForSettlement(member.id))} cash · ${money(payablePreviousDueForSettlement(member.id))} due`
+                                  : ` · balance ${money(memberMealBalance(member, true))}`
+                              }`,
+                            }))}
+                            onChange={(nextId) =>
+                              setSettlementForm({
+                                ...settlementForm,
+                                fromUserId: nextId,
+                              })
+                            }
+                            minMenuWidth={230}
+                            align="left"
+                          />
+                        </label>
+                        <label>
+                          {settlementForm.sourceType === "previous_due"
+                            ? "Previous due of"
+                            : "Paid to"}
+                          <PremiumDropdown
+                            ariaLabel={
+                              settlementForm.sourceType === "previous_due"
+                                ? "Previous due of"
+                                : "Paid to"
+                            }
+                            menuLabel={
+                              settlementForm.sourceType === "previous_due"
+                                ? "PREVIOUS DUE OF"
+                                : "PAID TO"
+                            }
+                            value={settlementForm.toUserId}
+                            options={allActiveUsers.map((member) => ({
+                              value: member.id,
+                              label:
+                                settlementForm.sourceType === "previous_due"
+                                  ? `${member.name} · ${money(availablePreviousDueForSettlement(member.id))} receivable`
+                                  : `${member.name} · balance ${money(memberMealBalance(member, true))}`,
+                            }))}
+                            onChange={(nextId) =>
+                              setSettlementForm({
+                                ...settlementForm,
+                                toUserId: nextId,
+                              })
+                            }
+                            minMenuWidth={230}
+                            align="left"
+                          />
+                        </label>
+                      </div>
+                    )}
                     <div className="settlement-form-grid">
                       <label>
                         Total due (৳)
@@ -11188,6 +11264,71 @@ function App() {
                         />
                       </label>
                     </div>
+                    {settlementForm.sourceType === "cash_contribution" && (() => {
+                      const targetAmount = roundMoney(Number(settlementForm.amount) || 0);
+                      const cashAvailable = Math.max(
+                        0,
+                        roundMoney(cashInHand - pendingCashSettlementTotal),
+                      );
+                      const preview = allocateCashFromContributors(
+                        targetAmount,
+                        null,
+                        settlementForm.toUserId ? new Set([settlementForm.toUserId]) : null,
+                      );
+                      const eligiblePoolTotal = roundMoney(
+                        preview.availableContributors.reduce((sum, row) => sum + row.available, 0),
+                      );
+                      const cashPoolShortfall =
+                        targetAmount > cashAvailable + 0.009
+                          ? roundMoney(targetAmount - cashAvailable)
+                          : 0;
+                      return (
+                        <div className="bazar-auto-cash-source" role="status" aria-live="polite">
+                          <div className="bazar-auto-cash-source-head">
+                            <span>Cash contribution source</span>
+                            <span className="bazar-auto-cash-badge">Auto-allocated</span>
+                          </div>
+                          {targetAmount > 0.009 && preview.allocations.length > 0 ? (
+                            <div className="bazar-auto-cash-chips">
+                              {preview.allocations.map((slice) => {
+                                const contributorName =
+                                  db.users.find((u) => u.id === slice.userId)?.name || "Member";
+                                return (
+                                  <span key={slice.userId} className="bazar-auto-cash-chip">
+                                    <span>{contributorName}</span>
+                                    <strong>{money(slice.amount)}</strong>
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          ) : preview.availableContributors.length > 0 ? (
+                            <p className="bazar-auto-cash-hint">
+                              Available cash ({money(Math.min(cashAvailable, eligiblePoolTotal))}):{" "}
+                              {preview.availableContributors
+                                .map((row) => {
+                                  const contributorName =
+                                    db.users.find((u) => u.id === row.userId)?.name || "Member";
+                                  return `${contributorName} (${money(row.available)})`;
+                                })
+                                .join(" · ")}
+                            </p>
+                          ) : (
+                            <p className="bazar-auto-cash-hint is-empty">
+                              No contributor balance available in Cash in Hand for this refund.
+                            </p>
+                          )}
+                          {cashPoolShortfall > 0.009 ? (
+                            <p className="bazar-auto-cash-shortfall">
+                              Exceeds available Cash in Hand by {money(cashPoolShortfall)}
+                            </p>
+                          ) : targetAmount > 0.009 && preview.shortfall > 0.009 ? (
+                            <p className="bazar-auto-cash-shortfall">
+                              Exceeds other members&apos; available cash by {money(preview.shortfall)}
+                            </p>
+                          ) : null}
+                        </div>
+                      );
+                    })()}
                     <label>
                       Note
                       <input

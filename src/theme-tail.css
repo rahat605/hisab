@@ -15891,3 +15891,14 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .n
 :root body #app-shell#app-shell#app-shell.app.premium-theme .notice-popover {
   z-index: 9995 !important;
 }
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value > small,
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-plan-panel .settlement-suggestion-value > small {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
