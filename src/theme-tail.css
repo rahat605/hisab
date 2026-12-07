@@ -15944,6 +15944,28 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .m
   min-height: max-content !important;
 }
 
+@media (min-width: 701px) {
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: max-content !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 8px 10px 12px !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list > .settlement-ledger-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-self: stretch !important;
+  }
+
+  :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list > .settlement-ledger-card > .settlement-ledger-footer {
+    margin-top: auto !important;
+    padding-top: 8px !important;
+  }
+}
+
 :root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list::-webkit-scrollbar {
   width: 6px !important;
 }
