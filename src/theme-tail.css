@@ -15902,3 +15902,61 @@ html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .m
   line-height: 1.2 !important;
   white-space: nowrap !important;
 }
+
+/* Settlement history: scroll inside the card when entries overflow */
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-history-section-row {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel,
+html[data-theme="dark"] body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-section-heading {
+  flex: 0 0 auto !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: clamp(360px, 60dvh, 560px) !important;
+  grid-auto-rows: max-content !important;
+  align-content: start !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: thin !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list > .settlement-ledger-card {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: max-content !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+  background: rgba(15, 118, 86, 0.28) !important;
+}
+
+:root body #app-shell#app-shell#app-shell.app.premium-theme .main.settlement-page .settlement-ledger-panel > .settlement-history-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 118, 86, 0.45) !important;
+}
