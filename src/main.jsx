@@ -7925,23 +7925,33 @@ function App() {
       brac_bank: "/payment-logos/brac-bank.svg",
       islami_bank: "/payment-logos/islami-bank.svg",
     };
-    const paymentRowsHtml = reportPaymentOptions.length
+    const paymentCardsHtml = reportPaymentOptions.length
       ? reportPaymentOptions.map((option) => {
           const label = String(option.label || option.provider || "Payment").trim();
           const logoSrc = option.logo_url || paymentLogoByProvider[option.provider] || "";
           const logo = logoSrc
             ? `<img class="pay-logo" src="${escapeHtml(logoSrc)}" alt="${escapeHtml(label)}"/>`
             : `<span class="pay-logo-fallback">${escapeHtml(label.charAt(0).toUpperCase() || "P")}</span>`;
-          return `<tr>
-            <td class="pay-method-cell">${logo}<span class="pay-method-name">${escapeHtml(label)}</span></td>
-            <td class="pay-instructions-cell">${escapeHtml(option.instructions || "Transfer")}</td>
-            <td class="pay-account-cell">${escapeHtml(option.account_number)}</td>
-          </tr>`;
+          return `<div class="pay-card">
+            <div class="pay-logo-box">${logo}</div>
+            <div class="pay-card-copy">
+              <div class="pay-card-top">
+                <span class="pay-method-name">${escapeHtml(label)}</span>
+                <span class="pay-inst-chip">${escapeHtml(option.instructions || "Transfer")}</span>
+              </div>
+              <div class="pay-account-num">${escapeHtml(option.account_number)}</div>
+            </div>
+          </div>`;
         }).join("")
       : "";
     const toneClass = (amount) => (amount < 0 ? "val-credit" : amount === 0 ? "val-zero" : "val-due");
     const rawPrevBalanceTone = toneClass(rawPreviousBalance);
     const finalBalanceTone = toneClass(finalBalance);
+    const prevAccentClass = rawPreviousBalance > 0 ? "accent-due" : rawPreviousBalance < 0 ? "accent-credit" : "accent-neutral";
+    const paidTileSub =
+      refundsReceivedThisMonth > 0.009
+        ? `Refund −${money(refundsReceivedThisMonth)} · Net ${money(roundMoney(totalPaid + prevDuePaid))}`
+        : `${money(prevDuePaid)} prev. · ${money(totalPaid)} this mo.`;
     const prevTileSub =
       prevDuePaid > 0.009
         ? previousBalance === 0
@@ -7965,162 +7975,175 @@ function App() {
         *{box-sizing:border-box}
         :root{color-scheme:light}
         @page{size:A4 portrait;margin:6mm}
-        html{min-width:0;background:#e3f1ea}
-        body{margin:0;padding:18px;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;background:radial-gradient(circle at 50% 0,#f4fbf7 0,#e3f1ea 65%,#d6e9df 100%);color:#102a20;font-family:"Manrope","Hind Siliguri",system-ui,-apple-system,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+        html{min-width:0;background:#e6f0ec}
+        body{margin:0;padding:66px 18px 24px;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;background:radial-gradient(circle at 50% 0,#f4faf7 0,#e4efea 62%,#d7e6df 100%);color:#0f261e;font-family:"Manrope","Hind Siliguri",system-ui,-apple-system,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
-        /* Floating Export Toolbar */
-        body>.toolbar{position:fixed;z-index:1000;top:14px;right:14px;display:flex;gap:8px;padding:6px;border:1px solid rgba(11,151,96,.2);border-radius:14px;background:rgba(255,255,255,.94);box-shadow:0 12px 32px rgba(8,78,52,.16);backdrop-filter:blur(12px)}
-        body>.toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 13px;border:1px solid #08734f;border-radius:10px;background:linear-gradient(135deg,#14a36b,#076846);color:#fff;font:700 13px/1 "Manrope","Hind Siliguri",sans-serif;white-space:nowrap;cursor:pointer;transition:transform .15s,opacity .15s,background .15s}
-        body>.toolbar button:hover{transform:translateY(-1px);background:linear-gradient(135deg,#18b276,#087750)}
+        /* Floating Export Toolbar — Centered above sheet so it never overlaps the header */
+        body>.toolbar{position:fixed;z-index:1000;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:6px;border:1px solid rgba(9,92,64,.16);border-radius:14px;background:rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(6,57,40,.14);backdrop-filter:blur(12px)}
+        body>.toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border:1px solid #086c4a;border-radius:10px;background:linear-gradient(135deg,#129864,#076443);color:#fff;font:700 12.5px/1 "Manrope","Hind Siliguri",sans-serif;white-space:nowrap;cursor:pointer;transition:transform .15s,opacity .15s,background .15s}
+        body>.toolbar button:hover{transform:translateY(-1px);background:linear-gradient(135deg,#15ab71,#08744e)}
         body>.toolbar button:disabled{opacity:.65;cursor:wait;transform:none}
-        body>.toolbar button.btn-save-image{border-color:#bfe0cf;background:#fff;color:#0c3b2a}
-        body>.toolbar button.btn-save-image:hover{background:#eff9f4}
-        body>.toolbar button svg{width:16px;height:16px;flex:none}
-        .toolbar-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.32);border-top-color:#fff;border-radius:50%;animation:tb-spin .7s linear infinite;flex:none}
+        body>.toolbar button.btn-save-image{border-color:#c4ddd1;background:#fff;color:#0b3928}
+        body>.toolbar button.btn-save-image:hover{background:#eff8f3}
+        body>.toolbar button svg{width:15px;height:15px;flex:none}
+        .toolbar-spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.32);border-top-color:#fff;border-radius:50%;animation:tb-spin .7s linear infinite;flex:none}
         body>.toolbar button.btn-save-image .toolbar-spinner{border-color:rgba(11,151,96,.25);border-top-color:#08734f}
         @keyframes tb-spin{to{transform:rotate(360deg)}}
 
-        /* Compact Statement Sheet — Minimal Blank Space */
-        .sheet{position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(100%,210mm);height:auto;padding:15px 20px 13px;overflow:hidden;border:1px solid #c6e3d4;border-radius:18px;background:radial-gradient(ellipse at 82% -10%,rgba(117,211,151,.32) 0 22%,transparent 22.5%),radial-gradient(ellipse at 80% -10%,rgba(154,224,180,.24) 0 34%,transparent 34.5%),radial-gradient(ellipse at 78% -12%,rgba(204,239,217,.42) 0 46%,transparent 46.5%),linear-gradient(180deg,rgba(244,250,247,.94) 0%,rgba(247,251,249,.92) 72%,rgba(238,249,243,.72) 100%),url("/modern-green-bottom-wave.png") center bottom/100% auto no-repeat,#f4f8f6;box-shadow:0 22px 64px rgba(8,78,52,.15)}
-        .sheet-watermark{position:absolute;right:-10px;bottom:-10px;z-index:0;width:250px;height:290px;pointer-events:none;opacity:.05;color:#0b7a50}
-        .sheet>*:not(.sheet-watermark){position:relative;z-index:1}
+        /* Statement Sheet */
+        .sheet{position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(100%,210mm);height:auto;overflow:hidden;border:1px solid #c9ded4;border-radius:20px;background:#f5faf7;box-shadow:0 24px 64px rgba(6,57,40,.15)}
 
-        /* Header */
-        .doc-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid #d5e9de}
-        .brand-wrap{display:flex;align-items:center;gap:10px;min-width:0}
-        .brand-logo{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;color:#0b875b}
-        .brand-logo svg{width:36px;height:36px}
-        .brand-sep{width:1.5px;height:32px;flex:0 0 1.5px;background:#b7dccb}
+        /* Dark-Emerald Hero Header */
+        .hero-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px 15px;background:radial-gradient(circle at 86% -20%,rgba(52,211,153,.28) 0%,transparent 48%),radial-gradient(circle at 12% 120%,rgba(16,185,129,.22) 0%,transparent 44%),linear-gradient(125deg,#053525 0%,#09553b 54%,#0d7450 100%);color:#ffffff}
+        .brand-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+        .brand-logo{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#ecfdf5}
+        .brand-logo svg{width:28px;height:28px}
         .brand-copy{min-width:0}
-        .brand-name{margin:0;color:#0b291e;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.08;white-space:nowrap}
-        .brand-address{display:flex;align-items:center;gap:5px;margin-top:2px;color:#4a6b5d;font-size:10.6px;font-weight:550;line-height:1.2}
-        .brand-address svg{width:11.5px;height:11.5px;flex:none;color:#0b875b}
-        .header-right{text-align:right;flex:0 0 auto}
-        .header-month{color:#0b3324;font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-        .header-member{margin-top:2px;color:#3d6253;font-size:12px;font-weight:700;white-space:nowrap}
-        .header-member strong{color:#076846;font-weight:800}
+        .brand-name{margin:0;color:#ffffff;font-size:20px;font-weight:850;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+        .brand-address{display:flex;align-items:center;gap:5px;margin-top:3px;color:#bce6d4;font-size:10.5px;font-weight:550;line-height:1.2}
+        .brand-address svg{width:11.5px;height:11.5px;flex:none;color:#6ee7b7}
+        .header-badge{flex:0 0 auto;padding:8px 13px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(255,255,255,.11);text-align:right}
+        .header-eyebrow{display:block;color:#86efac;font-size:8.8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;line-height:1.1}
+        .header-month{display:block;margin-top:2px;color:#ffffff;font-size:14px;font-weight:850;letter-spacing:-.015em;white-space:nowrap;line-height:1.15}
+        .header-member{display:inline-flex;align-items:center;gap:5px;margin-top:3px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.16);color:#ecfdf5;font-size:10.5px;font-weight:700;white-space:nowrap}
+        .header-member strong{color:#ffffff;font-weight:850}
 
-        /* Quick 4-Tile Snapshot */
-        .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:9px}
-        .kpi-tile{padding:8px 10px;border:1px solid #cde5d8;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(11,105,70,.045)}
-        .kpi-tile.is-highlight.is-credit{border-color:#9bd7bb;background:linear-gradient(135deg,#eefaf4 0%,#def4e9 100%)}
-        .kpi-tile.is-highlight.is-due{border-color:#f5b8c3;background:linear-gradient(135deg,#fff5f7 0%,#ffe8ec 100%)}
-        .kpi-label{display:block;color:#4a6b5d;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.03em;line-height:1.15}
+        /* Sheet Body Container */
+        .sheet-body{display:flex;flex-direction:column;gap:10px;padding:13px 18px 14px}
+
+        /* 4-Tile KPI Strip */
+        .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+        .kpi-tile{position:relative;overflow:hidden;padding:10px 11px 9px;border:1px solid #d4e6dd;border-radius:13px;background:#ffffff;box-shadow:0 3px 10px rgba(8,70,48,.04)}
+        .kpi-tile::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:#cbd5e1}
+        .kpi-tile.accent-bill::before{background:linear-gradient(90deg,#3b82f6,#1d4ed8)}
+        .kpi-tile.accent-credit::before,.kpi-tile.accent-paid::before{background:linear-gradient(90deg,#10b981,#047857)}
+        .kpi-tile.accent-due::before{background:linear-gradient(90deg,#f43f5e,#be123c)}
+        .kpi-tile.accent-neutral::before{background:linear-gradient(90deg,#94a3b8,#64748b)}
+        .kpi-tile.is-highlight.is-credit{border-color:#9dd7bc;background:linear-gradient(155deg,#f0fdf6 0%,#dff7eb 100%)}
+        .kpi-tile.is-highlight.is-due{border-color:#f6b4c0;background:linear-gradient(155deg,#fff5f7 0%,#ffe5ea 100%)}
+        .kpi-label{display:block;color:#516d62;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
         .kpi-tile.is-highlight.is-due .kpi-label{color:#9f1239}
-        .kpi-value{display:block;margin-top:3px;color:#0a291e;font-size:17px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1.1}
-        .kpi-sub{display:block;margin-top:2px;color:#527264;font-size:9.8px;font-weight:650;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .kpi-sub.is-due{color:#be123c}
-        .kpi-sub.is-credit{color:#0b875b}
+        .kpi-tile.is-highlight.is-credit .kpi-label{color:#065f46}
+        .kpi-value{display:block;margin-top:4px;font-size:18px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.08}
+        .kpi-sub{display:block;margin-top:3px;color:#5a756a;font-size:9.6px;font-weight:650;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .kpi-sub.is-due{color:#be123c;font-weight:750}
+        .kpi-sub.is-credit{color:#047857;font-weight:750}
 
         /* Shared Card Surface */
-        .card{margin-bottom:9px;padding:9px 11px 7px;border:1px solid #cde5d8;border-radius:13px;background:rgba(255,255,255,.95);box-shadow:0 5px 14px rgba(11,105,70,.05)}
-        .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+        .card{padding:10px 12px 9px;border:1px solid #d4e6dd;border-radius:14px;background:#ffffff;box-shadow:0 4px 12px rgba(8,70,48,.04)}
+        .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
         .card-head-left{display:flex;align-items:center;gap:8px;min-width:0}
-        .card-head-hint{color:#527264;font-size:10.5px;font-weight:650;white-space:nowrap}
-        .badge-icon{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#14a36b,#08734f);color:#ffffff;box-shadow:0 3px 8px rgba(8,115,79,.2)}
-        .badge-icon svg{width:13.5px;height:13.5px}
-        .card-head h2{margin:0;color:#0b291e;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+        .card-head-hint{padding:2.5px 8px;border:1px solid #d8ebe1;border-radius:999px;background:#f1f9f5;color:#3d6556;font-size:9.8px;font-weight:750;white-space:nowrap}
+        .badge-icon{width:26px;height:26px;flex:0 0 26px;display:grid;place-items:center;border-radius:8px;background:#e6f6ee;color:#08734f}
+        .badge-icon.icon-blue{background:#eff6ff;color:#1d4ed8}
+        .badge-icon.icon-amber{background:#fef3c7;color:#b45309}
+        .badge-icon.icon-violet{background:#f3e8ff;color:#7e22ce}
+        .badge-icon svg{width:14px;height:14px}
+        .card-head h2{margin:0;color:#0b281e;font-size:13px;font-weight:850;letter-spacing:-.02em}
 
-        /* Two-Column Middle Grid (Last Month + Payment Split) */
-        .mid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:9px}
-        .mid-grid .card{margin-bottom:0;display:flex;flex-direction:column}
+        /* This Month Table */
+        .bill-table{width:100%;border-collapse:collapse}
+        .bill-table thead th{padding:6px 9px;background:#edf6f1;color:#36594c;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;text-align:left;line-height:1.2}
+        .bill-table thead th:first-child{border-radius:8px 0 0 8px}
+        .bill-table thead th:last-child{border-radius:0 8px 8px 0}
+        .bill-table thead th.col-num{text-align:right}
+        .bill-table tbody td{padding:7.5px 9px;border-bottom:1px solid #ebf3ef;color:#1b382d;font-size:11.8px;font-weight:600;line-height:1.22;vertical-align:middle}
+        .bill-table tbody td.col-num{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+        .bill-table tbody tr.row-total td{padding-top:8px;padding-bottom:8px;background:#f3faf6;border-top:1.5px solid #cde4d8;border-bottom:0;font-weight:850;color:#07271c}
+        .bill-table tbody tr.row-total td:first-child{border-radius:0 0 0 8px}
+        .bill-table tbody tr.row-total td:last-child{border-radius:0 0 8px 0}
+        .row-title{display:block;color:#0b281e;font-size:11.8px;font-weight:750;line-height:1.2}
+        .row-sub{display:block;margin-top:2px;color:#5d786d;font-size:10px;font-weight:550;line-height:1.2}
+        .split-arrow{display:inline-block;margin-right:4px;color:#0b875b;font-weight:850}
 
-        /* Clean Accounting Tables */
-        .bill-table,.mini-table,.pay-table{width:100%;border-collapse:collapse}
-        .bill-table thead th,.mini-table thead th,.pay-table thead th{padding:5.5px 8px;background:#e2f3ea;color:#0f3b2a;font-size:11px;font-weight:750;text-align:left;line-height:1.2}
-        .bill-table thead th:first-child,.mini-table thead th:first-child,.pay-table thead th:first-child{border-radius:7px 0 0 7px}
-        .bill-table thead th:last-child,.mini-table thead th:last-child,.pay-table thead th:last-child{border-radius:0 7px 7px 0}
-        .bill-table thead th.col-num,.mini-table thead th.col-num{text-align:right}
-        .bill-table tbody td,.mini-table tbody td,.pay-table tbody td{padding:6px 8px;border-bottom:1px solid #e7f2ec;color:#1b382d;font-size:11.8px;font-weight:550;line-height:1.22;vertical-align:middle}
-        .bill-table tbody tr:last-child td,.mini-table tbody tr:last-child td,.pay-table tbody tr:last-child td{border-bottom:0}
-        .bill-table tbody td.col-num,.mini-table tbody td.col-num{text-align:right;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:#0c291f}
-        .bill-table tbody tr.row-total td,.mini-table tbody tr.row-total td{background:#f4fbf7;border-top:1px solid #cce6d8;border-bottom:0;font-weight:800;color:#08281c}
-        .row-title{display:block;color:#0c291f;font-weight:750}
-        .row-sub{display:block;margin-top:1px;color:#527264;font-size:10.2px;font-weight:550;line-height:1.25}
-        .split-arrow{display:inline-block;margin-right:4px;color:#08734f;font-weight:800}
+        /* Equal-Height Two-Column Ledger Cards */
+        .mid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        .mid-grid .card{display:flex;flex-direction:column;padding-bottom:10px}
+        .ledger-list{display:flex;flex-direction:column;flex:1 1 auto}
+        .ledger-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid #edf4f0}
+        .ledger-row:first-child{padding-top:2px}
+        .ledger-row:last-child{border-bottom:0}
+        .ledger-copy{min-width:0}
+        .ledger-val{flex:0 0 auto;text-align:right;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+        .ledger-total{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #d2e7dc;border-radius:10px;background:#f2faf6}
+        .ledger-total .row-title{font-size:11.6px;font-weight:850;color:#07271c}
+        .ledger-total .ledger-val{font-size:12.4px;font-weight:850}
 
-        /* Status Pills & Vibrant Semantic Font Colors */
+        /* Status Pills & Semantic Font Colors */
         .amt-wrap{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px}
-        .pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:9.3px;font-weight:800;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
+        .pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:9.2px;font-weight:800;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
         .pill-due{border:1px solid rgba(200,30,58,.2);background:#fff0f3;color:#c81e3a}
-        .pill-credit{border:1px solid rgba(11,135,91,.22);background:#e3f8ee;color:#08734f}
+        .pill-credit{border:1px solid rgba(11,135,91,.22);background:#e2f8ed;color:#06744e}
         .pill-clear{border:1px solid rgba(71,85,105,.18);background:#eef3f6;color:#475569}
         .val-bill{color:#1d4ed8!important}
-        .val-paid,.val-credit{color:#0b875b!important}
+        .val-paid,.val-credit{color:#05875a!important}
         .val-prev{color:#b45309!important}
         .val-due{color:#c81e3a!important}
         .val-zero{color:#475569!important}
 
-        /* Payment Options */
-        .pay-table thead th:first-child{width:28%}
-        .pay-table thead th:nth-child(2){width:38%}
-        .pay-table thead th:last-child{width:34%}
-        .pay-table tbody td{padding:5px 8px}
-        .pay-method-cell{display:flex;align-items:center;gap:7px}
-        .pay-logo{width:25px;height:17px;flex:0 0 25px;object-fit:contain;border-radius:4px;background:#fff}
-        .pay-logo-fallback{width:21px;height:17px;flex:0 0 21px;display:grid;place-items:center;border-radius:5px;background:#e1f4ea;color:#08734f;font-size:10px;font-weight:800}
-        .pay-method-name{color:#0b291e;font-weight:750}
-        .pay-instructions-cell{color:#35594c}
-        .pay-account-cell{color:#0b291e;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+        /* Payment Methods — Compact 2x2 Card Grid */
+        .pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+        .pay-card{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #dcebe3;border-radius:11px;background:#f9fcfa}
+        .pay-logo-box{width:34px;height:28px;flex:0 0 34px;display:grid;place-items:center;padding:3px;border:1px solid #e2eee8;border-radius:8px;background:#ffffff}
+        .pay-logo{width:100%;height:100%;object-fit:contain}
+        .pay-logo-fallback{width:100%;height:100%;display:grid;place-items:center;border-radius:5px;background:#e1f4ea;color:#08734f;font-size:11px;font-weight:850}
+        .pay-card-copy{min-width:0;flex:1 1 auto}
+        .pay-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+        .pay-method-name{color:#0b281e;font-size:11.4px;font-weight:800;line-height:1.15;white-space:nowrap}
+        .pay-inst-chip{padding:1.5px 6px;border-radius:999px;background:#eaf4ef;color:#3d6355;font-size:9px;font-weight:750;white-space:nowrap}
+        .pay-account-num{margin-top:2px;color:#0f2f24;font-size:11.8px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.025em;line-height:1.2}
 
-        /* Split Amount Banner */
-        .amount-banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:stretch;min-height:50px;margin-top:1px;overflow:hidden;border:1px solid #bce0cf;border-radius:13px;background:#eff9f4;box-shadow:0 6px 16px rgba(8,102,67,.1)}
-        .amount-banner.is-due{border-color:#f5b8c3;background:#fff3f5;box-shadow:0 6px 16px rgba(190,18,60,.11)}
-        .amount-banner-left{display:flex;align-items:center;gap:10px;padding:7px 13px;background:#eff9f4}
-        .amount-banner.is-due .amount-banner-left{background:#fff3f5}
-        .amount-banner.is-due .badge-icon{background:linear-gradient(145deg,#e11d48,#9f1239);box-shadow:0 3px 8px rgba(190,18,60,.24)}
-        .amount-banner-copy{display:flex;flex-direction:column;min-width:0}
-        .amount-banner-label{color:#076846;font-size:15px;font-weight:850;letter-spacing:-.02em;line-height:1.15}
-        .amount-banner.is-due .amount-banner-label{color:#be123c}
-        .amount-banner-sub{margin-top:2px;color:#45685a;font-size:10.3px;font-weight:650;line-height:1.22}
-        .amount-banner.is-due .amount-banner-sub{color:#883948}
-        .amount-banner-right{position:relative;display:flex;align-items:center;justify-content:flex-end;padding:7px 18px 7px 34px;background:linear-gradient(125deg,#139a65 0%,#076846 100%);color:#ffffff}
-        .amount-banner.is-due .amount-banner-right{background:linear-gradient(125deg,#e11d48 0%,#9f1239 100%)}
-        .amount-banner-curve{position:absolute;top:0;bottom:0;left:-1px;width:34px;height:100%;display:block;pointer-events:none}
-        .amount-banner-value{position:relative;z-index:1;font-size:21.5px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+        /* Luxury Final Settlement Banner */
+        .summary-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:14px;color:#ffffff}
+        .summary-banner.is-credit{background:radial-gradient(circle at 88% 10%,rgba(110,231,183,.24) 0%,transparent 45%),linear-gradient(125deg,#064e36 0%,#0a714e 58%,#109665 100%);box-shadow:0 8px 20px rgba(6,78,54,.18)}
+        .summary-banner.is-due{background:radial-gradient(circle at 88% 10%,rgba(253,164,175,.24) 0%,transparent 45%),linear-gradient(125deg,#881337 0%,#be123c 58%,#e11d48 100%);box-shadow:0 8px 20px rgba(159,18,57,.18)}
+        .summary-banner-left{display:flex;align-items:center;gap:11px;min-width:0}
+        .summary-banner-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.14);color:#ffffff}
+        .summary-banner-icon svg{width:17px;height:17px}
+        .summary-banner-copy{min-width:0}
+        .summary-banner-eyebrow{display:block;font-size:9.2px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85;line-height:1.1}
+        .summary-banner-label{display:block;margin-top:1px;font-size:16.5px;font-weight:850;letter-spacing:-.02em;line-height:1.15}
+        .summary-banner-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+        .summary-chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.15);color:#f8fafc;font-size:9.8px;font-weight:700;line-height:1.25}
+        .summary-banner-right{flex:0 0 auto;padding:7px 15px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.14);text-align:right}
+        .summary-banner-value{display:block;font-size:24px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap}
 
-        /* Estimated Total Strip */
-        .estimate-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;padding:6px 12px;border:1px dashed #93ccb2;border-radius:11px;background:rgba(255,255,255,.88)}
+        /* Estimated Month-End Callout */
+        .estimate-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px dashed #9ecbb6;border-radius:12px;background:#ffffff}
         .estimate-left{display:flex;align-items:center;gap:8px;min-width:0}
-        .estimate-dot{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;border-radius:50%;background:#dcf3e7;color:#08734f;font-size:11px;font-weight:800}
-        .estimate-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;min-width:0}
-        .estimate-copy strong{color:#0b291e;font-size:11.8px;font-weight:800}
-        .estimate-copy small{color:#496a5c;font-size:10.5px;font-weight:600}
-        .estimate-value{flex:0 0 auto;color:#076846;font-size:14.5px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+        .estimate-dot{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;border-radius:50%;background:#e3f6ec;color:#08734f;font-size:11.5px;font-weight:850}
+        .estimate-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;min-width:0}
+        .estimate-copy strong{color:#0b281e;font-size:11.5px;font-weight:800}
+        .estimate-copy small{color:#537065;font-size:10.2px;font-weight:600}
+        .estimate-value{flex:0 0 auto;font-size:13.5px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
 
         /* Footer */
-        .doc-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;padding-top:2px;color:#183f2f;text-shadow:0 1px 0 rgba(255,255,255,.75);font-size:10.8px;font-weight:600}
-        .doc-footer strong{color:#065f3e;font-weight:800}
+        .doc-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px;border-top:1px solid #d9eae2;color:#4f6d61;font-size:10.2px;font-weight:650}
+        .doc-footer strong{color:#065f3e;font-weight:850}
 
         @media(max-width:650px){
-          body{padding:0;background:#f4f8f6}
-          body>.toolbar{top:auto;right:12px;bottom:12px;left:12px;justify-content:center}
-          .sheet{width:100%;min-height:auto;padding:14px 12px 72px;border:0;border-radius:0;box-shadow:none}
-          .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-          .mid-grid{grid-template-columns:1fr;gap:9px}
-          .kpi-value{font-size:15.5px}
-          .brand-logo{width:34px;height:34px;flex-basis:34px}
-          .brand-logo svg{width:32px;height:32px}
-          .brand-sep{height:28px}
-          .brand-name{font-size:17px}
-          .brand-address{font-size:9.5px}
-          .header-month{font-size:13px}
-          .header-member{font-size:11px}
-          .card{padding:9px 9px 7px;border-radius:12px}
-          .bill-table thead th,.mini-table thead th,.pay-table thead th{padding:5.5px 6px;font-size:10px}
-          .bill-table tbody td,.mini-table tbody td,.pay-table tbody td{padding:5.5px 6px;font-size:11px}
-          .row-sub{font-size:9.5px}
-          .amount-banner{grid-template-columns:minmax(0,1fr) 42%;min-height:48px}
-          .amount-banner-label{font-size:13.5px}
-          .amount-banner-sub{font-size:9.5px}
-          .amount-banner-value{font-size:18px}
+          body{padding:0;background:#f5faf7}
+          body>.toolbar{top:auto;right:12px;bottom:12px;left:12px;transform:none;justify-content:center}
+          .sheet{width:100%;border:0;border-radius:0;box-shadow:none}
+          .hero-header{padding:14px 13px;flex-direction:column;align-items:flex-start;gap:10px}
+          .header-badge{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px}
+          .sheet-body{padding:11px 11px 74px;gap:9px}
+          .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+          .mid-grid,.pay-grid{grid-template-columns:1fr;gap:8px}
+          .kpi-value{font-size:16px}
+          .bill-table thead th{padding:5.5px 6px;font-size:9.2px}
+          .bill-table tbody td{padding:6.5px 6px;font-size:10.8px}
+          .summary-banner{flex-direction:column;align-items:stretch;gap:10px;padding:11px 12px}
+          .summary-banner-right{text-align:center}
+          .summary-banner-value{font-size:21px}
+          .estimate-strip{flex-direction:column;align-items:flex-start;gap:6px}
         }
 
         @media print{
-          html,body{width:210mm;height:auto;margin:0!important;padding:0!important;background:#f4f8f6}
+          html,body{width:210mm;height:auto;margin:0!important;padding:0!important;background:#f5faf7}
           body{display:block;min-height:auto}
           body>.toolbar{display:none!important}
-          .sheet{width:210mm;min-height:auto;height:auto;margin:0;padding:8mm 9mm 7mm;border:0;border-radius:0;box-shadow:none}
+          .sheet{width:210mm;min-height:auto;height:auto;margin:0;border:0;border-radius:0;box-shadow:none}
         }
       </style></head><body lang="en">
         <div class="toolbar" data-html2canvas-ignore="true">
@@ -8128,16 +8151,7 @@ function App() {
           <button type="button" class="btn-save-image" onclick="window.saveBillAsImage(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Save as image</span></button>
         </div>
         <main class="sheet">
-          <svg class="sheet-watermark" viewBox="0 0 360 420" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <path d="M210 420V92l118-48v376"/>
-            <path d="M110 420V165l100-38"/>
-            <path d="M40 420V250l70-22"/>
-            <path d="M236 130h66M236 168h66M236 206h66M236 244h66M236 282h66M236 320h66M236 358h66"/>
-            <path d="M132 198h56M132 232h56M132 266h56M132 300h56M132 334h56M132 368h56"/>
-            <path d="M268 78v342M160 148v272"/>
-          </svg>
-
-          <header class="doc-header">
+          <header class="hero-header">
             <div class="brand-wrap">
               <div class="brand-logo" aria-hidden="true">
                 <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -8148,7 +8162,6 @@ function App() {
                   <path d="M33 42c9-1 14-6 15-15-9 0-15 5-17 13" fill="currentColor" stroke="none"/>
                 </svg>
               </div>
-              <span class="brand-sep" aria-hidden="true"></span>
               <div class="brand-copy">
                 <div class="brand-name">MridhaBari 6B</div>
                 <div class="brand-address">
@@ -8157,221 +8170,216 @@ function App() {
                 </div>
               </div>
             </div>
-            <div class="header-right">
-              <div class="header-month">Monthly Bill · ${escapeHtml(month)}</div>
-              <div class="header-member">Member: <strong>${escapeHtml(member.name)}</strong></div>
+            <div class="header-badge">
+              <div>
+                <span class="header-eyebrow">Monthly Statement</span>
+                <span class="header-month">${escapeHtml(month)}</span>
+              </div>
+              <span class="header-member">Member · <strong>${escapeHtml(member.name)}</strong></span>
             </div>
           </header>
 
-          <section class="kpi-grid" aria-label="Quick Summary">
-            <div class="kpi-tile">
-              <span class="kpi-label">This Month&apos;s Bill</span>
-              <strong class="kpi-value val-bill">${money(currentCharges)}</strong>
-              <span class="kpi-sub">Room rent, utilities &amp; meal</span>
-            </div>
-            <div class="kpi-tile">
-              <span class="kpi-label">${rawPreviousBalance < 0 ? "Prev. Credit" : "Prev. Due"}</span>
-              <strong class="kpi-value ${rawPrevBalanceTone}">${rawPreviousBalance < 0 ? money(Math.abs(rawPreviousBalance)) : money(rawPreviousBalance)}</strong>
-              <span class="kpi-sub">${escapeHtml(prevTileSub)}</span>
-            </div>
-            <div class="kpi-tile">
-              <span class="kpi-label">Paid</span>
-              <strong class="kpi-value val-paid">${money(grossGivenThisMonth)}</strong>
-              <span class="kpi-sub">${money(prevDuePaid)} prev. · ${money(totalPaid)} this mo.</span>
-            </div>
-            <div class="kpi-tile is-highlight ${bannerThemeClass}">
-              <span class="kpi-label">${finalBalance > 0 ? "Total Due" : finalBalance < 0 ? "Total Credit" : "Total Due"}</span>
-              <strong class="kpi-value ${finalBalanceTone}">${bannerValueText}</strong>
-              <span class="kpi-sub ${bannerThemeClass}">${shortStatusText(finalBalance, "All settled")}</span>
-            </div>
-          </section>
-
-          <section class="card">
-            <div class="card-head">
-              <div class="card-head-left">
-                <span class="badge-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                </span>
-                <h2>This Month&apos;s Bill (${escapeHtml(month)})</h2>
+          <div class="sheet-body">
+            <section class="kpi-grid" aria-label="Quick Summary">
+              <div class="kpi-tile accent-bill">
+                <span class="kpi-label">This Month&apos;s Bill</span>
+                <strong class="kpi-value val-bill">${money(currentCharges)}</strong>
+                <span class="kpi-sub">Room rent, utilities &amp; meal</span>
               </div>
-              <span class="card-head-hint">Bill − Paid = Balance</span>
-            </div>
-            <table class="bill-table">
-              <thead>
-                <tr>
-                  <th style="width:40%">Item</th>
-                  <th class="col-num" style="width:16%">Bill</th>
-                  <th class="col-num" style="width:16%">Paid</th>
-                  <th class="col-num" style="width:28%">Balance</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <span class="row-title">Room Rent &amp; Utilities</span>
-                    <span class="row-sub">Room ${money(roomRent)} + Utilities ${money(utilityShare)}</span>
-                  </td>
-                  <td class="col-num val-bill">${money(rentAndUtilities)}</td>
-                  <td class="col-num val-paid">${money(rentPaid)}</td>
-                  <td class="col-num">${balanceWithTag(rentUtilitiesDue)}</td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="row-title">Meal Cost</span>
-                    <span class="row-sub">Your share of this month&apos;s bazar</span>
-                  </td>
-                  <td class="col-num val-bill">${money(mealCost)}</td>
-                  <td class="col-num val-paid">${money(mealPaid)}</td>
-                  <td class="col-num">${balanceWithTag(mealBalance)}</td>
-                </tr>
-                <tr class="row-total">
-                  <td>This Month Total</td>
-                  <td class="col-num val-bill">${money(currentCharges)}</td>
-                  <td class="col-num val-paid">${money(totalPaid)}</td>
-                  <td class="col-num">${balanceWithTag(currentBalance, "All paid")}</td>
-                </tr>
-              </tbody>
-            </table>
-          </section>
+              <div class="kpi-tile ${prevAccentClass}">
+                <span class="kpi-label">${rawPreviousBalance < 0 ? "Prev. Credit" : "Prev. Due"}</span>
+                <strong class="kpi-value ${rawPrevBalanceTone}">${rawPreviousBalance < 0 ? money(Math.abs(rawPreviousBalance)) : money(rawPreviousBalance)}</strong>
+                <span class="kpi-sub">${escapeHtml(prevTileSub)}</span>
+              </div>
+              <div class="kpi-tile accent-paid">
+                <span class="kpi-label">Total Paid</span>
+                <strong class="kpi-value val-paid">${money(grossGivenThisMonth)}</strong>
+                <span class="kpi-sub">${escapeHtml(paidTileSub)}</span>
+              </div>
+              <div class="kpi-tile is-highlight ${bannerThemeClass} ${finalBalance > 0 ? "accent-due" : "accent-credit"}">
+                <span class="kpi-label">${finalBalance > 0 ? "You Have to Pay" : finalBalance < 0 ? "You Will Receive" : "Total Balance"}</span>
+                <strong class="kpi-value ${finalBalanceTone}">${bannerValueText}</strong>
+                <span class="kpi-sub ${bannerThemeClass}">${shortStatusText(finalBalance, "All settled")}</span>
+              </div>
+            </section>
 
-          <div class="mid-grid">
             <section class="card">
               <div class="card-head">
                 <div class="card-head-left">
-                  <span class="badge-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                  <span class="badge-icon icon-blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
                   </span>
-                  <h2>Previous Month (${escapeHtml(previousMonthLabel)})</h2>
+                  <h2>This Month&apos;s Bill (${escapeHtml(month)})</h2>
                 </div>
+                <span class="card-head-hint">Bill − Paid = Balance</span>
               </div>
-              <table class="mini-table">
+              <table class="bill-table">
                 <thead>
-                  <tr><th>Details</th><th class="col-num">Amount</th></tr>
+                  <tr>
+                    <th style="width:40%">Item</th>
+                    <th class="col-num" style="width:16%">Bill</th>
+                    <th class="col-num" style="width:16%">Paid</th>
+                    <th class="col-num" style="width:28%">Balance</th>
+                  </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>
+                      <span class="row-title">Room Rent &amp; Utilities</span>
+                      <span class="row-sub">Room ${money(roomRent)} + Utilities ${money(utilityShare)}</span>
+                    </td>
+                    <td class="col-num val-bill">${money(rentAndUtilities)}</td>
+                    <td class="col-num val-paid">${money(rentPaid)}</td>
+                    <td class="col-num">${balanceWithTag(rentUtilitiesDue)}</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="row-title">Meal Cost</span>
+                      <span class="row-sub">Your share of this month&apos;s bazar</span>
+                    </td>
+                    <td class="col-num val-bill">${money(mealCost)}</td>
+                    <td class="col-num val-paid">${money(mealPaid)}</td>
+                    <td class="col-num">${balanceWithTag(mealBalance)}</td>
+                  </tr>
+                  <tr class="row-total">
+                    <td>This Month Total</td>
+                    <td class="col-num val-bill">${money(currentCharges)}</td>
+                    <td class="col-num val-paid">${money(totalPaid)}</td>
+                    <td class="col-num">${balanceWithTag(currentBalance, "All paid")}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <div class="mid-grid">
+              <section class="card">
+                <div class="card-head">
+                  <div class="card-head-left">
+                    <span class="badge-icon icon-amber" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                    </span>
+                    <h2>Previous Month (${escapeHtml(previousMonthLabel)})</h2>
+                  </div>
+                </div>
+                <div class="ledger-list">
+                  <div class="ledger-row">
+                    <div class="ledger-copy">
                       <span class="row-title">Last Month&apos;s Balance</span>
                       <span class="row-sub">Carried from ${escapeHtml(previousMonthLabel)}</span>
-                    </td>
-                    <td class="col-num">${balanceWithTag(rawPreviousBalance, "Cleared")}</td>
-                  </tr>
-                  <tr>
-                    <td>
+                    </div>
+                    <div class="ledger-val">${balanceWithTag(rawPreviousBalance, "Cleared")}</div>
+                  </div>
+                  <div class="ledger-row">
+                    <div class="ledger-copy">
                       <span class="row-title">${prevDueReceived > 0.009 && prevDuePaid <= 0.009 ? "Amount Already Received" : "Paid for Last Month"}</span>
                       <span class="row-sub">Settled in ${escapeHtml(month)}</span>
-                    </td>
-                    <td class="col-num val-paid">${prevDueReceived > 0.009 && prevDuePaid <= 0.009 ? money(prevDueReceived) : money(prevDuePaid)}</td>
-                  </tr>
-                  ${prevDuePaid > 0.009 && prevDueReceived > 0.009 ? `<tr>
-                    <td><span class="row-title">Amount Already Received</span></td>
-                    <td class="col-num val-credit">${money(prevDueReceived)}</td>
-                  </tr>` : ""}
-                  <tr class="row-total">
-                    <td>Still Remaining</td>
-                    <td class="col-num">${balanceWithTag(previousBalance, "Cleared")}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-
-            <section class="card">
-              <div class="card-head">
-                <div class="card-head-left">
-                  <span class="badge-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-                  </span>
-                  <h2>Where Your Payment Went</h2>
+                    </div>
+                    <div class="ledger-val val-paid">${prevDueReceived > 0.009 && prevDuePaid <= 0.009 ? money(prevDueReceived) : money(prevDuePaid)}</div>
+                  </div>
+                  ${prevDuePaid > 0.009 && prevDueReceived > 0.009 ? `<div class="ledger-row">
+                    <div class="ledger-copy">
+                      <span class="row-title">Amount Already Received</span>
+                      <span class="row-sub">Refunded in ${escapeHtml(month)}</span>
+                    </div>
+                    <div class="ledger-val val-credit">${money(prevDueReceived)}</div>
+                  </div>` : ""}
                 </div>
-              </div>
-              <table class="mini-table">
-                <thead>
-                  <tr><th>Payment Breakdown</th><th class="col-num">Amount</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
+                <div class="ledger-total">
+                  <span class="row-title">Still Remaining</span>
+                  <div class="ledger-val">${balanceWithTag(previousBalance, "Cleared")}</div>
+                </div>
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div class="card-head-left">
+                    <span class="badge-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                    </span>
+                    <h2>Where Your Payment Went</h2>
+                  </div>
+                </div>
+                <div class="ledger-list">
+                  <div class="ledger-row">
+                    <div class="ledger-copy">
                       <span class="row-title">Total Money You Paid</span>
                       <span class="row-sub">${escapeHtml(givenSourcesSummary)}</span>
-                    </td>
-                    <td class="col-num val-bill">${money(grossGivenThisMonth)}</td>
-                  </tr>
-                  ${refundsReceivedThisMonth > 0.009 ? `<tr>
-                    <td>
+                    </div>
+                    <div class="ledger-val val-bill">${money(grossGivenThisMonth)}</div>
+                  </div>
+                  ${refundsReceivedThisMonth > 0.009 ? `<div class="ledger-row">
+                    <div class="ledger-copy">
                       <span class="row-title">Refund You Received Back</span>
                       <span class="row-sub">Returned to you in ${escapeHtml(month)}</span>
-                    </td>
-                    <td class="col-num val-credit">−${money(refundsReceivedThisMonth)}</td>
-                  </tr>` : ""}
-                  <tr>
-                    <td>
+                    </div>
+                    <div class="ledger-val val-credit">−${money(refundsReceivedThisMonth)}</div>
+                  </div>` : ""}
+                  <div class="ledger-row">
+                    <div class="ledger-copy">
                       <span class="row-title"><span class="split-arrow">↳</span>Used for Last Month&apos;s Due</span>
                       <span class="row-sub">Paid toward ${escapeHtml(previousMonthLabel)}</span>
-                    </td>
-                    <td class="col-num ${prevDuePaid > 0.009 ? "val-prev" : "val-zero"}">${money(prevDuePaid)}</td>
-                  </tr>
-                  <tr class="row-total">
-                    <td>
-                      <span class="row-title"><span class="split-arrow">↳</span>Used for This Month&apos;s Bill</span>
-                      <span class="row-sub">Rent ${money(rentPaid)} · Meal ${money(mealPaid)}</span>
-                    </td>
-                    <td class="col-num val-paid">${money(totalPaid)}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </section>
-          </div>
+                    </div>
+                    <div class="ledger-val ${prevDuePaid > 0.009 ? "val-prev" : "val-zero"}">${money(prevDuePaid)}</div>
+                  </div>
+                </div>
+                <div class="ledger-total">
+                  <div class="ledger-copy">
+                    <span class="row-title"><span class="split-arrow">↳</span>Used for This Month&apos;s Bill</span>
+                    <span class="row-sub">Rent ${money(rentPaid)} · Meal ${money(mealPaid)}</span>
+                  </div>
+                  <div class="ledger-val val-paid">${money(totalPaid)}</div>
+                </div>
+              </section>
+            </div>
 
-          ${paymentRowsHtml ? `<section class="card">
-            <div class="card-head">
-              <div class="card-head-left">
-                <span class="badge-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+            ${paymentCardsHtml ? `<section class="card">
+              <div class="card-head">
+                <div class="card-head-left">
+                  <span class="badge-icon icon-violet" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+                  </span>
+                  <h2>Payment Methods</h2>
+                </div>
+                <span class="card-head-hint">${reportPaymentOptions.length} options</span>
+              </div>
+              <div class="pay-grid">${paymentCardsHtml}</div>
+            </section>` : ""}
+
+            <section class="summary-banner ${bannerThemeClass}">
+              <div class="summary-banner-left">
+                <span class="summary-banner-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9H4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3h12"/><path d="M16 12h6v4h-6a2 2 0 0 1 0-4Z"/></svg>
                 </span>
-                <h2>Payment Methods</h2>
+                <div class="summary-banner-copy">
+                  <span class="summary-banner-eyebrow">Final Balance Summary</span>
+                  <span class="summary-banner-label">${bannerLabel}</span>
+                  <div class="summary-banner-pills">
+                    <span class="summary-chip">This month: ${escapeHtml(inlinePhrase(currentBalance, "all paid"))}</span>
+                    <span class="summary-chip">Last month: ${escapeHtml(inlinePhrase(previousBalance, "cleared"))}</span>
+                  </div>
+                </div>
               </div>
-            </div>
-            <table class="pay-table">
-              <thead>
-                <tr><th>Method</th><th>Instructions</th><th>Account Number</th></tr>
-              </thead>
-              <tbody>${paymentRowsHtml}</tbody>
-            </table>
-          </section>` : ""}
-
-          <section class="amount-banner ${bannerThemeClass}">
-            <div class="amount-banner-left">
-              <span class="badge-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9H4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3h12"/><path d="M16 12h6v4h-6a2 2 0 0 1 0-4Z"/></svg>
-              </span>
-              <div class="amount-banner-copy">
-                <span class="amount-banner-label">${bannerLabel}</span>
-                <span class="amount-banner-sub">${escapeHtml(bannerFormula)}</span>
+              <div class="summary-banner-right">
+                <span class="summary-banner-value">${bannerValueText}</span>
               </div>
-            </div>
-            <div class="amount-banner-right">
-              <svg class="amount-banner-curve" viewBox="0 0 44 76" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 0 H44 C26 0 24 76 0 76 Z" fill="${bannerCurveFill}"/>
-              </svg>
-              <span class="amount-banner-value">${bannerValueText}</span>
-            </div>
-          </section>
+            </section>
 
-          <section class="estimate-strip">
-            <div class="estimate-left">
-              <span class="estimate-dot" aria-hidden="true">≈</span>
-              <div class="estimate-copy">
-                <strong>Estimated Month-End Balance</strong>
-                <small>(if your meal cost reaches ${money(estimatedMealTarget)}${previousBalance !== 0 ? `, including last month&apos;s ${previousBalance < 0 ? "credit" : "due"}` : ""})</small>
+            <section class="estimate-strip">
+              <div class="estimate-left">
+                <span class="estimate-dot" aria-hidden="true">≈</span>
+                <div class="estimate-copy">
+                  <strong>Estimated Month-End Balance</strong>
+                  <small>(if your meal cost reaches ${money(estimatedMealTarget)}${previousBalance !== 0 ? `, including last month&apos;s ${previousBalance < 0 ? "credit" : "due"}` : ""})</small>
+                </div>
               </div>
-            </div>
-            <strong class="estimate-value ${toneClass(estimatedMonthDue)}">${estimatedValueText}</strong>
-          </section>
+              <strong class="estimate-value ${toneClass(estimatedMonthDue)}">${estimatedValueText}</strong>
+            </section>
 
-          <footer class="doc-footer">
-            <span>${escapeHtml(generatedDate)}</span>
-            <span>Generated by <strong>MridhaBari 6B</strong></span>
-          </footer>
+            <footer class="doc-footer">
+              <span>Issued ${escapeHtml(generatedDate)}</span>
+              <span>Generated by <strong>MridhaBari 6B</strong></span>
+            </footer>
+          </div>
         </main>
       <script>
         (function() {
