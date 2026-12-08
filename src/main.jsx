@@ -1499,17 +1499,53 @@ const getNotificationBody = (notification, currentUser) => {
       ? `তোমার ${hasAmount ? `${formattedAmount} ` : ""}Cash in Hand contribution যোগ হয়েছে।`
       : `${memberName} Cash in Hand-এ ${hasAmount ? `${formattedAmount} ` : ""}contribution করেছে।`;
   }
+  if (notification.activity_type === "settlement_paid") {
+    const fromName = String(meta.from_name || "একজন সদস্য");
+    const toName = String(meta.to_name || memberName);
+    const isFromSelf = String(meta.from_user_id || "") === String(currentUser?.id || "");
+    const isToSelf = String(meta.to_user_id || "") === String(currentUser?.id || "");
+    const sourceType = String(meta.source_type || "direct");
+    const amountText = hasAmount ? `${formattedAmount} ` : "";
+    if (sourceType === "cash_contribution") {
+      if (isToSelf) {
+        return `${fromName}-এর Cash in Hand টাকা দিয়ে তোমার ${amountText}মিল রিফান্ড পরিশোধ করা হয়েছে।`;
+      }
+      if (isFromSelf) {
+        return `তোমার Cash in Hand টাকা দিয়ে ${toName}-এর ${amountText}মিল রিফান্ড পরিশোধ করা হয়েছে।`;
+      }
+      return `${fromName}-এর Cash in Hand টাকা দিয়ে ${toName}-এর ${amountText}মিল রিফান্ড পরিশোধ করা হয়েছে।`;
+    }
+    if (sourceType === "previous_due") {
+      if (isToSelf) {
+        return `${fromName}-এর Cash in Hand টাকা দিয়ে তোমার ${amountText}আগের মাসের বাকি পরিশোধ করা হয়েছে।`;
+      }
+      if (isFromSelf) {
+        return `তোমার Cash in Hand টাকা দিয়ে ${toName}-এর ${amountText}আগের মাসের বাকি পরিশোধ করা হয়েছে।`;
+      }
+      return `${fromName}-এর Cash in Hand টাকা দিয়ে ${toName}-এর ${amountText}আগের মাসের বাকি পরিশোধ করা হয়েছে।`;
+    }
+    if (isToSelf) {
+      return `${fromName} তোমাকে ${amountText}মিল সেটেলমেন্ট পরিশোধ করেছে।`;
+    }
+    if (isFromSelf) {
+      return `তুমি ${toName}-কে ${amountText}মিল সেটেলমেন্ট পরিশোধ করেছ।`;
+    }
+    return `${fromName} ${toName}-কে ${amountText}মিল সেটেলমেন্ট পরিশোধ করেছে।`;
+  }
   return notification.body || "নতুন হিসাবের activity যোগ হয়েছে।";
 };
 const isBazarNotification = (notification) =>
   notification?.activity_type === "bazar_added" ||
   notification?.title === "New Bazar Added";
+const isSettlementNotification = (notification) =>
+  notification?.activity_type === "settlement_paid";
 
 function NotificationGlyph({ notification }) {
   const type = notification?.activity_type;
   if (type === "bazar_added") return <ShoppingBasket size={17} />;
   if (type === "payment_confirmed") return <CheckCircle2 size={17} />;
   if (type === "cash_contribution_added") return <Wallet size={17} />;
+  if (type === "settlement_paid") return <ArrowUpDown size={17} />;
   return <Bell size={17} />;
 }
 function PremiumDeleteIcon({ size = 16, className = "" }) {
@@ -2742,6 +2778,11 @@ function App() {
         { event: "*", schema: "public", table: "cash_contributions" },
         refreshNotifications,
       )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "member_settlement_payments" },
+        refreshNotifications,
+      )
       .subscribe();
     const intervalId = window.setInterval(refreshNotifications, 30000);
     window.addEventListener("focus", refreshNotifications);
@@ -3708,7 +3749,10 @@ function App() {
         .filter(Boolean),
     ),
   );
-  const computeCashBazarState = (excludeEntryIds = null) => {
+  const computeCashBazarState = (
+    excludeEntryIds = null,
+    includePendingSettlements = true,
+  ) => {
     const remainingByUser = new Map();
     const usedByUser = new Map();
     const sourcesByEntryId = new Map();
@@ -3717,7 +3761,10 @@ function App() {
         uid,
         Math.max(
           0,
-          roundMoney(memberCashContribution(uid) - cashSettlementAllocatedBy(uid)),
+          roundMoney(
+            memberCashContribution(uid) -
+              cashSettlementAllocatedBy(uid, includePendingSettlements),
+          ),
         ),
       );
       usedByUser.set(uid, 0);
@@ -3852,10 +3899,17 @@ function App() {
       : 0;
   const rawSettlementBalanceRows = allActiveUsers.map((member) => {
     const remainingPreviousDue = memberPreviousDueBalance(member.id);
+    const mealCost = memberMealShare(member);
+    const mealPaid = memberMealPaid(member.id);
+    const currentMonthMealPaid =
+      remainingPreviousDue > 0
+        ? Math.max(0, roundMoney(mealPaid - remainingPreviousDue))
+        : roundMoney(mealPaid - remainingPreviousDue);
     return {
       member,
-      mealCost: memberMealShare(member),
-      mealPaid: memberMealPaid(member.id),
+      mealCost,
+      mealPaid,
+      currentMonthMealPaid,
       previousDue: remainingPreviousDue,
       balance: memberMealBalance(member),
       projectedBalance: memberMealBalance(member, true),
@@ -3973,16 +4027,29 @@ function App() {
     0,
     roundMoney(cashInHand - pendingCashSettlementTotal),
   );
+  const inHandCashBazarAllocation = computeCashBazarState(null, false);
   const overviewCashOwnershipRows = allActiveUsers
     .map((member) => {
       const contributed = memberCashContribution(member.id);
-      const bazarUsed = cashBazarSpentBy(member.id);
-      const settlementUsed = cashSettlementAllocatedBy(member.id);
-      const remaining = availableContributionForSettlement(member.id);
+      const bazarUsed = roundMoney(
+        inHandCashBazarAllocation.usedByUser.get(member.id) || 0,
+      );
+      const completedSettlementUsed = cashSettlementAllocatedBy(member.id, false);
+      const pendingReserved = Math.max(
+        0,
+        roundMoney(
+          cashSettlementAllocatedBy(member.id, true) - completedSettlementUsed,
+        ),
+      );
+      const remaining = Math.max(
+        0,
+        roundMoney(contributed - bazarUsed - completedSettlementUsed),
+      );
       return {
         member,
         contributed,
-        used: roundMoney(bazarUsed + settlementUsed),
+        used: roundMoney(bazarUsed + completedSettlementUsed),
+        pendingReserved,
         remaining,
       };
     })
@@ -3992,7 +4059,7 @@ function App() {
     overviewCashOwnershipRows.reduce((sum, row) => sum + row.remaining, 0),
   );
   const overviewCashDifference = normalizeNearZeroAmount(
-    overviewAvailableCash - overviewCashOwnershipTotal,
+    cashInHand - overviewCashOwnershipTotal,
   );
   const overviewUnpaidUtilities = utilityCategories
     .map((category) => {
@@ -4161,7 +4228,7 @@ function App() {
       noticeResult = { data: [] };
     }
 
-    let [profilesResult, bazarResult, paymentResult, cashResult, bulletinSettingResult, bulletinSpeedSettingResult] = await Promise.all([
+    let [profilesResult, bazarResult, paymentResult, cashResult, settlementPaymentResult, bulletinSettingResult, bulletinSpeedSettingResult] = await Promise.all([
       supabase.from("profiles").select("id,full_name,role,active"),
       supabase
         .from("bazar_entries")
@@ -4177,6 +4244,11 @@ function App() {
         .from("cash_contributions")
         .select("id,amount,paid_by,note,created_by,created_at")
         .order("created_at", { ascending: false })
+        .limit(30),
+      supabase
+        .from("member_settlement_payments")
+        .select("id,settlement_id,amount,confirmed_by,confirmed_at,member_settlements(id,from_user_id,to_user_id,amount,paid_amount,source_type,note)")
+        .order("confirmed_at", { ascending: false })
         .limit(30),
       supabase
         .from("app_settings")
@@ -4345,6 +4417,51 @@ function App() {
         },
         source: "derived",
       })),
+      ...((settlementPaymentResult?.error ? [] : settlementPaymentResult?.data) || [])
+        .map((payment) => {
+          const settlement = Array.isArray(payment.member_settlements)
+            ? payment.member_settlements[0]
+            : payment.member_settlements;
+          if (!settlement) return null;
+          const sourceType = settlement.source_type || "direct";
+          const title =
+            sourceType === "cash_contribution"
+              ? "Meal Refund Paid"
+              : sourceType === "previous_due"
+                ? "Previous Due Paid"
+                : "Meal Settlement Paid";
+          return {
+            id: `activity:settlement:${payment.id}`,
+            title,
+            body: "",
+            image_url: null,
+            created_at: payment.confirmed_at,
+            created_by: payment.confirmed_by,
+            status: "published",
+            kind: "activity",
+            activity_type: "settlement_paid",
+            entity_id: payment.id,
+            metadata: {
+              payment_id: payment.id,
+              settlement_id: settlement.id,
+              from_user_id: settlement.from_user_id,
+              from_name: profileName(settlement.from_user_id),
+              to_user_id: settlement.to_user_id,
+              to_name: profileName(settlement.to_user_id),
+              member_id: settlement.to_user_id,
+              member_name: profileName(settlement.to_user_id),
+              actor_id: payment.confirmed_by,
+              actor_name: profileName(payment.confirmed_by, profileName(settlement.to_user_id)),
+              amount: Number(payment.amount || 0),
+              total_amount: Number(settlement.amount || 0),
+              paid_amount: Number(settlement.paid_amount || 0),
+              source_type: sourceType,
+              note: settlement.note || "",
+            },
+            source: "derived",
+          };
+        })
+        .filter(Boolean),
     ];
     const serverActivityKeys = new Set(
       rows
@@ -4818,6 +4935,11 @@ function App() {
   async function handleNotificationClick(n) {
     if (!n) return;
     void markNoticeRead(n, user?.id || session?.id);
+    if (isSettlementNotification(n)) {
+      setNoticePanelOpen(false);
+      setPage("settlements");
+      return;
+    }
     if (isBazarNotification(n)) {
       setNoticePanelOpen(false);
       setPage("bazar");
@@ -7112,6 +7234,9 @@ function App() {
         p_amount: amount,
       });
       if (error) throw error;
+      void loadNotices(false, user.id).catch((notificationError) =>
+        console.warn("Could not refresh settlement notifications:", notificationError?.message),
+      );
       const completed = amount >= remaining - 0.009;
       setSettlementConfirmTarget(null);
       setSettlementConfirmAmount("");
@@ -7753,24 +7878,38 @@ function App() {
       ? givenSourceParts.join(" · ")
       : "No payment recorded this month";
     const balanceWithTag = (amount, zeroWord = "Paid") => {
-      if (amount > 0) return `<span class="amt-wrap"><span class="val-due">${money(amount)}</span><span class="pill pill-due">Due</span></span>`;
-      if (amount < 0) return `<span class="amt-wrap"><span class="val-credit">${money(Math.abs(amount))}</span><span class="pill pill-credit">Credit</span></span>`;
+      if (amount > 0) return `<span class="amt-wrap"><span class="val-due">${money(amount)}</span><span class="pill pill-due">Have to pay</span></span>`;
+      if (amount < 0) return `<span class="amt-wrap"><span class="val-credit">${money(Math.abs(amount))}</span><span class="pill pill-credit">You will receive</span></span>`;
       return `<span class="amt-wrap"><span class="val-zero">${money(0)}</span><span class="pill pill-clear">${zeroWord}</span></span>`;
     };
-    const shortStatusText = (amount, zeroWord = "Settled") =>
-      amount > 0 ? "Due" : amount < 0 ? "You receive" : zeroWord;
+    const shortStatusText = (amount, zeroWord = "All settled") =>
+      amount > 0 ? "You have to pay" : amount < 0 ? "You will receive" : zeroWord;
+    const inlinePhrase = (amount, zeroWord = "all settled") =>
+      amount > 0
+        ? `have to pay ${money(amount)}`
+        : amount < 0
+          ? `you will receive ${money(Math.abs(amount))}`
+          : zeroWord;
     const bannerLabel =
       finalBalance > 0
-        ? "Total Amount to Pay"
+        ? "You Have to Pay"
         : finalBalance < 0
           ? "You Will Receive"
           : "All Settled";
     const bannerValueText =
       finalBalance < 0 ? money(Math.abs(finalBalance)) : money(finalBalance);
-    const bannerFormula = `This month (${currentBalance < 0 ? `${money(Math.abs(currentBalance))} credit` : money(currentBalance)}) + Previous month (${previousBalance < 0 ? `${money(Math.abs(previousBalance))} credit` : money(previousBalance)})`;
+    const bannerFormula = `This month: ${inlinePhrase(currentBalance, "all paid")}  ·  Last month: ${inlinePhrase(previousBalance, "cleared")}`;
+    const bannerThemeClass = finalBalance > 0 ? "is-due" : "is-credit";
+    const bannerCurveFill = finalBalance > 0 ? "#fff3f5" : "#eff9f4";
     const estimatedMealTarget = 2000;
     const estimatedMealRemaining = Math.max(0, estimatedMealTarget - mealCost);
     const estimatedMonthDue = normalizeDueAmount(finalBalance + estimatedMealRemaining);
+    const estimatedValueText =
+      estimatedMonthDue > 0
+        ? `Have to pay ${money(estimatedMonthDue)}`
+        : estimatedMonthDue < 0
+          ? `You will receive ${money(Math.abs(estimatedMonthDue))}`
+          : `All settled (${money(0)})`;
     const generatedDate = new Intl.DateTimeFormat("en-US", {
       day: "2-digit",
       month: "long",
@@ -7801,18 +7940,17 @@ function App() {
         }).join("")
       : "";
     const toneClass = (amount) => (amount < 0 ? "val-credit" : amount === 0 ? "val-zero" : "val-due");
-    const currentBalanceTone = toneClass(currentBalance);
     const rawPrevBalanceTone = toneClass(rawPreviousBalance);
     const finalBalanceTone = toneClass(finalBalance);
     const prevTileSub =
       prevDuePaid > 0.009
         ? previousBalance === 0
-          ? `Paid ${money(prevDuePaid)} · Cleared`
-          : `Paid ${money(prevDuePaid)} · Rem ${money(Math.abs(previousBalance))}`
+          ? `Paid ${money(prevDuePaid)} · All cleared`
+          : `Paid ${money(prevDuePaid)} · ${money(Math.abs(previousBalance))} left to pay`
         : prevDueReceived > 0.009
           ? previousBalance === 0
-            ? `Refunded ${money(prevDueReceived)} · Cleared`
-            : `Refunded ${money(prevDueReceived)} · Rem ${money(Math.abs(previousBalance))}`
+            ? `Received ${money(prevDueReceived)} · All cleared`
+            : `Received ${money(prevDueReceived)} · ${money(Math.abs(previousBalance))} left`
           : `${previousMonthLabel} · ${shortStatusText(rawPreviousBalance, "Cleared")}`;
 
     reportDocument.open();
@@ -7865,10 +8003,14 @@ function App() {
         /* Quick 4-Tile Snapshot */
         .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:9px}
         .kpi-tile{padding:8px 10px;border:1px solid #cde5d8;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 4px 12px rgba(11,105,70,.045)}
-        .kpi-tile.is-highlight{border-color:#9bd7bb;background:linear-gradient(135deg,#eefaf4 0%,#def4e9 100%)}
+        .kpi-tile.is-highlight.is-credit{border-color:#9bd7bb;background:linear-gradient(135deg,#eefaf4 0%,#def4e9 100%)}
+        .kpi-tile.is-highlight.is-due{border-color:#f5b8c3;background:linear-gradient(135deg,#fff5f7 0%,#ffe8ec 100%)}
         .kpi-label{display:block;color:#4a6b5d;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.03em;line-height:1.15}
+        .kpi-tile.is-highlight.is-due .kpi-label{color:#9f1239}
         .kpi-value{display:block;margin-top:3px;color:#0a291e;font-size:17px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1.1}
-        .kpi-sub{display:block;margin-top:2px;color:#527264;font-size:10px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .kpi-sub{display:block;margin-top:2px;color:#527264;font-size:9.8px;font-weight:650;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .kpi-sub.is-due{color:#be123c}
+        .kpi-sub.is-credit{color:#0b875b}
 
         /* Shared Card Surface */
         .card{margin-bottom:9px;padding:9px 11px 7px;border:1px solid #cde5d8;border-radius:13px;background:rgba(255,255,255,.95);box-shadow:0 5px 14px rgba(11,105,70,.05)}
@@ -7897,15 +8039,17 @@ function App() {
         .row-sub{display:block;margin-top:1px;color:#527264;font-size:10.2px;font-weight:550;line-height:1.25}
         .split-arrow{display:inline-block;margin-right:4px;color:#08734f;font-weight:800}
 
-        /* Status Pills & Value Accent Colors */
+        /* Status Pills & Vibrant Semantic Font Colors */
         .amt-wrap{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px}
-        .pill{display:inline-flex;align-items:center;padding:1.5px 6px;border-radius:999px;font-size:9.5px;font-weight:750;line-height:1.2;letter-spacing:.01em}
-        .pill-due{background:#fdecee;color:#c03445}
-        .pill-credit{background:#e2f6ec;color:#08734f}
-        .pill-clear{background:#eaf3ee;color:#3f6354}
-        .val-credit,.val-zero,.val-paid{color:#0b875b!important}
-        .val-due{color:#0c291f!important}
-        .row-total .val-due,.kpi-value.val-due{color:#c03445!important}
+        .pill{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:9.3px;font-weight:800;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
+        .pill-due{border:1px solid rgba(200,30,58,.2);background:#fff0f3;color:#c81e3a}
+        .pill-credit{border:1px solid rgba(11,135,91,.22);background:#e3f8ee;color:#08734f}
+        .pill-clear{border:1px solid rgba(71,85,105,.18);background:#eef3f6;color:#475569}
+        .val-bill{color:#1d4ed8!important}
+        .val-paid,.val-credit{color:#0b875b!important}
+        .val-prev{color:#b45309!important}
+        .val-due{color:#c81e3a!important}
+        .val-zero{color:#475569!important}
 
         /* Payment Options */
         .pay-table thead th:first-child{width:28%}
@@ -7921,11 +8065,17 @@ function App() {
 
         /* Split Amount Banner */
         .amount-banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 36%;align-items:stretch;min-height:50px;margin-top:1px;overflow:hidden;border:1px solid #bce0cf;border-radius:13px;background:#eff9f4;box-shadow:0 6px 16px rgba(8,102,67,.1)}
+        .amount-banner.is-due{border-color:#f5b8c3;background:#fff3f5;box-shadow:0 6px 16px rgba(190,18,60,.11)}
         .amount-banner-left{display:flex;align-items:center;gap:10px;padding:7px 13px;background:#eff9f4}
+        .amount-banner.is-due .amount-banner-left{background:#fff3f5}
+        .amount-banner.is-due .badge-icon{background:linear-gradient(145deg,#e11d48,#9f1239);box-shadow:0 3px 8px rgba(190,18,60,.24)}
         .amount-banner-copy{display:flex;flex-direction:column;min-width:0}
-        .amount-banner-label{color:#0b291e;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-        .amount-banner-sub{margin-top:2px;color:#45685a;font-size:10.5px;font-weight:600;line-height:1.2}
+        .amount-banner-label{color:#076846;font-size:15px;font-weight:850;letter-spacing:-.02em;line-height:1.15}
+        .amount-banner.is-due .amount-banner-label{color:#be123c}
+        .amount-banner-sub{margin-top:2px;color:#45685a;font-size:10.3px;font-weight:650;line-height:1.22}
+        .amount-banner.is-due .amount-banner-sub{color:#883948}
         .amount-banner-right{position:relative;display:flex;align-items:center;justify-content:flex-end;padding:7px 18px 7px 34px;background:linear-gradient(125deg,#139a65 0%,#076846 100%);color:#ffffff}
+        .amount-banner.is-due .amount-banner-right{background:linear-gradient(125deg,#e11d48 0%,#9f1239 100%)}
         .amount-banner-curve{position:absolute;top:0;bottom:0;left:-1px;width:34px;height:100%;display:block;pointer-events:none}
         .amount-banner-value{position:relative;z-index:1;font-size:21.5px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 
@@ -8016,23 +8166,23 @@ function App() {
           <section class="kpi-grid" aria-label="Quick Summary">
             <div class="kpi-tile">
               <span class="kpi-label">This Month&apos;s Bill</span>
-              <strong class="kpi-value">${money(currentCharges)}</strong>
-              <span class="kpi-sub">Rent, utilities &amp; meal</span>
+              <strong class="kpi-value val-bill">${money(currentCharges)}</strong>
+              <span class="kpi-sub">Room rent, utilities &amp; meal</span>
             </div>
             <div class="kpi-tile">
-              <span class="kpi-label">${rawPreviousBalance < 0 ? "Prev Credit" : "Prev Due"}</span>
+              <span class="kpi-label">${rawPreviousBalance < 0 ? "Prev. Credit" : "Prev. Due"}</span>
               <strong class="kpi-value ${rawPrevBalanceTone}">${rawPreviousBalance < 0 ? money(Math.abs(rawPreviousBalance)) : money(rawPreviousBalance)}</strong>
               <span class="kpi-sub">${escapeHtml(prevTileSub)}</span>
             </div>
             <div class="kpi-tile">
               <span class="kpi-label">Paid</span>
               <strong class="kpi-value val-paid">${money(grossGivenThisMonth)}</strong>
-              <span class="kpi-sub">Prev ${money(prevDuePaid)} · Current ${money(totalPaid)}</span>
+              <span class="kpi-sub">${money(prevDuePaid)} prev. · ${money(totalPaid)} this mo.</span>
             </div>
-            <div class="kpi-tile is-highlight">
-              <span class="kpi-label">${finalBalance < 0 ? "Total Credit" : "Total Due"}</span>
+            <div class="kpi-tile is-highlight ${bannerThemeClass}">
+              <span class="kpi-label">${finalBalance > 0 ? "Total Due" : finalBalance < 0 ? "Total Credit" : "Total Due"}</span>
               <strong class="kpi-value ${finalBalanceTone}">${bannerValueText}</strong>
-              <span class="kpi-sub">${shortStatusText(finalBalance, "All Settled")}</span>
+              <span class="kpi-sub ${bannerThemeClass}">${shortStatusText(finalBalance, "All settled")}</span>
             </div>
           </section>
 
@@ -8049,10 +8199,10 @@ function App() {
             <table class="bill-table">
               <thead>
                 <tr>
-                  <th style="width:43%">Category</th>
-                  <th class="col-num" style="width:17%">Bill</th>
-                  <th class="col-num" style="width:17%">Paid</th>
-                  <th class="col-num" style="width:23%">Balance</th>
+                  <th style="width:40%">Item</th>
+                  <th class="col-num" style="width:16%">Bill</th>
+                  <th class="col-num" style="width:16%">Paid</th>
+                  <th class="col-num" style="width:28%">Balance</th>
                 </tr>
               </thead>
               <tbody>
@@ -8061,24 +8211,24 @@ function App() {
                     <span class="row-title">Room Rent &amp; Utilities</span>
                     <span class="row-sub">Room ${money(roomRent)} + Utilities ${money(utilityShare)}</span>
                   </td>
-                  <td class="col-num">${money(rentAndUtilities)}</td>
+                  <td class="col-num val-bill">${money(rentAndUtilities)}</td>
                   <td class="col-num val-paid">${money(rentPaid)}</td>
                   <td class="col-num">${balanceWithTag(rentUtilitiesDue)}</td>
                 </tr>
                 <tr>
                   <td>
                     <span class="row-title">Meal Cost</span>
-                    <span class="row-sub">Your share of monthly bazar</span>
+                    <span class="row-sub">Your share of this month&apos;s bazar</span>
                   </td>
-                  <td class="col-num">${money(mealCost)}</td>
+                  <td class="col-num val-bill">${money(mealCost)}</td>
                   <td class="col-num val-paid">${money(mealPaid)}</td>
                   <td class="col-num">${balanceWithTag(mealBalance)}</td>
                 </tr>
                 <tr class="row-total">
                   <td>This Month Total</td>
-                  <td class="col-num">${money(currentCharges)}</td>
+                  <td class="col-num val-bill">${money(currentCharges)}</td>
                   <td class="col-num val-paid">${money(totalPaid)}</td>
-                  <td class="col-num">${balanceWithTag(currentBalance)}</td>
+                  <td class="col-num">${balanceWithTag(currentBalance, "All paid")}</td>
                 </tr>
               </tbody>
             </table>
@@ -8096,29 +8246,29 @@ function App() {
               </div>
               <table class="mini-table">
                 <thead>
-                  <tr><th>Description</th><th class="col-num">Amount</th></tr>
+                  <tr><th>Details</th><th class="col-num">Amount</th></tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>
-                      <span class="row-title">Carried Balance</span>
-                      <span class="row-sub">From ${escapeHtml(previousMonthLabel)}</span>
+                      <span class="row-title">Last Month&apos;s Balance</span>
+                      <span class="row-sub">Carried from ${escapeHtml(previousMonthLabel)}</span>
                     </td>
                     <td class="col-num">${balanceWithTag(rawPreviousBalance, "Cleared")}</td>
                   </tr>
                   <tr>
                     <td>
-                      <span class="row-title">${prevDueReceived > 0.009 && prevDuePaid <= 0.009 ? "Credit Refunded" : "Paid Toward Previous Due"}</span>
+                      <span class="row-title">${prevDueReceived > 0.009 && prevDuePaid <= 0.009 ? "Amount Already Received" : "Paid for Last Month"}</span>
                       <span class="row-sub">Settled in ${escapeHtml(month)}</span>
                     </td>
                     <td class="col-num val-paid">${prevDueReceived > 0.009 && prevDuePaid <= 0.009 ? money(prevDueReceived) : money(prevDuePaid)}</td>
                   </tr>
                   ${prevDuePaid > 0.009 && prevDueReceived > 0.009 ? `<tr>
-                    <td><span class="row-title">Credit Refunded</span></td>
+                    <td><span class="row-title">Amount Already Received</span></td>
                     <td class="col-num val-credit">${money(prevDueReceived)}</td>
                   </tr>` : ""}
                   <tr class="row-total">
-                    <td>Remaining Previous Balance</td>
+                    <td>Still Remaining</td>
                     <td class="col-num">${balanceWithTag(previousBalance, "Cleared")}</td>
                   </tr>
                 </tbody>
@@ -8131,38 +8281,38 @@ function App() {
                   <span class="badge-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
                   </span>
-                  <h2>Payment Allocation (${escapeHtml(month)})</h2>
+                  <h2>Where Your Payment Went</h2>
                 </div>
               </div>
               <table class="mini-table">
                 <thead>
-                  <tr><th>Allocation</th><th class="col-num">Amount</th></tr>
+                  <tr><th>Payment Breakdown</th><th class="col-num">Amount</th></tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>
-                      <span class="row-title">Total Paid This Month</span>
+                      <span class="row-title">Total Money You Paid</span>
                       <span class="row-sub">${escapeHtml(givenSourcesSummary)}</span>
                     </td>
-                    <td class="col-num">${money(grossGivenThisMonth)}</td>
+                    <td class="col-num val-bill">${money(grossGivenThisMonth)}</td>
                   </tr>
                   ${refundsReceivedThisMonth > 0.009 ? `<tr>
                     <td>
-                      <span class="row-title">Refund Received</span>
-                      <span class="row-sub">Refunded in ${escapeHtml(month)}</span>
+                      <span class="row-title">Refund You Received Back</span>
+                      <span class="row-sub">Returned to you in ${escapeHtml(month)}</span>
                     </td>
                     <td class="col-num val-credit">−${money(refundsReceivedThisMonth)}</td>
                   </tr>` : ""}
                   <tr>
                     <td>
-                      <span class="row-title"><span class="split-arrow">↳</span>Applied to Previous Due</span>
-                      <span class="row-sub">Settled from ${escapeHtml(previousMonthLabel)}</span>
+                      <span class="row-title"><span class="split-arrow">↳</span>Used for Last Month&apos;s Due</span>
+                      <span class="row-sub">Paid toward ${escapeHtml(previousMonthLabel)}</span>
                     </td>
-                    <td class="col-num val-paid">${money(prevDuePaid)}</td>
+                    <td class="col-num ${prevDuePaid > 0.009 ? "val-prev" : "val-zero"}">${money(prevDuePaid)}</td>
                   </tr>
                   <tr class="row-total">
                     <td>
-                      <span class="row-title"><span class="split-arrow">↳</span>Applied to This Month&apos;s Bill</span>
+                      <span class="row-title"><span class="split-arrow">↳</span>Used for This Month&apos;s Bill</span>
                       <span class="row-sub">Rent ${money(rentPaid)} · Meal ${money(mealPaid)}</span>
                     </td>
                     <td class="col-num val-paid">${money(totalPaid)}</td>
@@ -8189,7 +8339,7 @@ function App() {
             </table>
           </section>` : ""}
 
-          <section class="amount-banner">
+          <section class="amount-banner ${bannerThemeClass}">
             <div class="amount-banner-left">
               <span class="badge-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9H4a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3h12"/><path d="M16 12h6v4h-6a2 2 0 0 1 0-4Z"/></svg>
@@ -8201,7 +8351,7 @@ function App() {
             </div>
             <div class="amount-banner-right">
               <svg class="amount-banner-curve" viewBox="0 0 44 76" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 0 H44 C26 0 24 76 0 76 Z" fill="#eff9f4"/>
+                <path d="M0 0 H44 C26 0 24 76 0 76 Z" fill="${bannerCurveFill}"/>
               </svg>
               <span class="amount-banner-value">${bannerValueText}</span>
             </div>
@@ -8211,11 +8361,11 @@ function App() {
             <div class="estimate-left">
               <span class="estimate-dot" aria-hidden="true">≈</span>
               <div class="estimate-copy">
-                <strong>Estimated Month-End Total</strong>
-                <small>(if meal cost reaches ${money(estimatedMealTarget)}${previousBalance !== 0 ? `, including previous ${previousBalance < 0 ? "credit" : "due"}` : ""})</small>
+                <strong>Estimated Month-End Balance</strong>
+                <small>(if your meal cost reaches ${money(estimatedMealTarget)}${previousBalance !== 0 ? `, including last month&apos;s ${previousBalance < 0 ? "credit" : "due"}` : ""})</small>
               </div>
             </div>
-            <strong class="estimate-value ${toneClass(estimatedMonthDue)}">${estimatedMonthDue < 0 ? `${money(Math.abs(estimatedMonthDue))} credit` : money(estimatedMonthDue)}</strong>
+            <strong class="estimate-value ${toneClass(estimatedMonthDue)}">${estimatedValueText}</strong>
           </section>
 
           <footer class="doc-footer">
@@ -9653,45 +9803,52 @@ function App() {
                   </div>
                   <div className="notice-popover-list">
                     {publishedNotifications.length ? (
-                      publishedNotifications.map((n) => (
-                        <article
-                          className={
-                            `notice-mini notice-kind-${n.kind || "announcement"} ` +
-                            (readNoticeIds.includes(n.id)
-                              ? "is-read"
-                              : "is-unread") +
-                            (isBazarNotification(n) ? " is-actionable" : "")
-                          }
-                          key={n.id}
-                          role={isBazarNotification(n) ? "button" : undefined}
-                          tabIndex={isBazarNotification(n) ? 0 : undefined}
-                          aria-label={isBazarNotification(n) ? `View bazar details: ${getNotificationBody(n, user)}` : undefined}
-                          onClick={isBazarNotification(n) ? () => void handleNotificationClick(n) : undefined}
-                          onKeyDown={isBazarNotification(n) ? (event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              void handleNotificationClick(n);
+                      publishedNotifications.map((n) => {
+                        const actionable = isBazarNotification(n) || isSettlementNotification(n);
+                        return (
+                          <article
+                            className={
+                              `notice-mini notice-kind-${n.kind || "announcement"} ` +
+                              (readNoticeIds.includes(n.id)
+                                ? "is-read"
+                                : "is-unread") +
+                              (actionable ? " is-actionable" : "")
                             }
-                          } : undefined}
-                        >
-                          <span className={`notice-mini-icon notice-mini-icon-${n.activity_type || "announcement"}`}>
-                            <NotificationGlyph notification={n} />
-                          </span>
-                          <div className="notice-mini-content">
-                            <div className="notice-mini-title">
-                              <b>{n.title || "Notice"}</b>
-                              {!readNoticeIds.includes(n.id) && (
-                                <span className="unread-dot" title="Unread" />
+                            key={n.id}
+                            role={actionable ? "button" : undefined}
+                            tabIndex={actionable ? 0 : undefined}
+                            aria-label={
+                              actionable
+                                ? `${isSettlementNotification(n) ? "View meal settlements" : "View bazar details"}: ${getNotificationBody(n, user)}`
+                                : undefined
+                            }
+                            onClick={actionable ? () => void handleNotificationClick(n) : undefined}
+                            onKeyDown={actionable ? (event) => {
+                              if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                void handleNotificationClick(n);
+                              }
+                            } : undefined}
+                          >
+                            <span className={`notice-mini-icon notice-mini-icon-${n.activity_type || "announcement"}`}>
+                              <NotificationGlyph notification={n} />
+                            </span>
+                            <div className="notice-mini-content">
+                              <div className="notice-mini-title">
+                                <b>{n.title || "Notice"}</b>
+                                {!readNoticeIds.includes(n.id) && (
+                                  <span className="unread-dot" title="Unread" />
+                                )}
+                              </div>
+                              <p>{getNotificationBody(n, user)}</p>
+                              <small>{formatNotificationTime(n.created_at)}</small>
+                              {n.image_url && (
+                                <img src={n.image_url} alt="Notice attachment" />
                               )}
                             </div>
-                            <p>{getNotificationBody(n, user)}</p>
-                            <small>{formatNotificationTime(n.created_at)}</small>
-                            {n.image_url && (
-                              <img src={n.image_url} alt="Notice attachment" />
-                            )}
-                          </div>
-                        </article>
-                      ))
+                          </article>
+                        );
+                      })
                     ) : (
                       <p className="notice-empty">
                         <span aria-hidden="true"><CheckCircle2 size={18} /></span>
@@ -10010,73 +10167,87 @@ function App() {
                         <th>Rent paid</th>
                         <th>Ind. meal</th>
                         <th>Meal paid</th>
+                        <th>This mo. paid</th>
                         <th>Prev. due</th>
                         <th>Due</th>
                         <th className="member-balance-report-col">PDF</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {allDue.map((x) => (
-                        <tr key={x.u.id}>
-                          <td>
-                            <div className="person">
-                              {x.u.photo_url ? (
-                                <img
-                                  className="avatar small profile-avatar-image"
-                                  src={x.u.photo_url}
-                                  alt=""
-                                />
-                              ) : (
-                                <span className="avatar small">
-                                  {x.u.name[0]}
-                                </span>
-                              )}
-                              <b>{x.u.name}</b>
-                            </div>
-                            <div className="mobile-balance-actions">
-                              <span className="mobile-due">
-                                {money(
-                                  normalizeDueAmount(
-                                    memberDue(x.u) + memberPreviousDueBalance(x.u.id),
-                                  ),
+                      {allDue.map((x) => {
+                        const prevDue = memberPreviousDueBalance(x.u.id);
+                        const mealPaid = memberMealPaid(x.u.id);
+                        const currentMonthDue = memberDue(x.u);
+                        const totalDue = normalizeDueAmount(currentMonthDue + prevDue);
+                        const currentMonthMealPaid =
+                          prevDue > 0
+                            ? Math.max(0, roundMoney(mealPaid - prevDue))
+                            : roundMoney(mealPaid - prevDue);
+                        const currentMonthMealPaidTitle =
+                          prevDue > 0
+                            ? `Meal paid ${money(mealPaid)} − ${money(prevDue)} prev. due = ${money(currentMonthMealPaid)} applied to this month`
+                            : prevDue < 0
+                              ? `Meal paid ${money(mealPaid)} + ${money(Math.abs(prevDue))} prev. credit = ${money(currentMonthMealPaid)} applied to this month`
+                              : `All ${money(currentMonthMealPaid)} applied to this month`;
+                        const totalDueTone =
+                          totalDue < 0 ? "is-credit" : totalDue > 0 ? "is-owed" : "is-settled";
+                        return (
+                          <tr key={x.u.id}>
+                            <td>
+                              <div className="person">
+                                {x.u.photo_url ? (
+                                  <img
+                                    className="avatar small profile-avatar-image"
+                                    src={x.u.photo_url}
+                                    alt=""
+                                  />
+                                ) : (
+                                  <span className="avatar small">
+                                    {x.u.name[0]}
+                                  </span>
                                 )}
-                              </span>
+                                <b>{x.u.name}</b>
+                              </div>
+                              <div className="mobile-balance-actions">
+                                <span className={`mobile-due ${totalDueTone}`}>
+                                  {money(totalDue)}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="icon-btn member-report-download mobile-report-download"
+                                  title={`Download ${x.u.name} ${month} bill PDF`}
+                                  aria-label={`Download ${x.u.name} ${month} bill PDF`}
+                                  onClick={() => exportMemberBill(x.u)}
+                                >
+                                  <Download size={14} />
+                                </button>
+                              </div>
+                            </td>
+                            <td>{money(memberRentShare(x.u))}</td>
+                            <td className="green-text">{money(memberRentPaid(x.u.id))}</td>
+                            <td>{money(memberMealShare(x.u))}</td>
+                            <td className="green-text">{money(mealPaid)}</td>
+                            <td className="member-current-meal-paid-cell" title={currentMonthMealPaidTitle}>
+                              {previousDueLoading ? "…" : money(currentMonthMealPaid)}
+                            </td>
+                            <td>{previousDueLoading ? "Loading…" : money(prevDue)}</td>
+                            <td className={`due ${totalDueTone}`}>
+                              {money(totalDue)}
+                            </td>
+                            <td className="member-balance-report-cell">
                               <button
                                 type="button"
-                                className="icon-btn member-report-download mobile-report-download"
+                                className="icon-btn member-report-download"
                                 title={`Download ${x.u.name} ${month} bill PDF`}
                                 aria-label={`Download ${x.u.name} ${month} bill PDF`}
                                 onClick={() => exportMemberBill(x.u)}
                               >
-                                <Download size={14} />
+                                <Download size={15} />
                               </button>
-                            </div>
-                          </td>
-                          <td>{money(memberRentShare(x.u))}</td>
-                          <td className="green-text">{money(memberRentPaid(x.u.id))}</td>
-                          <td>{money(memberMealShare(x.u))}</td>
-                          <td className="green-text">{money(memberMealPaid(x.u.id))}</td>
-                          <td>{previousDueLoading ? "Loading…" : money(memberPreviousDueBalance(x.u.id))}</td>
-                          <td className={`due ${normalizeDueAmount(memberDue(x.u) + memberPreviousDueBalance(x.u.id)) < 0 ? "is-credit" : "is-owed"}`}>
-                            {money(
-                              normalizeDueAmount(
-                                memberDue(x.u) + memberPreviousDueBalance(x.u.id),
-                              ),
-                            )}
-                          </td>
-                          <td className="member-balance-report-cell">
-                            <button
-                              type="button"
-                              className="icon-btn member-report-download"
-                              title={`Download ${x.u.name} ${month} bill PDF`}
-                              aria-label={`Download ${x.u.name} ${month} bill PDF`}
-                              onClick={() => exportMemberBill(x.u)}
-                            >
-                              <Download size={15} />
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -10108,7 +10279,12 @@ function App() {
                                 )}
                                 <div>
                                   <b>{row.member.name}</b>
-                                  <small>{money(row.contributed)} contributed · {money(row.used)} used</small>
+                                  <small>
+                                    {money(row.contributed)} contributed · {money(row.used)} used
+                                    {row.pendingReserved > 0.009
+                                      ? ` · ${money(row.pendingReserved)} pending`
+                                      : ""}
+                                  </small>
                                 </div>
                               </div>
                               <strong>{money(row.remaining)}</strong>
@@ -10810,6 +10986,7 @@ function App() {
                         <th>Member</th>
                         <th>Meal cost</th>
                         <th>Meal paid</th>
+                        <th>This mo. paid</th>
                         <th>Balance</th>
                         <th>Status</th>
                       </tr>
@@ -10840,6 +11017,18 @@ function App() {
                           </td>
                           <td>{money(row.mealCost)}</td>
                           <td>{money(row.mealPaid)}</td>
+                          <td
+                            className="settlement-current-meal-paid-cell"
+                            title={
+                              row.previousDue > 0
+                                ? `Meal paid ${money(row.mealPaid)} − ${money(row.previousDue)} prev. due = ${money(row.currentMonthMealPaid)} applied to this month`
+                                : row.previousDue < 0
+                                  ? `Meal paid ${money(row.mealPaid)} + ${money(Math.abs(row.previousDue))} prev. credit = ${money(row.currentMonthMealPaid)} applied to this month`
+                                  : `All ${money(row.currentMonthMealPaid)} applied to this month`
+                            }
+                          >
+                            {money(row.currentMonthMealPaid)}
+                          </td>
                           <td>
                             <div className="settlement-balance-col">
                               <span
