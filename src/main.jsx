@@ -68,6 +68,8 @@ import {
   Moon,
   Sun,
   Languages,
+  User,
+  Lock,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import { jsPDF } from "jspdf";
@@ -77,6 +79,7 @@ import "@fontsource/baloo-da-2/bengali-600.css";
 import "./inbox.css";
 import "./theme.css";
 import "./theme-tail.css";
+import "./auth.css";
 import { supabase, supabaseConfigured } from "./supabase";
 import { openOverviewReport } from "./overviewReport";
 import { installUiLanguage } from "./uiLanguage";
@@ -9251,7 +9254,124 @@ function App() {
     );
   if (!session || !user)
     return (
-      <div className="login-wrap">
+      <div className="login-wrap login-modern-wrap">
+        <div className="login-ambient-bg" aria-hidden="true">
+          <svg
+            className="login-artwork-svg"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="loginSkyRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="var(--login-ribbon-a)" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="var(--login-ribbon-b)" stopOpacity="0.06" />
+              </linearGradient>
+              <linearGradient id="loginHillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="var(--login-hill-back)" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="var(--login-hill-back)" stopOpacity="0.18" />
+              </linearGradient>
+              <linearGradient id="loginHillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="var(--login-hill-front)" stopOpacity="0.92" />
+                <stop offset="100%" stopColor="var(--login-hill-front-deep)" stopOpacity="0.98" />
+              </linearGradient>
+              <linearGradient id="loginHouseSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="var(--login-house-top)" stopOpacity="0.88" />
+                <stop offset="100%" stopColor="var(--login-house-bot)" stopOpacity="0.32" />
+              </linearGradient>
+              <linearGradient id="loginHouseFar" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="var(--login-house-far)" stopOpacity="0.48" />
+                <stop offset="100%" stopColor="var(--login-house-far)" stopOpacity="0.08" />
+              </linearGradient>
+              <linearGradient id="loginLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="var(--login-leaf-light)" />
+                <stop offset="100%" stopColor="var(--login-leaf-dark)" />
+              </linearGradient>
+            </defs>
+
+            {/* Soft diagonal sky ribbon sweeps */}
+            <path d="M520 -40 C 820 120, 1100 35, 1480 -20 L 1480 280 C 1180 210, 920 320, 620 140 Z" fill="url(#loginSkyRibbon)" />
+            <path d="M-40 240 C 260 210, 420 420, 560 720 L -40 720 Z" fill="url(#loginHillBack)" opacity="0.45" />
+            <path d="M1480 340 C 1220 350, 1080 510, 920 740 L 1480 740 Z" fill="url(#loginHillBack)" opacity="0.45" />
+
+            {/* Delicate geometric arcs & floating dots */}
+            <path d="M70 520 C 130 280, 320 165, 515 170" stroke="var(--login-arc)" strokeWidth="1.4" strokeOpacity="0.55" />
+            <path d="M980 720 C 1100 470, 1260 320, 1460 285" stroke="var(--login-arc)" strokeWidth="1.3" strokeOpacity="0.48" />
+            <circle cx="270" cy="212" r="13" stroke="var(--login-arc)" strokeWidth="4" strokeOpacity="0.72" />
+            <circle cx="320" cy="364" r="6.5" fill="var(--login-dot)" opacity="0.65" />
+            <circle cx="218" cy="436" r="15" fill="var(--login-dot)" opacity="0.32" />
+            <circle cx="1138" cy="292" r="8" fill="var(--login-dot)" opacity="0.58" />
+            <circle cx="1410" cy="210" r="62" fill="var(--login-dot)" opacity="0.22" />
+
+            {/* Left neighborhood houses */}
+            <g>
+              <path d="M136 740 V458 L184 434 L232 458 V740 Z" fill="url(#loginHouseFar)" />
+              <path d="M312 760 V594 L378 552 L444 594 V760 Z" fill="url(#loginHouseFar)" />
+              <path d="M-8 770 V542 L76 486 L160 542 V770 Z" fill="url(#loginHouseSoft)" />
+              <path d="M-16 547 L76 484 L168 547" stroke="var(--login-house-roof)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" opacity="0.62" />
+              <rect x="26" y="572" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.72" />
+              <rect x="56" y="572" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.58" />
+              <rect x="26" y="604" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.52" />
+              <rect x="56" y="604" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.72" />
+              <path d="M164 785 V602 L236 558 L308 602 V785 Z" fill="url(#loginHouseSoft)" />
+              <path d="M156 606 L236 556 L316 606" stroke="var(--login-house-roof)" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.68" />
+              <rect x="206" y="636" width="20" height="20" rx="3.5" fill="var(--login-win)" opacity="0.78" />
+              <rect x="234" y="636" width="20" height="20" rx="3.5" fill="var(--login-win)" opacity="0.62" />
+              <rect x="206" y="664" width="20" height="20" rx="3.5" fill="var(--login-win)" opacity="0.62" />
+              <rect x="234" y="664" width="20" height="20" rx="3.5" fill="var(--login-win)" opacity="0.78" />
+            </g>
+
+            {/* Right neighborhood houses */}
+            <g>
+              <path d="M1058 770 V540 L1116 502 L1174 540 V770 Z" fill="url(#loginHouseSoft)" opacity="0.78" />
+              <rect x="1086" y="566" width="18" height="18" rx="3.5" fill="var(--login-win)" opacity="0.68" />
+              <rect x="1112" y="566" width="18" height="18" rx="3.5" fill="var(--login-win)" opacity="0.52" />
+              <rect x="1086" y="592" width="18" height="18" rx="3.5" fill="var(--login-win)" opacity="0.52" />
+              <rect x="1112" y="592" width="18" height="18" rx="3.5" fill="var(--login-win)" opacity="0.68" />
+              <path d="M1230 785 V528 L1328 468 L1426 528 V785 Z" fill="url(#loginHouseSoft)" />
+              <path d="M1222 532 L1328 466 L1434 532" stroke="var(--login-house-roof)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" opacity="0.68" />
+              <rect x="1294" y="564" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.72" />
+              <rect x="1324" y="564" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.58" />
+              <rect x="1294" y="596" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.58" />
+              <rect x="1324" y="596" width="22" height="22" rx="4" fill="var(--login-win)" opacity="0.72" />
+              <path d="M1116 800 V622 L1204 576 L1292 622 V800 Z" fill="url(#loginHouseSoft)" />
+              <path d="M1108 626 L1204 574 L1300 626" stroke="var(--login-house-roof)" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.72" />
+              <rect x="1174" y="656" width="20" height="20" rx="3.5" fill="var(--login-win)" opacity="0.76" />
+              <rect x="1202" y="656" width="20" height="20" rx="3.5" fill="var(--login-win)" opacity="0.64" />
+            </g>
+
+            {/* Rolling foreground mint hills */}
+            <path d="M-40 690 C 180 655, 340 760, 560 790 C 820 825, 1080 785, 1480 650 L 1480 920 L -40 920 Z" fill="url(#loginHillFront)" />
+            <path d="M-40 770 C 200 720, 420 835, 760 845 C 1060 855, 1260 760, 1480 740 L 1480 920 L -40 920 Z" fill="var(--login-hill-front-deep)" opacity="0.55" />
+
+            {/* Soft rounded foreground bushes */}
+            <g fill="var(--login-bush)" opacity="0.78">
+              <circle cx="96" cy="872" r="56" />
+              <circle cx="164" cy="892" r="46" />
+              <circle cx="212" cy="908" r="36" />
+              <circle cx="1276" cy="884" r="46" />
+              <circle cx="1344" cy="868" r="58" />
+            </g>
+
+            {/* Bottom-left botanical leaves */}
+            <g>
+              <path d="M-12 910 C 4 820, 26 765, 62 718 C 52 778, 34 840, 6 910 Z" fill="url(#loginLeafGrad)" />
+              <path d="M10 912 C 42 848, 80 806, 122 778 C 98 832, 64 876, 26 912 Z" fill="url(#loginLeafGrad)" opacity="0.88" />
+              <path d="M38 912 C 74 870, 114 848, 152 838 C 122 874, 86 898, 52 912 Z" fill="url(#loginLeafGrad)" opacity="0.76" />
+              <path d="M-10 838 C 6 792, 22 762, 46 734" stroke="var(--login-leaf-vein)" strokeWidth="2" strokeLinecap="round" opacity="0.45" />
+            </g>
+
+            {/* Bottom-right botanical leaves */}
+            <g>
+              <path d="M1444 912 C 1424 812, 1396 742, 1356 688 C 1368 756, 1392 830, 1424 912 Z" fill="url(#loginLeafGrad)" />
+              <path d="M1418 914 C 1384 844, 1344 794, 1296 764 C 1322 824, 1358 874, 1398 914 Z" fill="url(#loginLeafGrad)" opacity="0.88" />
+              <path d="M1388 914 C 1350 868, 1308 844, 1266 832 C 1296 870, 1336 898, 1372 914 Z" fill="url(#loginLeafGrad)" opacity="0.76" />
+              <path d="M1432 842 C 1414 788, 1394 748, 1368 712" stroke="var(--login-leaf-vein)" strokeWidth="2" strokeLinecap="round" opacity="0.45" />
+            </g>
+          </svg>
+        </div>
+
         <button
           type="button"
           className="language-toggle login-language-toggle"
@@ -9272,84 +9392,234 @@ function App() {
         >
           {colorMode === "dark" ? <Sun size={20} /> : <Moon size={20} />}
         </button>
-        <div className="login-shell">
-          <aside className="login-brand-panel">
-            <div className="login-brand-name"><Home size={27} /> <strong>Monthly Hisab</strong></div>
-            <h2>Manage Your<br />Shared Home Expenses</h2>
-            <p>Track rent, meals, utilities and<br />member balances, all in one place.</p>
-            <ul>
-              <li><Users size={20} />Manage members</li>
-              <li><ChartNoAxesColumn size={20} />Track expenses</li>
-              <li><PieChart size={20} />See balances</li>
-            </ul>
-            <img className="login-cottage" src="/login-cottage.png" alt="" />
-          </aside>
+
+        <div className="login-shell login-centered-shell">
           <form
-          className="login-card"
-          onSubmit={resetMode ? requestPasswordReset : signIn}
-        >
-          <div className="brand-mark">
-            <Home />
-          </div>
-          <h1>Monthly Hisab</h1>
-          <p>Shared home expense manager</p>
-          <label>
-            Username
-            <input
-              autoComplete="username"
-              value={login.username}
-              onChange={(e) => setLogin({ ...login, username: e.target.value })}
-              required
-            />
-          </label>
-          {!resetMode && (
-            <label>
-              Password
-              <div className="password-field">
-                <input
-                  autoComplete="current-password"
-                  type={showPassword ? "text" : "password"}
-                  value={login.password}
-                  onChange={(e) =>
-                    setLogin({ ...login, password: e.target.value })
-                  }
-                  required
+            className="login-card login-modern-card"
+            onSubmit={resetMode ? requestPasswordReset : signIn}
+          >
+            <div className="login-card-hero">
+              <svg
+                className="login-hero-art"
+                viewBox="0 0 430 225"
+                preserveAspectRatio="xMidYMax slice"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 78 C 85 92, 135 28, 185 0 L 430 0 L 430 160 C 340 120, 240 165, 135 128 C 75 106, 30 124, 0 116 Z"
+                  fill="#ffffff"
+                  fillOpacity="0.07"
                 />
+                <path
+                  d="M270 200 V92 L352 44 L434 92 V200 Z"
+                  fill="#042f22"
+                  fillOpacity="0.44"
+                />
+                <path
+                  d="M262 96 L352 42 L442 96"
+                  stroke="#34d399"
+                  strokeOpacity="0.28"
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <rect x="342" y="76" width="18" height="18" rx="3.5" fill="#34d399" fillOpacity="0.34" />
+                <rect x="316" y="114" width="22" height="28" rx="4" fill="#34d399" fillOpacity="0.24" />
+                <rect x="358" y="114" width="22" height="28" rx="4" fill="#34d399" fillOpacity="0.24" />
+                <path
+                  d="M0 156 C 125 186, 260 124, 430 154 L 430 225 L 0 225 Z"
+                  fill="#042c20"
+                  fillOpacity="0.32"
+                />
+              </svg>
+
+              <div className="login-hero-content">
+                <div className="brand-mark login-modern-mark" aria-hidden="true">
+                  <svg className="login-brand-glyph" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M9 21.5L22 10.5L35 21.5"
+                      stroke="currentColor"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M30 13.5V16.8"
+                      stroke="currentColor"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M13 19V30.5"
+                      stroke="currentColor"
+                      strokeWidth="2.9"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M31 19V27.5"
+                      stroke="currentColor"
+                      strokeWidth="2.9"
+                      strokeLinecap="round"
+                    />
+                    <rect x="18.2" y="18.5" width="3.1" height="3.1" rx="0.7" fill="currentColor" />
+                    <rect x="22.7" y="18.5" width="3.1" height="3.1" rx="0.7" fill="currentColor" />
+                    <rect x="18.2" y="23" width="3.1" height="3.1" rx="0.7" fill="currentColor" />
+                    <rect x="22.7" y="23" width="3.1" height="3.1" rx="0.7" fill="currentColor" />
+                    <path
+                      d="M9.5 32.8C14.5 34.4 18.8 29.2 25.5 29.2C29.8 29.2 32.6 30.8 34.8 32.4"
+                      stroke="#14b885"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="31.8" cy="35.2" r="1.5" fill="#14b885" />
+                  </svg>
+                </div>
+
+                <h1>
+                  Monthly <span>Hisab</span>
+                </h1>
+                <p>
+                  {resetMode
+                    ? "Enter your username to receive a reset link"
+                    : "Sign In to manage rent, meals & member balances"}
+                </p>
+              </div>
+
+              <span className="login-hero-mini-home" aria-hidden="true">
+                <Home size={13} strokeWidth={2.5} />
+              </span>
+
+              <svg
+                className="login-hero-wave"
+                viewBox="0 0 430 34"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 16 C 95 -4, 170 30, 265 24 C 335 19, 385 0, 430 14 L 430 34 L 0 34 Z"
+                  fill="var(--login-card-surface)"
+                />
+              </svg>
+            </div>
+
+            <div className="login-card-body">
+              <div className="login-form-fields">
+                <label className="login-field-group">
+                  <span className="login-field-label">
+                    <User size={14} className="login-label-icon" aria-hidden="true" />
+                    Username
+                  </span>
+                  <div className="login-input-wrap">
+                    <span className="login-input-icon" aria-hidden="true">
+                      <User size={16} />
+                    </span>
+                    <input
+                      autoComplete="username"
+                      placeholder="Enter your username"
+                      value={login.username}
+                      onChange={(e) => setLogin({ ...login, username: e.target.value })}
+                      required
+                    />
+                  </div>
+                </label>
+
+                {!resetMode && (
+                  <label className="login-field-group">
+                    <span className="login-field-label-row">
+                      <span className="login-field-label">
+                        <Lock size={14} className="login-label-icon" aria-hidden="true" />
+                        Password
+                      </span>
+                      <button
+                        type="button"
+                        className="login-forgot-inline"
+                        onClick={() => {
+                          setResetMode(true);
+                          setError("");
+                          setAuthMessage("");
+                        }}
+                      >
+                        Forgot password?
+                      </button>
+                    </span>
+                    <div className="password-field login-input-wrap has-toggle">
+                      <span className="login-input-icon" aria-hidden="true">
+                        <Lock size={16} />
+                      </span>
+                      <input
+                        autoComplete="current-password"
+                        placeholder="Enter your password"
+                        type={showPassword ? "text" : "password"}
+                        value={login.password}
+                        onChange={(e) =>
+                          setLogin({ ...login, password: e.target.value })
+                        }
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="password-toggle"
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        title={showPassword ? "Hide password" : "Show password"}
+                        onClick={() => setShowPassword((v) => !v)}
+                      >
+                        {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                    </div>
+                  </label>
+                )}
+              </div>
+
+              {error && !authBusy && <div className="error">{error}</div>}
+              {authMessage && <div className="success-message">{authMessage}</div>}
+
+              <button className={`primary full login-submit${authBusy ? " is-loading" : ""}`} disabled={authBusy}>
+                {authBusy ? (
+                  <>
+                    <span className="login-spinner" aria-hidden="true" />
+                    {resetMode ? "Sending reset link…" : "Signing in…"}
+                  </>
+                ) : resetMode ? (
+                  "Send reset link"
+                ) : (
+                  <>
+                    <span>Sign In</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </>
+                )}
+              </button>
+
+              {resetMode && (
                 <button
                   type="button"
-                  className="password-toggle"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  title={showPassword ? "Hide password" : "Show password"}
-                  onClick={() => setShowPassword((v) => !v)}
+                  className="login-link"
+                  onClick={() => {
+                    setResetMode(false);
+                    setError("");
+                    setAuthMessage("");
+                  }}
                 >
-                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                  Back to login
                 </button>
+              )}
+
+              <div className="login-divider" aria-hidden="true">
+                <span />
               </div>
-            </label>
-          )}
-          {error && !authBusy && <div className="error">{error}</div>}
-          {authMessage && <div className="success-message">{authMessage}</div>}
-          <button className={`primary full login-submit${authBusy ? " is-loading" : ""}`} disabled={authBusy}>
-            {authBusy
-              ? <><span className="login-spinner" aria-hidden="true" />{resetMode ? "Sending reset link…" : "Signing in…"}</>
-              : resetMode
-                ? "Send reset link"
-                : "Login"}
-          </button>
-          <button
-            type="button"
-            className="login-link"
-            onClick={() => {
-              setResetMode((v) => !v);
-              setError("");
-              setAuthMessage("");
-            }}
-          >
-            {resetMode ? "Back to login" : "Forgot password?"}
-          </button>
-          <img className="login-mobile-cottage" src="/login-cottage.png" alt="" />
-          <div className="login-footer-credit">Designed &amp; developed by <strong>Rahat</strong> · Monthly Hisab</div>
-        </form>
+
+              <div className="login-feature-pills" aria-hidden="true">
+                <span><Home size={13} /> Rent</span>
+                <span><Utensils size={13} /> Meals</span>
+                <span><Scale size={13} /> Balances</span>
+              </div>
+            </div>
+
+            <div className="login-footer-credit">
+              <span className="login-footer-code" aria-hidden="true">&lt;/&gt;</span>{" "}
+              Designed &amp; developed by <strong>Rahat</strong> · Monthly Hisab
+            </div>
+          </form>
         </div>
       </div>
     );
