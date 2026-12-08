@@ -1942,6 +1942,8 @@ function App() {
   const [bazarNeededPickerError, setBazarNeededPickerError] = useState("");
   const [bazarNeededBusy, setBazarNeededBusy] = useState(false);
   const [showBazarNeeded, setShowBazarNeeded] = useState(false);
+  const [bazarNeededTab, setBazarNeededTab] = useState("list");
+  const [bazarNeededFilter, setBazarNeededFilter] = useState("all");
   const [showBazarNeededLoginPopup, setShowBazarNeededLoginPopup] = useState(false);
   const pendingBazarNeededItems = bazarNeededItems.filter((item) => !item.done);
   const [bazarDetailsEntry, setBazarDetailsEntry] = useState(null);
@@ -6108,7 +6110,7 @@ function App() {
           },
           ...bazarNeededItems,
         ];
-    if (await saveBazarNeededItems(nextItems)) {
+    if (await saveBazarNeededItems(nextItems, "Added to Need to buy list")) {
       setBazarNeededDraft("");
       setBazarNeededPicker({ itemId: "", customName: "", unitPrice: "", qty: "", unit: "kg" });
       setBazarNeededItemSearch("");
@@ -6117,6 +6119,10 @@ function App() {
   }
   function toggleBazarNeededPanel() {
     const nextOpen = !showBazarNeeded;
+    if (nextOpen) {
+      setBazarNeededTab(bazarNeededItems.length > 0 ? "list" : "add");
+      setBazarNeededFilter("all");
+    }
     setShowBazarNeeded(nextOpen);
   }
   async function toggleBazarNeededItem(itemId) {
@@ -12253,7 +12259,19 @@ function App() {
           <>
             <div className="bazar-layout-full">
               <section className="panel bazar-history-panel">
-                {showBazarNeeded && (
+                {showBazarNeeded && (() => {
+                  const neededPendingCount = bazarNeededItems.filter((item) => !item.done).length;
+                  const neededDoneCount = bazarNeededItems.length - neededPendingCount;
+                  const filteredNeededItems = [...bazarNeededItems]
+                    .filter((item) =>
+                      bazarNeededFilter === "pending"
+                        ? !item.done
+                        : bazarNeededFilter === "done"
+                          ? item.done
+                          : true,
+                    )
+                    .sort((a, b) => Number(a.done) - Number(b.done));
+                  return (
                   <div
                     className="modal-backdrop bazar-needed-backdrop"
                     role="presentation"
@@ -12269,13 +12287,14 @@ function App() {
                     }}
                   >
                   <section
-                    className="panel bazar-needed-panel bazar-needed-modal is-open"
+                    className={`panel bazar-needed-panel bazar-needed-modal is-open is-tab-${bazarNeededTab}`}
                     id="bazar-needed-panel"
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="bazar-needed-title"
                     onClick={(event) => event.stopPropagation()}
                   >
+                  <div className="bazar-needed-sheet-grabber" aria-hidden="true" />
                   <button
                     type="button"
                     className="icon-btn bazar-needed-modal-close"
@@ -12287,14 +12306,41 @@ function App() {
                   </button>
                   <div className="bazar-needed-head">
                     <span className="bazar-needed-icon"><ShoppingBasket size={19} /></span>
-                    <div>
-                      <h3 id="bazar-needed-title">Need to buy</h3>
+                    <div className="bazar-needed-head-copy">
+                      <div className="bazar-needed-title-row">
+                        <h3 id="bazar-needed-title">Need to buy</h3>
+                        <span className="bazar-needed-count">
+                          {neededPendingCount} pending
+                        </span>
+                      </div>
                       <p>Shared shopping checklist for the house</p>
                     </div>
-                    <span className="bazar-needed-count">
-                      {bazarNeededItems.filter((item) => !item.done).length} pending
-                    </span>
                   </div>
+                  <div className="bazar-needed-tabs" role="tablist" aria-label="Need to buy views">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={bazarNeededTab === "list"}
+                      className={`bazar-needed-tab${bazarNeededTab === "list" ? " is-active" : ""}`}
+                      onClick={() => setBazarNeededTab("list")}
+                    >
+                      <CheckCircle2 size={15} aria-hidden="true" />
+                      <span>Checklist</span>
+                      <small>{bazarNeededItems.length}</small>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={bazarNeededTab === "add"}
+                      className={`bazar-needed-tab${bazarNeededTab === "add" ? " is-active" : ""}`}
+                      onClick={() => setBazarNeededTab("add")}
+                    >
+                      <Plus size={15} aria-hidden="true" />
+                      <span>Add item</span>
+                    </button>
+                  </div>
+                  <div className="bazar-needed-workspace">
+                  <div className={`bazar-needed-pane bazar-needed-pane-add${bazarNeededTab === "add" ? " is-active" : ""}`}>
                   <div className="add-bazar-modal bazar-inline-builder-skin">
                   <form className="bazar-needed-form bazar-simple-builder" onSubmit={addBazarNeededItem}>
                     <div className="bazar-simple-fields">
@@ -12462,13 +12508,37 @@ function App() {
                     {bazarNeededPickerError && <p className="bazar-simple-error">{bazarNeededPickerError}</p>}
                   </form>
                   </div>
+                  </div>
+                  <div className={`bazar-needed-pane bazar-needed-pane-list${bazarNeededTab === "list" ? " is-active" : ""}`}>
                   {bazarNeededItems.length ? (
                     <div className="bazar-needed-toolbar">
-                      <div className="bazar-needed-toolbar-title">
-                        <span>Checklist items</span>
-                        <span className="bazar-needed-toolbar-badge">
-                          {bazarNeededItems.length}
-                        </span>
+                      <div className="bazar-needed-filters" role="group" aria-label="Filter checklist items">
+                        <button
+                          type="button"
+                          className={`bazar-needed-filter-pill${bazarNeededFilter === "all" ? " is-active" : ""}`}
+                          onClick={() => setBazarNeededFilter("all")}
+                        >
+                          <span>All</span>
+                          <b>{bazarNeededItems.length}</b>
+                        </button>
+                        <button
+                          type="button"
+                          className={`bazar-needed-filter-pill${bazarNeededFilter === "pending" ? " is-active" : ""}`}
+                          onClick={() => setBazarNeededFilter("pending")}
+                        >
+                          <span>Pending</span>
+                          <b>{neededPendingCount}</b>
+                        </button>
+                        {neededDoneCount > 0 && (
+                          <button
+                            type="button"
+                            className={`bazar-needed-filter-pill${bazarNeededFilter === "done" ? " is-active" : ""}`}
+                            onClick={() => setBazarNeededFilter("done")}
+                          >
+                            <span>Bought</span>
+                            <b>{neededDoneCount}</b>
+                          </button>
+                        )}
                       </div>
                       <button
                         type="button"
@@ -12477,59 +12547,91 @@ function App() {
                         disabled={bazarNeededBusy}
                         title="Delete all items from the list"
                       >
-                        <PremiumDeleteIcon size={14} />
-                        <span>Delete all</span>
+                        <PremiumDeleteIcon size={13} />
+                        <span>Clear</span>
                       </button>
                     </div>
                   ) : null}
-                  {bazarNeededItems.length ? (
+                  {filteredNeededItems.length ? (
                     <div className="bazar-needed-list">
-                      {[...bazarNeededItems]
-                        .sort((a, b) => Number(a.done) - Number(b.done))
-                        .map((item) => (
+                      {filteredNeededItems.map((item) => {
+                        const qtyLabel = `${Number(item.quantity) || 1} ${item.unit || "pcs"}`;
+                        const boughtLabel = item.done
+                          ? `Bought${
+                              item.boughtBy || item.boughtByName
+                                ? ` by ${db.users.find((u) => u.id === item.boughtBy)?.name || item.boughtByName}`
+                                : ""
+                            }`
+                          : "";
+                        return (
                           <div className={`bazar-needed-item${item.done ? " is-done" : ""}`} key={item.id}>
-                            <label>
+                            <label className="bazar-needed-item-label">
                               <input
                                 type="checkbox"
+                                className="bazar-needed-checkbox-native"
                                 checked={item.done}
                                 onChange={() => toggleBazarNeededItem(item.id)}
                                 disabled={bazarNeededBusy}
                               />
+                              <span className="bazar-needed-check-ui" aria-hidden="true">
+                                {item.done && <Check size={13} strokeWidth={3} />}
+                              </span>
                               <span className="bazar-added-item-icon" aria-hidden="true">
-                                {renderBazarItemIcon(item.name, 17)}
+                                {renderBazarItemIcon(item.name, 18)}
                               </span>
-                              <span>
+                              <span className="bazar-needed-item-copy">
                                 <b>{item.name}</b>
-                                <small>
-                                  {item.done
-                                    ? `Bought${
-                                        item.boughtBy || item.boughtByName
-                                          ? ` by ${db.users.find((u) => u.id === item.boughtBy)?.name || item.boughtByName}`
-                                          : ""
-                                      }`
-                                    : `${Number(item.quantity) || 1} ${item.unit || "pcs"}`}
-                                </small>
+                                {boughtLabel && <small>{boughtLabel}</small>}
                               </span>
+                              <span className="bazar-needed-qty-pill">{qtyLabel}</span>
                             </label>
                             <button
                               type="button"
-                              className="icon-btn danger-text premium-delete-action bazar-action"
+                              className="icon-btn danger-text premium-delete-action bazar-action bazar-needed-row-delete"
                               aria-label={`Remove ${item.name}`}
                               title="Remove item"
                               onClick={() => removeBazarNeededItem(item.id)}
                               disabled={bazarNeededBusy}
                             >
-                              <PremiumDeleteIcon size={15} />
+                              <PremiumDeleteIcon size={14} />
                             </button>
                           </div>
-                        ))}
+                        );
+                      })}
                     </div>
                   ) : (
-                    <p className="bazar-needed-empty">No items are waiting to be bought.</p>
+                    <div className="bazar-needed-empty">
+                      <span className="bazar-needed-empty-icon" aria-hidden="true"><ShoppingBasket size={22} /></span>
+                      <strong>
+                        {bazarNeededItems.length === 0
+                          ? "No items waiting to be bought"
+                          : bazarNeededFilter === "pending"
+                            ? "All items are bought"
+                            : "No bought items yet"}
+                      </strong>
+                      <p>
+                        {bazarNeededItems.length === 0
+                          ? "Add groceries so everyone knows what to bring."
+                          : "Switch filter or add a new item."}
+                      </p>
+                    </div>
                   )}
+                  <div className="bazar-needed-mobile-foot">
+                    <button
+                      type="button"
+                      className="bazar-needed-quick-add-btn"
+                      onClick={() => setBazarNeededTab("add")}
+                    >
+                      <Plus size={16} aria-hidden="true" />
+                      <span>Add new item</span>
+                    </button>
+                  </div>
+                  </div>
+                  </div>
                   </section>
                   </div>
-                )}
+                  );
+                })()}
                 <div className="total-row bazar-total-row bazar-total-split-banner">
                   <div className="bazar-total-left">
                     <span className="bazar-total-badge" aria-hidden="true">
